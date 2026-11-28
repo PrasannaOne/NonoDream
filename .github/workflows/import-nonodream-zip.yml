@@ -3,66 +3,98 @@ name: Import NonoDream ZIP
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
-      - 'NonoDream.zip'
+      - "NonoDream.zip"
   workflow_dispatch:
 
 permissions:
   contents: write
 
-jobs:
-  import:
-    runs-on: ubuntu-latest
+concurrency:
+  group: nonodream-zip-import
+  cancel-in-progress: false
 
+jobs:
+  extract:
+    runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Check out main
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
-      - name: Check ZIP
+      - name: Validate and extract ZIP
+        shell: bash
         run: |
-          test -f NonoDream.zip || {
-            echo "NonoDream.zip not found!"
-            exit 1
-          }
-          unzip -t NonoDream.zip
+          set -euo pipefail
+          test -s NonoDream.zip
 
-      - name: Extract NonoDream
-        run: |
-          mkdir -p /tmp/nonodream
-          unzip -q NonoDream.zip -d /tmp/nonodream
+          python - <<'PY'
+          import shutil
+          import stat
+          import zipfile
+          from pathlib import Path, PurePosixPath
 
-          # Handle ZIPs containing one parent folder
-          if [ "$(find /tmp/nonodream -mindepth 1 -maxdepth 1 | wc -l)" -eq 1 ] &&
-             [ -d "$(find /tmp/nonodream -mindepth 1 -maxdepth 1)" ]; then
-            cp -a /tmp/nonodream/*/. /tmp/nonodream/
-          fi
+          archive_path = "NonoDream.zip"
 
-      - name: Replace website files
-        run: |
-          find . -mindepth 1 -maxdepth 1 \
-            ! -name '.git' \
-            ! -name '.github' \
-            -exec rm -rf {} +
+          # Validate before changing anything
+          with zipfile.ZipFile(archive_path) as archive:
+              entries = archive.infolist()
+              if not entries:
+                  raise SystemExit("Empty ZIP")
 
-          cp -a /tmp/nonodream/. .
+              for item in entries:
+                  path = PurePosixPath(item.filename)
+                  mode = item.external_attr >> 16
 
-          rm -f NonoDream.zip
+                  if (path.is_absolute()
+                      or ".." in path.parts
+                      or "\\" in item.filename):
+                      raise SystemExit(f"Unsafe path: {item.filename}")
 
-      - name: Commit updated game
+                  if stat.S_ISLNK(mode):
+                      raise SystemExit(f"Symlink rejected: {item.filename}")
+
+          # Preserve Git and GitHub Actions configuration
+          root = Path(".")
+          for item in root.iterdir():
+              if item.name in {".git", ".github", "NonoDream.zip"}:
+                  continue
+
+              if item.is_dir() and not item.is_symlink():
+                  shutil.rmtree(item)
+              else:
+                  item.unlink()
+
+          # Never overwrite the live workflow from the ZIP
+          with zipfile.ZipFile(archive_path) as archive:
+              members = [
+                  item for item in archive.infolist()
+                  if PurePosixPath(item.filename).parts
+                  and PurePosixPath(item.filename).parts[0] != ".github"
+              ]
+
+              archive.extractall(".", members=members)
+              print(f"Extracted {len(members)} entries")
+
+          Path("NonoDream.zip").unlink(missing_ok=True)
+          Path(".nojekyll").touch()
+          PY
+
+      - name: Commit extracted website
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add -A
 
-          if ! git diff --cached --quiet; then
-            git commit -m "Deploy NonoDream update"
-            git push
-          else
-            echo "No changes to deploy."
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
           fi
+
+          git commit -m "Replace old NonoDream site with uploaded package"
+          git push origin HEAD:main
           
