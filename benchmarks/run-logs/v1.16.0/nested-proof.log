@@ -1,0 +1,12 @@
+
+> nonodream@1.16.0 bench:nested
+> node benchmarks/nested-proof-benchmark.js
+
+# NonoDream nested line-pattern proof benchmark
+Node v22.16.0; linux/x64; 40 repetitions per depth.
+Fixture: one hand-authored 7×7 unique puzzle. This measures solver work on one targeted regression case, not general puzzle difficulty.
+
+| Proof depth | Outcome | Mean | Median | P90 | Max | Mean nested probes |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | stalled | 0.641 ms | 0.502 ms | 0.735 ms | 1.876 ms | 0.00 |
+| 2 | solved | 0.663 ms | 0.629 ms | 0.795 ms | 0.896 ms | 10.00 |

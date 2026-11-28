@@ -1,0 +1,35 @@
+
+> nonodream@1.18.0 bench:five-line
+> node benchmarks/five-line-consistency-benchmark.js
+
+# NonoDream five-line and hybrid-domain benchmark
+Runtime: v22.16.0; linux/x64
+
+## Shared hybrid solver: blank-board results without five-line work
+| Fixture | Grid | Three checks / removals | Four checks / removals | Five checks | Shared-domain prunings | Exact oracle nodes |
+|---|---:|---:|---:|---:|---:|---:|
+| five-line-unique-8x8-column-quintuple-01 | 8x8 | 49703 / 15 | 49986 / 24 | 0 | 39 | 2449 |
+| five-line-unique-8x8-row-quintuple-transpose-01 | 8x8 | 49770 / 15 | 49860 / 24 | 0 | 39 | 2449 |
+
+## Isolated five-line proofs from the historical v1.17 four-line-stall states
+| Fixture | Axis | Five-line checks | Pattern removals | Forced cells | Opposite values rejected |
+|---|---|---:|---:|---:|---:|
+| five-line-unique-8x8-column-quintuple-01 | columns | 5647 | 4 | 2 | 2 |
+| five-line-unique-8x8-row-quintuple-transpose-01 | rows | 11303 | 4 | 2 | 2 |
+
+Random known-solution cases: 220; false contradictions: 0; wrong deductions: 0; committed cells: 23484
+Five-line activations: 2; total checks: 699792; max checks: 50000
+Activation by grid size:
+- 5×5: 0/20; checks 179; max 61
+- 6×6: 0/20; checks 400; max 224
+- 7×7: 0/20; checks 5255; max 1323
+- 8×8: 1/20; checks 10649; max 5757
+- 9×9: 0/20; checks 15151; max 4788
+- 10×10: 0/20; checks 51454; max 20554
+- 11×11: 0/20; checks 83782; max 19572
+- 12×12: 0/20; checks 62069; max 35088
+- 13×13: 0/20; checks 169946; max 49998
+- 14×14: 1/20; checks 156966; max 49992
+- 15×15: 0/20; checks 143941; max 50000
+Elapsed: 326.17 ms
+PASS: fixtures are independently unique, isolated five-line proofs remain valid, and hybrid known-solution deductions are sound in this bounded sample.

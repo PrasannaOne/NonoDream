@@ -1,0 +1,295 @@
+===== bench:hybrid =====
+
+> nonodream@1.19.0 bench:hybrid
+> node benchmarks/hybrid-domain-propagation-benchmark.js
+
+# Shared hybrid-domain propagation benchmark
+Runtime: v22.16.0; linux/x64
+Method: seeded known-solution boards at 5×5–15×15 with mixed reveal rates and matched paired/three/four/five-line budgets. Every commitment is compared with the known completion.
+The corpus measures soundness, domain carry-forward and solver cost; it is not uniqueness proof or human-difficulty calibration.
+
+| Grid | Cases | Solved | Stalled | Domain prunings | Board-filter removals | Propagation rounds | Mean ms | Max ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5×5 | 20 | 19 | 1 | 3 | 0 | 0 | 0.424 | 4.326 |
+| 6×6 | 20 | 14 | 6 | 0 | 0 | 0 | 0.455 | 1.600 |
+| 7×7 | 20 | 17 | 3 | 0 | 0 | 0 | 0.334 | 2.027 |
+| 8×8 | 20 | 13 | 7 | 2 | 0 | 1 | 1.302 | 5.130 |
+| 9×9 | 20 | 15 | 5 | 16 | 5 | 1 | 1.465 | 7.094 |
+| 10×10 | 20 | 15 | 5 | 1 | 0 | 1 | 2.201 | 10.907 |
+| 11×11 | 20 | 17 | 3 | 2 | 0 | 1 | 0.938 | 9.751 |
+| 12×12 | 20 | 13 | 7 | 35 | 59 | 0 | 2.063 | 13.111 |
+| 13×13 | 20 | 12 | 8 | 377 | 336 | 2 | 2.837 | 18.991 |
+| 14×14 | 20 | 13 | 7 | 151 | 362 | 2 | 2.301 | 9.608 |
+| 15×15 | 20 | 11 | 9 | 30 | 7 | 1 | 3.301 | 14.319 |
+
+Cases: 220; solved: 159; stalled: 61; contradictions: 0; wrong commitments: 0
+Total solver time: 352.41 ms; max case: 18.99 ms; wall: 364.92 ms
+Shared-domain prunings: 617; board-filter removals: 769; re-propagation rounds: 9
+PASS: all known-solution invariants preserved under mixed hybrid reasoning budgets.
+===== bench:oracle =====
+
+> nonodream@1.19.0 bench:oracle
+> node benchmarks/independent-oracle-benchmark.js
+
+# Independent Nonogram differential benchmark
+Oracle: independent row-mask enumeration with incremental crossing-line prefix pruning; selects rows or columns by estimated line-pattern branching, and does not call production solver or uniqueness helpers.
+Compared: exact uniqueness and production logical-solver board against generated solution.
+
+| Grid | Cases | Oracle cap / case | DFS nodes | Oracle total | Oracle max | Max nodes |
+|---|---:|---:|---:|---:|---:|---:|
+| 5×5 | 20 | 2,000,000 | 944 | 5.80 ms | 1.39 ms | 144 |
+| 6×6 | 20 | 2,000,000 | 2,293 | 6.97 ms | 1.02 ms | 657 |
+| 7×7 | 20 | 2,000,000 | 3,953 | 12.52 ms | 0.79 ms | 671 |
+| 8×8 | 12 | 2,000,000 | 3,597 | 17.82 ms | 1.85 ms | 1,324 |
+| 9×9 | 12 | 2,000,000 | 17,294 | 47.21 ms | 4.75 ms | 5,208 |
+| 10×10 | 12 | 2,000,000 | 10,037 | 99.59 ms | 9.49 ms | 2,410 |
+| 11×11 | 6 | 5,000,000 | 45,386 | 129.29 ms | 31.93 ms | 35,293 |
+| 12×12 | 6 | 5,000,000 | 26,929 | 258.62 ms | 45.21 ms | 12,250 |
+| 13×13 | 6 | 5,000,000 | 36,639 | 626.92 ms | 122.07 ms | 16,055 |
+| 14×14 | 6 | 5,000,000 | 59,135 | 1400.64 ms | 270.66 ms | 30,428 |
+| 15×15 | 6 | 5,000,000 | 599,658 | 3166.09 ms | 692.88 ms | 315,063 |
+
+Cases: 126; sizes: 5×5–15×15; failures: 0
+Independent oracle time: 5771.48 ms; maximum case: 692.88 ms
+Independent oracle DFS nodes: 805,865; maximum nodes in a case: 315,063
+Chosen primary orientation: rows 59; columns 67
+Production solver time: 18.00 ms
+Total wall time: 6659.61 ms
+Scope: exact independent differential check for a deterministic bounded sample, not a proof for every puzzle or human-difficulty calibration.
+===== bench:soundness =====
+
+> nonodream@1.19.0 bench:soundness
+> node benchmarks/proof-soundness-property-benchmark.js
+
+# NonoDream randomized proof-soundness property benchmark
+Runtime: v22.16.0; linux/x64
+Method: deterministic random valid solution grids -> exact row/column clues -> randomly revealed correct partial boards -> production solver with bounded proof techniques.
+Invariant: solver must not contradict a known-valid partial board, alter a revealed cell, or commit any value that differs from the known completion.
+This checks soundness against known completions; it does not prove completeness, uniqueness or human difficulty.
+
+| Grid | Cases | Average solver time |
+|---|---:|---:|
+| 5×5 | 60 | 0.249 ms |
+| 7×7 | 60 | 0.231 ms |
+| 10×10 | 60 | 0.923 ms |
+| 12×12 | 60 | 1.589 ms |
+| 15×15 | 60 | 4.656 ms |
+
+Total cases: 300; contradictions: 0; wrong commitments: 0; solved: 239; safely stalled: 61
+Solver CPU time total: 458.89 ms; maximum case: 39.03 ms; benchmark wall time: 470.48 ms
+Technique trace steps:
+- line-overlap: 1235
+- line-pattern-contradiction-proof: 11
+- paired-line-consistency: 15
+- single-cell-contradiction-proof: 22
+- single-line-pattern: 2895
+PASS: 300/300 known-valid partial-board cases preserved all soundness invariants.
+===== bench:three-line =====
+
+> nonodream@1.19.0 bench:three-line
+> node benchmarks/three-line-consistency-benchmark.js
+
+{
+  "benchmark": "three-line-consistency-soundness-v1",
+  "cases": 220,
+  "gridSizes": "5x5-15x15",
+  "budgets": [
+    1,
+    250,
+    2000,
+    12000,
+    50000
+  ],
+  "falseContradictions": 0,
+  "wrongDeductions": 0,
+  "deductions": 18533,
+  "casesUsingThreeLineConsistency": 3,
+  "totalThreeLineChecks": 209420,
+  "totalRemovedPatterns": 15,
+  "maxChecksInCase": 49990,
+  "solvedCases": 167,
+  "handReviewedFixture": {
+    "solved": true,
+    "forcedByTechnique": 13,
+    "removedPatterns": 15,
+    "checks": 289
+  },
+  "elapsedMs": 79.37,
+  "scope": "Known-solution randomized partial boards and one targeted fixture; sampled soundness evidence, not a formal proof or human-difficulty calibration."
+}
+===== bench:four-line =====
+
+> nonodream@1.19.0 bench:four-line
+> node benchmarks/four-line-consistency-benchmark.js
+
+{
+  "benchmark": "four-line-consistency-v2",
+  "handReviewedPartialStateFixture": {
+    "grid": "11x11",
+    "threeLineBaseline": "stalled",
+    "forcedCells": [
+      {
+        "row": 0,
+        "col": 4,
+        "value": 0
+      },
+      {
+        "row": 4,
+        "col": 4,
+        "value": 1
+      }
+    ],
+    "removedPatterns": 1,
+    "fourLineChecks": 49991,
+    "independentlyDisprovedOppositeValues": 2,
+    "oracle": "independent row-mask exact-search oracle with initial marks",
+    "propagationCycles": 2,
+    "rowChecks": 29514,
+    "columnChecks": 20477
+  },
+  "isolatedAxisRegression": {
+    "rowOnlyPatternRemovals": 0,
+    "columnOnlyPatternRemovals": 2,
+    "columnOnlyForcedCells": 2,
+    "columnOnlyPropagationCycles": 2,
+    "rowOnlyChecks": 49991,
+    "columnOnlyChecks": 49993
+  },
+  "budgetSweep": [
+    {
+      "budget": 1,
+      "checksUsed": 0,
+      "patternRemovals": 0,
+      "forcedCells": 0
+    },
+    {
+      "budget": 100,
+      "checksUsed": 99,
+      "patternRemovals": 0,
+      "forcedCells": 0
+    },
+    {
+      "budget": 1000,
+      "checksUsed": 993,
+      "patternRemovals": 0,
+      "forcedCells": 0
+    },
+    {
+      "budget": 12000,
+      "checksUsed": 11992,
+      "patternRemovals": 0,
+      "forcedCells": 0
+    },
+    {
+      "budget": 25000,
+      "checksUsed": 24995,
+      "patternRemovals": 0,
+      "forcedCells": 0
+    },
+    {
+      "budget": 49984,
+      "checksUsed": 49980,
+      "patternRemovals": 1,
+      "forcedCells": 2
+    },
+    {
+      "budget": 50000,
+      "checksUsed": 49991,
+      "patternRemovals": 1,
+      "forcedCells": 2
+    }
+  ],
+  "generatedUniquePuzzleFixture": {
+    "grid": "15x15",
+    "productionBaselineWithoutFourLine": "stalled",
+    "productionSolverWithFourLine": "solved",
+    "fourLineChecks": 49988,
+    "removedPatterns": 8,
+    "forcedCells": [
+      {
+        "row": 4,
+        "col": 4,
+        "value": 0
+      },
+      {
+        "row": 7,
+        "col": 4,
+        "value": 0
+      },
+      {
+        "row": 8,
+        "col": 2,
+        "value": 0
+      }
+    ],
+    "independentExactOracle": {
+      "count": 1,
+      "nodes": 492954,
+      "exhausted": false,
+      "orientation": "columns"
+    }
+  },
+  "generated15x15ActivationSweep": {
+    "samples": 60,
+    "generated": 60,
+    "failures": 0,
+    "fourLineActivations": 1,
+    "maximumObservedFourLineChecks": 49988,
+    "maximumGenerationMs": 682.39,
+    "totalElapsedMs": 5923.15,
+    "note": "Generated puzzles are production-validated for uniqueness by the game generator; only the named 15x15 fixture above received independent exact-oracle verification."
+  },
+  "randomizedSoundness": {
+    "cases": 220,
+    "gridSizes": "5x5-15x15",
+    "budgets": [
+      1,
+      1000,
+      12000,
+      50000
+    ],
+    "falseContradictions": 0,
+    "wrongDeductions": 0,
+    "committedCells": 23701,
+    "fourLineActivations": 6,
+    "totalFourLineChecks": 587822
+  },
+  "elapsedMs": 7248.37,
+  "scope": "Targeted partial-board fixture plus bounded randomized known-solution checks; not a formal proof and not human-difficulty calibration."
+}
+===== bench:five-line =====
+
+> nonodream@1.19.0 bench:five-line
+> node benchmarks/five-line-consistency-benchmark.js
+
+# NonoDream five-line and hybrid-domain benchmark
+Runtime: v22.16.0; linux/x64
+
+## Shared hybrid solver: blank-board results without five-line work
+| Fixture | Grid | Three checks / removals | Four checks / removals | Five checks | Shared-domain prunings | Exact oracle nodes |
+|---|---:|---:|---:|---:|---:|---:|
+| five-line-unique-8x8-column-quintuple-01 | 8x8 | 49703 / 15 | 49986 / 24 | 0 | 39 | 2449 |
+| five-line-unique-8x8-row-quintuple-transpose-01 | 8x8 | 49770 / 15 | 49860 / 24 | 0 | 39 | 2449 |
+
+## Isolated five-line proofs from the historical v1.17 four-line-stall states
+| Fixture | Axis | Five-line checks | Pattern removals | Forced cells | Opposite values rejected |
+|---|---|---:|---:|---:|---:|
+| five-line-unique-8x8-column-quintuple-01 | columns | 5647 | 4 | 2 | 2 |
+| five-line-unique-8x8-row-quintuple-transpose-01 | rows | 11303 | 4 | 2 | 2 |
+
+Random known-solution cases: 220; false contradictions: 0; wrong deductions: 0; committed cells: 23484
+Five-line activations: 2; total checks: 699792; max checks: 50000
+Activation by grid size:
+- 5×5: 0/20; checks 179; max 61
+- 6×6: 0/20; checks 400; max 224
+- 7×7: 0/20; checks 5255; max 1323
+- 8×8: 1/20; checks 10649; max 5757
+- 9×9: 0/20; checks 15151; max 4788
+- 10×10: 0/20; checks 51454; max 20554
+- 11×11: 0/20; checks 83782; max 19572
+- 12×12: 0/20; checks 62069; max 35088
+- 13×13: 0/20; checks 169946; max 49998
+- 14×14: 1/20; checks 156966; max 49992
+- 15×15: 0/20; checks 143941; max 50000
+Elapsed: 288.16 ms
+PASS: fixtures are independently unique, isolated five-line proofs remain valid, and hybrid known-solution deductions are sound in this bounded sample.

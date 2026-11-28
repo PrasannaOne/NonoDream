@@ -1,0 +1,8 @@
+
+> nonodream@1.16.0 bench:natural-start
+> node benchmarks/cold-start-benchmark.js
+
+NonoDream natural cold-start and first-observation benchmark
+unclassified player: immediate=7x7 generationMastery=0.30 targetPercentile=0.173 contradictionBudget=0 pairBudget=0
+after first completion: measuredMastery=0.327 outcomes=1
+Natural cold-start checks passed.

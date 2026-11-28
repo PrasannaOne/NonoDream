@@ -1,0 +1,33 @@
+
+> nonodream@1.16.0 bench:expert-pool:smoke
+> node benchmarks/expert-candidate-pool-benchmark.js --smoke
+
+# NonoDream 15×15 expert candidate-pool comparison
+Runtime: v22.16.0; linux/x64; 4 paired deterministic seeds (integrated smoke).
+Same expert skill profile and seeds compared at candidate pools of 3 and 5. Independent exact row-mask checks run on the first 4 seed(s), with a 5,000,000-node cap per unique puzzle; other selected puzzles retain the production generator's uniqueness check only.
+Adaptive candidate-count policy for this expert profile: 5.
+Advanced means the selected production solver trace contains at least one contradiction, forcing-pair, line-pattern, three-line, four-line, five-line or paired-line technique. This is not a human-difficulty label.
+
+| Measure | 3 candidates | 5 candidates |
+|---|---:|---:|
+| Successful selected puzzles | 4/4 | 4/4 |
+| Advanced-technique puzzles | 1/4 (25%) | 3/4 (75%) |
+| Mean engine score | 48.383 | 84.71 |
+| Mean generation time | 364.22 ms | 558.18 ms |
+| Median generation time | 359.56 ms | 557.76 ms |
+| P90 generation time | 616.46 ms | 714.9 ms |
+| Maximum generation time | 616.46 ms | 714.9 ms |
+| Mean attempts to first valid puzzle | 2.75 | 4.75 |
+| Independent oracle confirmed | 4 checked results | 4 checked results |
+| Mean DFS nodes (confirmed cases) | 137483 | 158681 |
+
+## Aggregate technique trace steps
+| Technique | 3 candidates | 5 candidates |
+|---|---:|---:|
+| line-overlap | 254 | 302 |
+| line-pattern-contradiction-proof | 0 | 4 |
+| single-cell-contradiction-proof | 2 | 14 |
+| single-line-pattern | 106 | 103 |
+
+Unique selected puzzle fingerprints: 6; independent unique confirmations: 6; oracle-incomplete cases: 0; oracle-not-run fingerprints: 0; total benchmark wall time: 6979.84 ms.
+Scope: deterministic engine-profile comparison only. It does not establish perceived difficulty, solve time or novice/expert recognition in real people.

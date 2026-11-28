@@ -1,0 +1,11 @@
+
+> nonodream@1.15.0 bench:paired
+> node benchmarks/paired-line-consistency-benchmark.js
+
+NonoDream paired-line consistency benchmark
+Runtime samples: 250 per mode after 30 warm-up solves
+Unique solution: true
+Baseline: stalled; mean 0.030ms, median 0.017ms, P90 0.049ms, max 0.462ms
+Paired-line: solved; mean 0.062ms, median 0.043ms, P90 0.097ms, max 0.264ms
+Checks: 79; patterns removed: 16
+Correct reconstructed solution: true

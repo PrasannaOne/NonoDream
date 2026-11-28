@@ -1,0 +1,116 @@
+
+> nonodream@1.20.0 bench:hybrid-stress
+> node benchmarks/hybrid-adversarial-stress-v1.20.0.js
+
+# NonoDream v1.20.0 hybrid adversarial stress
+Runtime: v22.16.0; linux/x64
+Cases: 100 (5 sizes × 5 structures × 4 reveal rates); per-stage proof budget: 50000
+Solved: 66; safely stalled: 34; false contradictions: 0; wrong commitments: 0; budget overruns: 0
+Latency ms: mean 3.470; median 0.135; P90 7.226; max 34.227
+Maximum hybrid re-propagation rounds: 1; maximum line candidate count: 495
+Grouped-band checks: 109719; shared-domain pattern prunings: 1364
+
+| Grid | Structure | Revealed | Status | ms | Hybrid rounds | Grouped checks | Max candidates |
+|---:|---|---:|---|---:|---:|---:|---:|
+| 11×11 | checkerboard | 0% | solved | 2.68 | 0 | 0 | 21 |
+| 11×11 | checkerboard | 8% | solved | 0.16 | 0 | 0 | 21 |
+| 11×11 | checkerboard | 20% | solved | 0.16 | 0 | 0 | 6 |
+| 11×11 | checkerboard | 40% | solved | 0.15 | 0 | 0 | 2 |
+| 11×11 | vertical-stripes | 0% | solved | 0.11 | 0 | 0 | 1 |
+| 11×11 | vertical-stripes | 8% | solved | 0.63 | 0 | 0 | 1 |
+| 11×11 | vertical-stripes | 20% | solved | 0.12 | 0 | 0 | 1 |
+| 11×11 | vertical-stripes | 40% | solved | 0.11 | 0 | 0 | 1 |
+| 11×11 | diagonal | 0% | stalled | 28.03 | 0 | 0 | 84 |
+| 11×11 | diagonal | 8% | stalled | 27.43 | 1 | 0 | 84 |
+| 11×11 | diagonal | 20% | stalled | 30.87 | 0 | 0 | 62 |
+| 11×11 | diagonal | 40% | stalled | 34.23 | 1 | 1556 | 29 |
+| 11×11 | quadrants | 0% | stalled | 26.82 | 1 | 1904 | 7 |
+| 11×11 | quadrants | 8% | solved | 0.09 | 0 | 0 | 7 |
+| 11×11 | quadrants | 20% | solved | 0.10 | 0 | 0 | 5 |
+| 11×11 | quadrants | 40% | solved | 0.05 | 0 | 0 | 3 |
+| 11×11 | seeded-random | 0% | solved | 1.27 | 0 | 0 | 70 |
+| 11×11 | seeded-random | 8% | stalled | 10.52 | 0 | 159 | 56 |
+| 11×11 | seeded-random | 20% | stalled | 10.54 | 0 | 306 | 35 |
+| 11×11 | seeded-random | 40% | solved | 0.13 | 0 | 0 | 12 |
+| 12×12 | checkerboard | 0% | stalled | 22.97 | 1 | 3848 | 7 |
+| 12×12 | checkerboard | 8% | solved | 0.14 | 0 | 0 | 7 |
+| 12×12 | checkerboard | 20% | solved | 0.16 | 0 | 0 | 7 |
+| 12×12 | checkerboard | 40% | solved | 0.10 | 0 | 0 | 5 |
+| 12×12 | vertical-stripes | 0% | solved | 0.10 | 0 | 0 | 7 |
+| 12×12 | vertical-stripes | 8% | solved | 0.09 | 0 | 0 | 7 |
+| 12×12 | vertical-stripes | 20% | solved | 0.09 | 0 | 0 | 6 |
+| 12×12 | vertical-stripes | 40% | solved | 0.09 | 0 | 0 | 3 |
+| 12×12 | diagonal | 0% | stalled | 3.53 | 0 | 0 | 126 |
+| 12×12 | diagonal | 8% | stalled | 5.31 | 1 | 0 | 126 |
+| 12×12 | diagonal | 20% | stalled | 2.98 | 1 | 0 | 91 |
+| 12×12 | diagonal | 40% | stalled | 4.26 | 0 | 426 | 10 |
+| 12×12 | quadrants | 0% | stalled | 5.06 | 1 | 3848 | 7 |
+| 12×12 | quadrants | 8% | solved | 0.07 | 0 | 0 | 7 |
+| 12×12 | quadrants | 20% | solved | 0.05 | 0 | 0 | 5 |
+| 12×12 | quadrants | 40% | solved | 0.03 | 0 | 0 | 2 |
+| 12×12 | seeded-random | 0% | solved | 0.14 | 0 | 0 | 84 |
+| 12×12 | seeded-random | 8% | solved | 0.11 | 0 | 0 | 62 |
+| 12×12 | seeded-random | 20% | solved | 0.13 | 0 | 0 | 46 |
+| 12×12 | seeded-random | 40% | solved | 0.17 | 0 | 0 | 23 |
+| 13×13 | checkerboard | 0% | solved | 0.11 | 0 | 0 | 28 |
+| 13×13 | checkerboard | 8% | solved | 0.18 | 0 | 0 | 28 |
+| 13×13 | checkerboard | 20% | solved | 0.10 | 0 | 0 | 28 |
+| 13×13 | checkerboard | 40% | solved | 0.09 | 0 | 0 | 2 |
+| 13×13 | vertical-stripes | 0% | solved | 0.07 | 0 | 0 | 1 |
+| 13×13 | vertical-stripes | 8% | solved | 0.07 | 0 | 0 | 1 |
+| 13×13 | vertical-stripes | 20% | solved | 0.07 | 0 | 0 | 1 |
+| 13×13 | vertical-stripes | 40% | solved | 0.08 | 0 | 0 | 1 |
+| 13×13 | diagonal | 0% | stalled | 2.02 | 0 | 0 | 210 |
+| 13×13 | diagonal | 8% | stalled | 3.49 | 1 | 0 | 210 |
+| 13×13 | diagonal | 20% | stalled | 4.98 | 0 | 0 | 107 |
+| 13×13 | diagonal | 40% | stalled | 14.57 | 0 | 42396 | 45 |
+| 13×13 | quadrants | 0% | stalled | 14.33 | 1 | 3872 | 8 |
+| 13×13 | quadrants | 8% | solved | 0.07 | 0 | 0 | 8 |
+| 13×13 | quadrants | 20% | solved | 0.07 | 0 | 0 | 7 |
+| 13×13 | quadrants | 40% | solved | 0.03 | 0 | 0 | 5 |
+| 13×13 | seeded-random | 0% | solved | 0.34 | 0 | 0 | 126 |
+| 13×13 | seeded-random | 8% | solved | 0.36 | 0 | 0 | 165 |
+| 13×13 | seeded-random | 20% | stalled | 5.14 | 0 | 182 | 46 |
+| 13×13 | seeded-random | 40% | solved | 0.12 | 0 | 0 | 19 |
+| 14×14 | checkerboard | 0% | stalled | 7.23 | 1 | 8504 | 8 |
+| 14×14 | checkerboard | 8% | solved | 0.12 | 0 | 0 | 8 |
+| 14×14 | checkerboard | 20% | solved | 0.08 | 0 | 0 | 8 |
+| 14×14 | checkerboard | 40% | solved | 0.08 | 0 | 0 | 6 |
+| 14×14 | vertical-stripes | 0% | solved | 0.06 | 0 | 0 | 8 |
+| 14×14 | vertical-stripes | 8% | solved | 0.06 | 0 | 0 | 8 |
+| 14×14 | vertical-stripes | 20% | solved | 0.06 | 0 | 0 | 6 |
+| 14×14 | vertical-stripes | 40% | solved | 0.07 | 0 | 0 | 5 |
+| 14×14 | diagonal | 0% | stalled | 2.76 | 0 | 0 | 330 |
+| 14×14 | diagonal | 8% | stalled | 5.05 | 1 | 0 | 330 |
+| 14×14 | diagonal | 20% | stalled | 3.93 | 0 | 0 | 330 |
+| 14×14 | diagonal | 40% | stalled | 5.22 | 0 | 21676 | 165 |
+| 14×14 | quadrants | 0% | stalled | 5.47 | 1 | 8504 | 8 |
+| 14×14 | quadrants | 8% | solved | 0.09 | 0 | 0 | 8 |
+| 14×14 | quadrants | 20% | solved | 0.05 | 0 | 0 | 6 |
+| 14×14 | quadrants | 40% | solved | 0.05 | 0 | 0 | 3 |
+| 14×14 | seeded-random | 0% | stalled | 5.76 | 0 | 559 | 330 |
+| 14×14 | seeded-random | 8% | stalled | 6.20 | 1 | 808 | 330 |
+| 14×14 | seeded-random | 20% | solved | 0.21 | 0 | 0 | 70 |
+| 14×14 | seeded-random | 40% | solved | 0.12 | 0 | 0 | 13 |
+| 15×15 | checkerboard | 0% | solved | 0.06 | 0 | 0 | 36 |
+| 15×15 | checkerboard | 8% | solved | 0.06 | 0 | 0 | 36 |
+| 15×15 | checkerboard | 20% | solved | 0.06 | 0 | 0 | 20 |
+| 15×15 | checkerboard | 40% | solved | 0.06 | 0 | 0 | 4 |
+| 15×15 | vertical-stripes | 0% | solved | 0.05 | 0 | 0 | 1 |
+| 15×15 | vertical-stripes | 8% | solved | 0.27 | 0 | 0 | 1 |
+| 15×15 | vertical-stripes | 20% | solved | 0.08 | 0 | 0 | 1 |
+| 15×15 | vertical-stripes | 40% | solved | 0.04 | 0 | 0 | 1 |
+| 15×15 | diagonal | 0% | stalled | 3.90 | 0 | 0 | 495 |
+| 15×15 | diagonal | 8% | stalled | 3.35 | 0 | 0 | 495 |
+| 15×15 | diagonal | 20% | stalled | 5.14 | 1 | 0 | 367 |
+| 15×15 | diagonal | 40% | stalled | 6.74 | 1 | 0 | 194 |
+| 15×15 | quadrants | 0% | stalled | 5.98 | 1 | 8528 | 9 |
+| 15×15 | quadrants | 8% | solved | 0.07 | 0 | 0 | 9 |
+| 15×15 | quadrants | 20% | solved | 0.05 | 0 | 0 | 9 |
+| 15×15 | quadrants | 40% | solved | 0.06 | 0 | 0 | 3 |
+| 15×15 | seeded-random | 0% | solved | 0.47 | 0 | 0 | 252 |
+| 15×15 | seeded-random | 8% | stalled | 6.16 | 0 | 1216 | 252 |
+| 15×15 | seeded-random | 20% | stalled | 5.53 | 0 | 1427 | 126 |
+| 15×15 | seeded-random | 40% | solved | 0.22 | 0 | 0 | 40 |
+
+PASS: all commitments matched their known completions and every proof-work counter stayed within its configured budget.

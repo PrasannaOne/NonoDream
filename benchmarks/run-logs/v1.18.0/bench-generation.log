@@ -1,0 +1,43 @@
+
+> nonodream@1.18.0 bench
+> node benchmarks/generation-benchmark.js
+
+# NonoDream full-grid adaptive generation benchmark
+Node v22.16.0; linux/x64; 3 samples per profile and size.
+All timings include generation, uniqueness + logical validation, trace collection, difficulty analysis and candidate selection.
+
+| Profile | Grid | Single-cell budget | Pair budget | Line-proof budget | Nested depth | Three-line budget | Three-line checks avg | Patterns removed | Nested probes avg | Samples | Candidates validated | Candidate rejects | Mean | Median | P90 | Max |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| new-player | 5×5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 2.28 ms | 2.32 ms | 2.59 ms | 2.59 ms |
+| new-player | 6×6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 3.84 ms | 4.68 ms | 5.52 ms | 5.52 ms |
+| new-player | 7×7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 3.36 ms | 2.98 ms | 4.33 ms | 4.33 ms |
+| new-player | 8×8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 3.08 ms | 3.5 ms | 3.71 ms | 3.71 ms |
+| new-player | 9×9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 2.29 ms | 2.27 ms | 2.34 ms | 2.34 ms |
+| new-player | 10×10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 3.54 ms | 3.37 ms | 4.32 ms | 4.32 ms |
+| new-player | 11×11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 4.3 ms | 4.35 ms | 5.46 ms | 5.46 ms |
+| new-player | 12×12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 6.28 ms | 6.24 ms | 6.78 ms | 6.78 ms |
+| new-player | 13×13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 18.71 ms | 21.03 ms | 24.99 ms | 24.99 ms |
+| new-player | 14×14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 21.46 ms | 16.2 ms | 34.87 ms | 34.87 ms |
+| new-player | 15×15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 37.87 ms | 34.49 ms | 59.08 ms | 59.08 ms |
+| careful-learner | 5×5 | 2 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 1.45 ms | 1.71 ms | 1.85 ms | 1.85 ms |
+| careful-learner | 6×6 | 2 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 3.04 ms | 3.46 ms | 3.81 ms | 3.81 ms |
+| careful-learner | 7×7 | 2 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 2.73 ms | 1.93 ms | 4.99 ms | 4.99 ms |
+| careful-learner | 8×8 | 2 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 2.51 ms | 2.68 ms | 3.48 ms | 3.48 ms |
+| careful-learner | 9×9 | 2 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 9.09 ms | 10.21 ms | 14.47 ms | 14.47 ms |
+| careful-learner | 10×10 | 2 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 8.91 ms | 5.94 ms | 17.56 ms | 17.56 ms |
+| careful-learner | 11×11 | 2 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 14.15 ms | 14.61 ms | 20.36 ms | 20.36 ms |
+| careful-learner | 12×12 | 2 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 17.62 ms | 18.09 ms | 22.64 ms | 22.64 ms |
+| careful-learner | 13×13 | 2 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 33.27 ms | 36.18 ms | 45.3 ms | 45.3 ms |
+| careful-learner | 14×14 | 2 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 42.59 ms | 36.41 ms | 64.66 ms | 64.66 ms |
+| careful-learner | 15×15 | 2 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 34.86 ms | 30.82 ms | 52.11 ms | 52.11 ms |
+| experienced | 5×5 | 14 | 2 | 10 | 2 | 10312 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 5.23 ms | 5.12 ms | 6.22 ms | 6.22 ms |
+| experienced | 6×6 | 14 | 2 | 10 | 2 | 10312 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 2.96 ms | 1.13 ms | 6.9 ms | 6.9 ms |
+| experienced | 7×7 | 14 | 2 | 10 | 2 | 10312 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 20.44 ms | 20.27 ms | 39.3 ms | 39.3 ms |
+| experienced | 8×8 | 14 | 2 | 10 | 2 | 10312 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 33.08 ms | 31.73 ms | 61.24 ms | 61.24 ms |
+| experienced | 9×9 | 14 | 2 | 10 | 2 | 10312 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 30.86 ms | 22.8 ms | 57.27 ms | 57.27 ms |
+| experienced | 10×10 | 14 | 2 | 10 | 2 | 10312 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 69.59 ms | 50.02 ms | 119.44 ms | 119.44 ms |
+| experienced | 11×11 | 14 | 2 | 10 | 2 | 10312 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 128.2 ms | 120.31 ms | 154.59 ms | 154.59 ms |
+| experienced | 12×12 | 14 | 2 | 10 | 2 | 10312 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 117.63 ms | 106.85 ms | 161.11 ms | 161.11 ms |
+| experienced | 13×13 | 14 | 2 | 10 | 2 | 10312 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 121.66 ms | 147.42 ms | 175.4 ms | 175.4 ms |
+| experienced | 14×14 | 14 | 2 | 10 | 2 | 10312 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 287.06 ms | 219.97 ms | 454.81 ms | 454.81 ms |
+| experienced | 15×15 | 14 | 2 | 10 | 2 | 10312 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 279.34 ms | 208.73 ms | 500.52 ms | 500.52 ms |

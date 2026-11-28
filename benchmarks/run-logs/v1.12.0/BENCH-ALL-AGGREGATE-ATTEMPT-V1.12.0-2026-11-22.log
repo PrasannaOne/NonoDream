@@ -1,0 +1,344 @@
+
+> nonodream@1.12.0 bench:all
+> npm run bench && npm run bench:reasoning && npm run bench:paired && npm run bench:corpus && npm run bench:diversity && npm run bench:clues && npm run bench:nested && npm run bench:feedback && npm run bench:progression && npm run bench:calibration && npm run bench:natural-start && npm run bench:oracle && npm run bench:soundness && npm run bench:expert-pool:smoke && npm run bench:stress && npm run simulate
+
+
+> nonodream@1.12.0 bench
+> node benchmarks/generation-benchmark.js
+
+# NonoDream full-grid adaptive generation benchmark
+Node v22.16.0; linux/x64; 3 samples per profile and size.
+All timings include generation, uniqueness + logical validation, trace collection, difficulty analysis and candidate selection.
+
+| Profile | Grid | Single-cell budget | Pair budget | Line-proof budget | Nested depth | Nested probes avg | Samples | Candidates validated | Candidate rejects | Mean | Median | P90 | Max |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| new-player | 5×5 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 5.37 ms | 5.47 ms | 5.83 ms | 5.83 ms |
+| new-player | 6×6 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 2.79 ms | 2.37 ms | 4.13 ms | 4.13 ms |
+| new-player | 7×7 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 4.56 ms | 4.32 ms | 5.04 ms | 5.04 ms |
+| new-player | 8×8 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 4.83 ms | 4.43 ms | 7.07 ms | 7.07 ms |
+| new-player | 9×9 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 4.15 ms | 3.85 ms | 5.02 ms | 5.02 ms |
+| new-player | 10×10 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 5.02 ms | 4.52 ms | 6.07 ms | 6.07 ms |
+| new-player | 11×11 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 7.83 ms | 7.74 ms | 11.33 ms | 11.33 ms |
+| new-player | 12×12 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 9.31 ms | 8.56 ms | 11.02 ms | 11.02 ms |
+| new-player | 13×13 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 19.14 ms | 20.69 ms | 26.51 ms | 26.51 ms |
+| new-player | 14×14 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 30.61 ms | 27.14 ms | 45.49 ms | 45.49 ms |
+| new-player | 15×15 | 0 | 0 | 0 | 0 | 0 | 3/3 | 9/9 | 0 | 56.18 ms | 46.77 ms | 93.48 ms | 93.48 ms |
+| careful-learner | 5×5 | 2 | 1 | 2 | 0 | 0 | 3/3 | 9/9 | 0 | 2.49 ms | 2.51 ms | 4.13 ms | 4.13 ms |
+| careful-learner | 6×6 | 2 | 1 | 2 | 0 | 0 | 3/3 | 9/9 | 0 | 3.91 ms | 3.7 ms | 5.05 ms | 5.05 ms |
+| careful-learner | 7×7 | 2 | 1 | 2 | 0 | 0 | 3/3 | 9/9 | 0 | 4.01 ms | 2.84 ms | 7.36 ms | 7.36 ms |
+| careful-learner | 8×8 | 2 | 1 | 2 | 0 | 0 | 3/3 | 9/9 | 0 | 3.98 ms | 4.36 ms | 5 ms | 5 ms |
+| careful-learner | 9×9 | 2 | 1 | 2 | 0 | 0 | 3/3 | 9/9 | 0 | 7.14 ms | 3.23 ms | 15.24 ms | 15.24 ms |
+| careful-learner | 10×10 | 2 | 1 | 2 | 0 | 0 | 3/3 | 9/9 | 0 | 10.33 ms | 8.23 ms | 17.51 ms | 17.51 ms |
+| careful-learner | 11×11 | 2 | 1 | 2 | 0 | 0 | 3/3 | 9/9 | 0 | 12.58 ms | 9.83 ms | 18.56 ms | 18.56 ms |
+| careful-learner | 12×12 | 2 | 1 | 2 | 0 | 0 | 3/3 | 9/9 | 0 | 23.54 ms | 26.63 ms | 27.92 ms | 27.92 ms |
+| careful-learner | 13×13 | 2 | 1 | 2 | 0 | 0 | 3/3 | 9/9 | 0 | 42.12 ms | 53.28 ms | 53.32 ms | 53.32 ms |
+| careful-learner | 14×14 | 2 | 1 | 2 | 0 | 0 | 3/3 | 9/9 | 0 | 65.21 ms | 60.84 ms | 101.87 ms | 101.87 ms |
+| careful-learner | 15×15 | 2 | 1 | 2 | 0 | 0 | 3/3 | 9/9 | 0 | 55.65 ms | 44.97 ms | 90.05 ms | 90.05 ms |
+| experienced | 5×5 | 14 | 2 | 10 | 2 | 0 | 3/3 | 9/9 | 0 | 6.12 ms | 6.33 ms | 6.35 ms | 6.35 ms |
+| experienced | 6×6 | 14 | 2 | 10 | 2 | 0 | 3/3 | 9/9 | 0 | 2.21 ms | 1.36 ms | 4.21 ms | 4.21 ms |
+| experienced | 7×7 | 14 | 2 | 10 | 2 | 0 | 3/3 | 9/9 | 0 | 11.21 ms | 7.33 ms | 25 ms | 25 ms |
+| experienced | 8×8 | 14 | 2 | 10 | 2 | 0 | 3/3 | 9/9 | 0 | 29.78 ms | 15.54 ms | 67.07 ms | 67.07 ms |
+| experienced | 9×9 | 14 | 2 | 10 | 2 | 0 | 3/3 | 9/9 | 0 | 37.25 ms | 27.37 ms | 69.19 ms | 69.19 ms |
+| experienced | 10×10 | 14 | 2 | 10 | 2 | 0 | 3/3 | 9/9 | 0 | 88.11 ms | 59.26 ms | 146.26 ms | 146.26 ms |
+| experienced | 11×11 | 14 | 2 | 10 | 2 | 0 | 3/3 | 9/9 | 0 | 113.85 ms | 112.78 ms | 142.93 ms | 142.93 ms |
+| experienced | 12×12 | 14 | 2 | 10 | 2 | 0 | 3/3 | 9/9 | 0 | 141.89 ms | 146.48 ms | 185.6 ms | 185.6 ms |
+| experienced | 13×13 | 14 | 2 | 10 | 2 | 0 | 3/3 | 9/9 | 0 | 142.93 ms | 173.61 ms | 221.29 ms | 221.29 ms |
+| experienced | 14×14 | 14 | 2 | 10 | 2 | 0 | 3/3 | 9/9 | 0 | 326.48 ms | 280.83 ms | 491.55 ms | 491.55 ms |
+| experienced | 15×15 | 14 | 2 | 10 | 2 | 0 | 3/3 | 9/9 | 0 | 350.07 ms | 242.49 ms | 645.6 ms | 645.6 ms |
+
+> nonodream@1.12.0 bench:reasoning
+> node benchmarks/human-reasoning-benchmark.js
+
+NonoDream human-reasoning regression benchmark
+Fixtures are correctness checks, not human-calibrated difficulty labels.
+
+PASS line-consensus-5x5                     2.94 ms  15 trace steps
+PASS single-cell-contradiction-7x7          1.83 ms  27 trace steps
+PASS two-cell-forcing-5x5                   2.03 ms  12 trace steps
+PASS line-pattern-contradiction-5x5         1.16 ms  15 trace steps
+PASS nested-line-pattern-proof-7x7          6.00 ms  21 trace steps
+PASS paired-line-consistency-5x5            0.90 ms  7 trace steps
+
+6/6 fixtures passed.
+
+> nonodream@1.12.0 bench:paired
+> node benchmarks/paired-line-consistency-benchmark.js
+
+NonoDream paired-line consistency benchmark
+Runtime samples: 250 per mode after 30 warm-up solves
+Unique solution: true
+Baseline: stalled; mean 0.051ms, median 0.024ms, P90 0.101ms, max 1.186ms
+Paired-line: solved; mean 0.086ms, median 0.058ms, P90 0.164ms, max 0.432ms
+Checks: 79; patterns removed: 16
+Correct reconstructed solution: true
+
+> nonodream@1.12.0 bench:corpus
+> node benchmarks/reference-corpus-benchmark.js
+
+PASS nd13-05-1 3.09ms profile=baseline pairChecks=0
+PASS nd13-05-2 0.65ms profile=developing pairChecks=0
+PASS nd13-05-3 0.14ms profile=experienced pairChecks=0
+PASS nd13-05-4 1.66ms profile=baseline pairChecks=0
+PASS nd13-05-5 0.16ms profile=experienced pairChecks=0
+PASS nd13-06-1 0.18ms profile=baseline pairChecks=0
+PASS nd13-06-2 0.67ms profile=developing pairChecks=0
+PASS nd13-06-3 0.50ms profile=experienced pairChecks=0
+PASS nd13-06-4 0.24ms profile=baseline pairChecks=0
+PASS nd13-06-5 0.22ms profile=experienced pairChecks=0
+PASS nd13-07-1 1.05ms profile=baseline pairChecks=0
+PASS nd13-07-2 0.17ms profile=developing pairChecks=0
+PASS nd13-07-3 0.81ms profile=experienced pairChecks=0
+PASS nd13-07-4 0.19ms profile=baseline pairChecks=0
+PASS nd13-07-5 0.53ms profile=experienced pairChecks=0
+PASS nd13-08-1 2.04ms profile=baseline pairChecks=0
+PASS nd13-08-2 0.87ms profile=developing pairChecks=0
+PASS nd13-08-3 0.50ms profile=experienced pairChecks=0
+PASS nd13-08-4 1.02ms profile=baseline pairChecks=0
+PASS nd13-08-5 0.37ms profile=experienced pairChecks=0
+PASS nd13-09-1 0.35ms profile=baseline pairChecks=0
+PASS nd13-09-2 1.01ms profile=developing pairChecks=0
+PASS nd13-09-3 0.59ms profile=experienced pairChecks=0
+PASS nd13-09-4 0.85ms profile=baseline pairChecks=0
+PASS nd13-09-5 0.42ms profile=experienced pairChecks=0
+PASS nd13-10-1 0.94ms profile=baseline pairChecks=0
+PASS nd13-10-2 1.05ms profile=developing pairChecks=0
+PASS nd13-10-3 0.58ms profile=experienced pairChecks=0
+PASS nd13-10-4 1.47ms profile=baseline pairChecks=0
+PASS nd13-10-5 0.50ms profile=experienced pairChecks=0
+PASS nd13-11-1 1.39ms profile=baseline pairChecks=0
+PASS nd13-11-2 1.17ms profile=developing pairChecks=0
+PASS nd13-11-3 0.73ms profile=experienced pairChecks=0
+PASS nd13-11-4 0.65ms profile=baseline pairChecks=0
+PASS nd13-11-5 0.79ms profile=experienced pairChecks=0
+PASS nd13-12-1 5.70ms profile=baseline pairChecks=0
+PASS nd13-12-2 2.11ms profile=developing pairChecks=0
+PASS nd13-12-3 2.57ms profile=experienced pairChecks=0
+PASS nd13-12-4 0.46ms profile=baseline pairChecks=0
+PASS nd13-12-5 2.97ms profile=experienced pairChecks=0
+PASS nd13-13-1 0.95ms profile=baseline pairChecks=0
+PASS nd13-13-2 0.66ms profile=developing pairChecks=0
+PASS nd13-13-3 1.48ms profile=experienced pairChecks=0
+PASS nd13-13-4 3.42ms profile=baseline pairChecks=0
+PASS nd13-13-5 1.05ms profile=experienced pairChecks=0
+PASS nd13-14-1 2.89ms profile=baseline pairChecks=0
+PASS nd13-14-2 12.27ms profile=developing pairChecks=0
+PASS nd13-14-3 1.50ms profile=experienced pairChecks=0
+PASS nd13-14-4 4.17ms profile=baseline pairChecks=0
+PASS nd13-14-5 1.36ms profile=experienced pairChecks=0
+PASS nd13-15-1 7.04ms profile=baseline pairChecks=0
+PASS nd13-15-2 1.83ms profile=developing pairChecks=0
+PASS nd13-15-3 2.07ms profile=experienced pairChecks=0
+PASS nd13-15-4 1.94ms profile=baseline pairChecks=0
+PASS nd13-15-5 3.32ms profile=experienced pairChecks=0
+
+NonoDream v1.3 reference corpus
+5x5: 5 cases, avg 1.14ms, max 3.09ms
+6x6: 5 cases, avg 0.36ms, max 0.67ms
+7x7: 5 cases, avg 0.55ms, max 1.05ms
+8x8: 5 cases, avg 0.96ms, max 2.04ms
+9x9: 5 cases, avg 0.65ms, max 1.01ms
+10x10: 5 cases, avg 0.91ms, max 1.47ms
+11x11: 5 cases, avg 0.95ms, max 1.39ms
+12x12: 5 cases, avg 2.76ms, max 5.70ms
+13x13: 5 cases, avg 1.51ms, max 3.42ms
+14x14: 5 cases, avg 4.44ms, max 12.27ms
+15x15: 5 cases, avg 3.24ms, max 7.04ms
+55/55 passed in 94.59ms
+
+> nonodream@1.12.0 bench:diversity
+> node benchmarks/diversity-benchmark.js
+
+# NonoDream solution-pattern diversity benchmark
+Node v22.16.0; linux/x64; 12 sequential puzzles per grid size.
+Each next puzzle receives the previous 32 solution-pattern signatures. Generation still performs exact uniqueness and enabled human-logic validation.
+
+| Grid | Generated | Exact repeats | Near-repeat violations | Mean nearest-pattern novelty | Min distance (cells) | Mean generation | Max generation |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5×5 | 12/12 | 0 | 0 | 0.347 | 5 | 2.793 ms | 17.97 ms |
+| 6×6 | 12/12 | 0 | 0 | 0.382 | 10 | 1.541 ms | 2.53 ms |
+| 7×7 | 12/12 | 0 | 0 | 0.41 | 15 | 2.005 ms | 4.435 ms |
+| 8×8 | 12/12 | 0 | 0 | 0.417 | 20 | 1.916 ms | 5.106 ms |
+| 9×9 | 12/12 | 0 | 0 | 0.443 | 28 | 2.402 ms | 4.115 ms |
+| 10×10 | 12/12 | 0 | 0 | 0.443 | 36 | 6.236 ms | 15.069 ms |
+| 11×11 | 12/12 | 0 | 0 | 0.453 | 45 | 10.416 ms | 25.265 ms |
+| 12×12 | 12/12 | 0 | 0 | 0.463 | 56 | 6.726 ms | 12.626 ms |
+| 13×13 | 12/12 | 0 | 0 | 0.453 | 64 | 16.651 ms | 32.319 ms |
+| 14×14 | 12/12 | 0 | 0 | 0.463 | 75 | 22.682 ms | 68.062 ms |
+| 15×15 | 12/12 | 0 | 0 | 0.476 | 91 | 60.058 ms | 123.299 ms |
+
+Total: 132/132 puzzles generated; 0 generation failures.
+
+> nonodream@1.12.0 bench:clues
+> node benchmarks/clue-diversity-benchmark.js
+
+# NonoDream clue-rhythm diversity benchmark
+Node v22.16.0; linux/x64; 3 selected puzzles per grid/profile; 3 candidates per selection.
+Clue-pattern history is shared across grid sizes within each synthetic journey. It is a tie-breaker only; it never rejects puzzles or changes logical validation.
+
+| Profile | Grid | Generated | Mean clue novelty | Min clue novelty | Mean batch time | Max batch time |
+|---|---:|---:|---:|---:|---:|---:|
+| newcomer | 5×5 | 3/3 | 0.575 | 0.339 | 11.399 ms | 25.776 ms |
+| newcomer | 6×6 | 3/3 | 0.379 | 0.29 | 4.084 ms | 5.899 ms |
+| newcomer | 7×7 | 3/3 | 0.273 | 0.254 | 5.376 ms | 8.806 ms |
+| newcomer | 8×8 | 3/3 | 0.391 | 0.358 | 5.85 ms | 7.555 ms |
+| newcomer | 9×9 | 3/3 | 0.403 | 0.34 | 7.02 ms | 7.421 ms |
+| newcomer | 10×10 | 3/3 | 0.378 | 0.353 | 12.265 ms | 21.766 ms |
+| newcomer | 11×11 | 3/3 | 0.415 | 0.405 | 38.113 ms | 52.598 ms |
+| newcomer | 12×12 | 3/3 | 0.431 | 0.424 | 25.571 ms | 32.312 ms |
+| newcomer | 13×13 | 3/3 | 0.426 | 0.422 | 25.02 ms | 35.644 ms |
+| newcomer | 14×14 | 3/3 | 0.442 | 0.423 | 53.611 ms | 71.553 ms |
+| newcomer | 15×15 | 3/3 | 0.435 | 0.432 | 167.558 ms | 304.76 ms |
+| developing | 5×5 | 3/3 | 0.283 | 0.249 | 1.966 ms | 2.128 ms |
+| developing | 6×6 | 3/3 | 0.372 | 0.26 | 2.249 ms | 4.164 ms |
+| developing | 7×7 | 3/3 | 0.335 | 0.308 | 6.282 ms | 8.428 ms |
+| developing | 8×8 | 3/3 | 0.385 | 0.308 | 8.523 ms | 10.349 ms |
+| developing | 9×9 | 3/3 | 0.399 | 0.389 | 8.108 ms | 12.706 ms |
+| developing | 10×10 | 3/3 | 0.361 | 0.346 | 12.325 ms | 20.371 ms |
+| developing | 11×11 | 3/3 | 0.385 | 0.382 | 42.897 ms | 58.268 ms |
+| developing | 12×12 | 3/3 | 0.437 | 0.423 | 36.334 ms | 42.594 ms |
+| developing | 13×13 | 3/3 | 0.417 | 0.397 | 68.831 ms | 110.739 ms |
+| developing | 14×14 | 3/3 | 0.44 | 0.409 | 210.555 ms | 263.996 ms |
+| developing | 15×15 | 3/3 | 0.432 | 0.412 | 263.602 ms | 452.427 ms |
+| experienced | 5×5 | 3/3 | 0.32 | 0.281 | 8.034 ms | 19.132 ms |
+| experienced | 6×6 | 3/3 | 0.28 | 0.202 | 9.063 ms | 16.175 ms |
+| experienced | 7×7 | 3/3 | 0.34 | 0.304 | 16.032 ms | 18.621 ms |
+| experienced | 8×8 | 3/3 | 0.325 | 0.274 | 6.5 ms | 11.64 ms |
+| experienced | 9×9 | 3/3 | 0.396 | 0.362 | 14.853 ms | 20.043 ms |
+| experienced | 10×10 | 3/3 | 0.348 | 0.316 | 33.431 ms | 54.287 ms |
+| experienced | 11×11 | 3/3 | 0.389 | 0.386 | 84.21 ms | 141.939 ms |
+| experienced | 12×12 | 3/3 | 0.374 | 0.329 | 52.652 ms | 60.187 ms |
+| experienced | 13×13 | 3/3 | 0.415 | 0.397 | 91.84 ms | 114.859 ms |
+| experienced | 14×14 | 3/3 | 0.441 | 0.419 | 280.676 ms | 426.971 ms |
+| experienced | 15×15 | 3/3 | 0.405 | 0.395 | 414.286 ms | 611.209 ms |
+
+Total: 99/99 puzzles; 0 generation failures.
+
+> nonodream@1.12.0 bench:nested
+> node benchmarks/nested-proof-benchmark.js
+
+# NonoDream nested line-pattern proof benchmark
+Node v22.16.0; linux/x64; 40 repetitions per depth.
+Fixture: one hand-authored 7×7 unique puzzle. This measures solver work on one targeted regression case, not general puzzle difficulty.
+
+| Proof depth | Outcome | Mean | Median | P90 | Max | Mean nested probes |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | stalled | 1.046 ms | 0.704 ms | 1.494 ms | 3.950 ms | 0.00 |
+| 2 | solved | 1.099 ms | 0.969 ms | 1.819 ms | 2.065 ms | 10.00 |
+
+> nonodream@1.12.0 bench:feedback
+> node benchmarks/feedback-adaptation-benchmark.js
+
+# NonoDream optional difficulty feedback diagnostic
+Synthetic ratings only. This checks bounded controller direction, not human calibration.
+
+| Example profile | Mastery | Ratings | Adjustment | Candidate percentile |
+|---|---:|---:|---:|---:|
+| newcomer · no feedback | 0.30 | 0 | +0.000 | 0.173 |
+| newcomer · one too-easy | 0.30 | 1 | +0.090 | 0.263 |
+| newcomer · repeated too-easy | 0.30 | 3 | +0.270 | 0.443 |
+| steady · about right | 0.58 | 3 | +0.000 | 0.580 |
+| experienced · no feedback | 0.90 | 0 | +0.000 | 0.900 |
+| experienced · repeated too-hard | 0.90 | 3 | -0.270 | 0.630 |
+| mixed recent feedback | 0.72 | 5 | -0.090 | 0.694 |
+
+> nonodream@1.12.0 bench:progression
+> node benchmarks/progression-benchmark.js
+
+NonoDream adaptive progression benchmark
+Synthetic controller checks only; not real human research.
+Fast accurate expert : 5x5 -> 8x8 -> 12x12 -> 15x15
+Slow careful player  : 5x5 -> 6x6 -> 7x7 -> 8x8 -> 9x9 -> 10x10
+Fast but inaccurate  : next grid 5x5
+Fast, low cell accuracy: next grid 6x6
+Legacy fast, no accuracy: next grid 6x6
+10x10 specialist     : remains 10x10 after "About right"
+Struggling player    : graduates to 7x7 after three boards; logic stays gentle
+Fast-lane pace signal: 0.000 (slow profile expected near 0)
+7/7 synthetic persona assertions passed.
+
+> nonodream@1.12.0 bench:calibration
+> node benchmarks/difficulty-calibration-benchmark.js
+
+NonoDream engine-relative difficulty calibration check
+Samples: 440 (40 at each of 11 sizes), failures: 0
+5x5: p10=8.036, p50=8.559, p90=10.04
+6x6: p10=8.839, p50=10.053, p90=12.384
+7x7: p10=10.175, p50=11.81, p90=14.74
+8x8: p10=11.796, p50=13.452, p90=18.568
+9x9: p10=13.954, p50=15.499, p90=29.237
+10x10: p10=15.308, p50=17.437, p90=21.426
+11x11: p10=17.381, p50=20.062, p90=30.895
+12x12: p10=17.534, p50=20.554, p90=24.233
+13x13: p10=20.935, p50=22.788, p90=33.734
+14x14: p10=22.399, p50=26.541, p90=34.874
+15x15: p10=23.173, p50=26.891, p90=35.691
+11/11 size distributions valid; percentile maps are monotonic.
+Reminder: engine-relative reference only, not human-calibrated.
+
+> nonodream@1.12.0 bench:natural-start
+> node benchmarks/cold-start-benchmark.js
+
+NonoDream natural cold-start and first-observation benchmark
+unclassified player: immediate=7x7 generationMastery=0.30 targetPercentile=0.173 contradictionBudget=0 pairBudget=0
+after first completion: measuredMastery=0.327 outcomes=1
+Natural cold-start checks passed.
+
+> nonodream@1.12.0 bench:oracle
+> node benchmarks/independent-oracle-benchmark.js
+
+# Independent Nonogram differential benchmark
+Oracle: independent row-mask enumeration with incremental crossing-line prefix pruning; selects rows or columns by estimated line-pattern branching, and does not call production solver or uniqueness helpers.
+Compared: exact uniqueness and production logical-solver board against generated solution.
+
+| Grid | Cases | Oracle cap / case | DFS nodes | Oracle total | Oracle max | Max nodes |
+|---|---:|---:|---:|---:|---:|---:|
+| 5×5 | 20 | 2,000,000 | 944 | 10.09 ms | 2.48 ms | 144 |
+| 6×6 | 20 | 2,000,000 | 2,293 | 11.33 ms | 1.66 ms | 657 |
+| 7×7 | 20 | 2,000,000 | 3,953 | 18.43 ms | 1.51 ms | 671 |
+| 8×8 | 12 | 2,000,000 | 3,597 | 26.48 ms | 3.37 ms | 1,324 |
+| 9×9 | 12 | 2,000,000 | 17,294 | 71.54 ms | 8.43 ms | 5,208 |
+| 10×10 | 12 | 2,000,000 | 10,037 | 149.08 ms | 16.79 ms | 2,410 |
+| 11×11 | 6 | 5,000,000 | 45,386 | 189.09 ms | 48.36 ms | 35,293 |
+| 12×12 | 6 | 5,000,000 | 26,929 | 375.47 ms | 80.40 ms | 12,250 |
+| 13×13 | 6 | 5,000,000 | 36,639 | 851.83 ms | 152.71 ms | 16,055 |
+| 14×14 | 6 | 5,000,000 | 59,135 | 1854.38 ms | 327.59 ms | 30,428 |
+| 15×15 | 6 | 5,000,000 | 599,658 | 4702.27 ms | 985.30 ms | 315,063 |
+
+Cases: 126; sizes: 5×5–15×15; failures: 0
+Independent oracle time: 8260.01 ms; maximum case: 985.30 ms
+Independent oracle DFS nodes: 805,865; maximum nodes in a case: 315,063
+Chosen primary orientation: rows 59; columns 67
+Production solver time: 27.37 ms
+Total wall time: 9531.11 ms
+Scope: exact independent differential check for a deterministic bounded sample, not a proof for every puzzle or human-difficulty calibration.
+
+> nonodream@1.12.0 bench:soundness
+> node benchmarks/proof-soundness-property-benchmark.js
+
+# NonoDream randomized proof-soundness property benchmark
+Runtime: v22.16.0; linux/x64
+Method: deterministic random valid solution grids -> exact row/column clues -> randomly revealed correct partial boards -> production solver with bounded proof techniques.
+Invariant: solver must not contradict a known-valid partial board, alter a revealed cell, or commit any value that differs from the known completion.
+This checks soundness against known completions; it does not prove completeness, uniqueness or human difficulty.
+
+| Grid | Cases | Average solver time |
+|---|---:|---:|
+| 5×5 | 60 | 0.498 ms |
+| 7×7 | 60 | 0.412 ms |
+| 10×10 | 60 | 1.407 ms |
+| 12×12 | 60 | 2.370 ms |
+| 15×15 | 60 | 7.033 ms |
+
+Total cases: 300; contradictions: 0; wrong commitments: 0; solved: 239; safely stalled: 61
+Solver CPU time total: 703.21 ms; maximum case: 58.58 ms; benchmark wall time: 722.44 ms
+Technique trace steps:
+- line-overlap: 1235
+- line-pattern-contradiction-proof: 11
+- paired-line-consistency: 18
+- single-cell-contradiction-proof: 22
+- single-line-pattern: 2895
+PASS: 300/300 known-valid partial-board cases preserved all soundness invariants.
+
+> nonodream@1.12.0 bench:expert-pool:smoke
+> node benchmarks/expert-candidate-pool-benchmark.js --smoke
+

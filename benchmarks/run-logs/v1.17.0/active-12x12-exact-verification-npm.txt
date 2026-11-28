@@ -1,0 +1,21 @@
+
+> nonodream@1.17.0 verify:five-line-active-candidate
+> node benchmarks/verify-active-five-line-worker-candidate.mjs
+
+{
+  "benchmark": "reproducible-active-five-line-worker-candidate-v1",
+  "seed": "nonodream-v1-17-five-line-active-worker-12x12-006",
+  "selectedCandidateSeed": "nonodream-v1-17-five-line-active-worker-12x12-006:candidate:1",
+  "selected": true,
+  "grid": "12x12",
+  "fingerprint": "35068333be30c319",
+  "fiveLineChecks": 49912,
+  "patternRemovals": 2,
+  "engineScore": 137.869,
+  "engineRelativeDifficultyPercentile": 0.975,
+  "independentlyVerifiedExactSolutions": 1,
+  "oracleNodes": 946352,
+  "oracleOrientation": "columns",
+  "oracleCompleted": true,
+  "caveat": "The current solver also solves this candidate without five-line reasoning; this script proves reproducible active budget use and uniqueness, not necessity of the technique or human difficulty."
+}

@@ -1,0 +1,26 @@
+# NonoDream 15×15 adaptive generation stress and memory benchmark
+Runtime: v22.16.0; linux/x64; 8 measured runs; 3 candidates requested per run.
+Path includes puzzle generation, clue/shape gates, production solver, uniqueness, trace analysis, difficulty ranking and novelty tie-breakers.
+Profile: experienced mastery 0.95 with technique-specific evidence; grid size fixed at 15×15.
+
+| Measure | Result |
+|---|---:|
+| Successful generation runs | 8/8 |
+| Candidate validations | 24 |
+| Candidate failures | 0 |
+| Nested line-pattern probes (selected candidates) | 0 |
+| Four-line check budget per candidate | 50000 |
+| Four-line checks in selected candidates | 0 |
+| Four-line patterns removed in selected candidates | 0 |
+| Mean latency | 1012.95 ms |
+| Median latency | 678.92 ms |
+| P90 latency | 1939.96 ms |
+| Maximum latency | 1939.96 ms |
+| Maximum observed heap-used increase before GC | 11593.9 KiB |
+| Maximum retained heap delta after forced GC | 278.8 KiB |
+| Maximum retained external-memory delta after forced GC | 0.0 KiB |
+| Maximum RSS delta during measured generation | 20220.0 KiB |
+
+GC available: yes (explicit GC used between samples).
+Memory values are Node process observations, not browser heap peaks, Android device measurements or device-independent guarantees.
+A negative retained delta can occur when garbage collection releases previously retained runtime objects; it is not a negative allocation.

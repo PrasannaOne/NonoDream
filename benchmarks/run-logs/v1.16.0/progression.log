@@ -1,0 +1,15 @@
+
+> nonodream@1.16.0 bench:progression
+> node benchmarks/progression-benchmark.js
+
+NonoDream adaptive progression benchmark
+Synthetic controller checks only; not real human research.
+Fast accurate expert : 5x5 -> 8x8 -> 12x12 -> 15x15
+Slow careful player  : 5x5 -> 6x6 -> 7x7 -> 8x8 -> 9x9 -> 10x10
+Fast but inaccurate  : next grid 5x5
+Fast, low cell accuracy: next grid 6x6
+Legacy fast, no accuracy: next grid 6x6
+10x10 specialist     : remains 10x10 after "About right"
+Struggling player    : graduates to 7x7 after three boards; logic stays gentle
+Fast-lane pace signal: 0.000 (slow profile expected near 0)
+7/7 synthetic persona assertions passed.

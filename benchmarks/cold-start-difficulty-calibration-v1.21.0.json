@@ -1,0 +1,5149 @@
+{
+  "version": "1.21.0",
+  "createdAt": "2026-11-26",
+  "method": "40 deterministic seeded valid unique logically solvable generated puzzles per square grid size; provisional engine-relative difficulty reference only, not human-calibrated",
+  "totalSamples": 440,
+  "totalFailures": 0,
+  "elapsedMs": 14594,
+  "runs": [
+    {
+      "size": 5,
+      "sampleCount": 40,
+      "failures": 0,
+      "quantiles": {
+        "p05": 7.84,
+        "p10": 8.103,
+        "p20": 8.15,
+        "p30": 8.283,
+        "p40": 8.449,
+        "p50": 8.497,
+        "p60": 8.625,
+        "p70": 8.878,
+        "p80": 9.853,
+        "p90": 10.138,
+        "p95": 12.526
+      },
+      "scores": [
+        7.289,
+        7.84,
+        8.067,
+        8.103,
+        8.138,
+        8.15,
+        8.15,
+        8.15,
+        8.175,
+        8.239,
+        8.261,
+        8.283,
+        8.332,
+        8.439,
+        8.448,
+        8.449,
+        8.455,
+        8.48,
+        8.483,
+        8.497,
+        8.518,
+        8.544,
+        8.575,
+        8.625,
+        8.695,
+        8.83,
+        8.845,
+        8.878,
+        8.997,
+        9.184,
+        9.621,
+        9.853,
+        9.855,
+        9.862,
+        10.019,
+        10.138,
+        12.295,
+        12.526,
+        15.57,
+        16.931
+      ],
+      "perSeed": [
+        {
+          "seed": "nd121-calibration-5-0-20261126",
+          "score": 8.845,
+          "techniques": {
+            "line-overlap": 6,
+            "single-line-pattern": 8
+          },
+          "iterations": 2,
+          "steps": 14
+        },
+        {
+          "seed": "nd121-calibration-5-1-20261126",
+          "score": 9.621,
+          "techniques": {
+            "line-overlap": 6,
+            "single-line-pattern": 9
+          },
+          "iterations": 3,
+          "steps": 15
+        },
+        {
+          "seed": "nd121-calibration-5-2-20261126",
+          "score": 8.15,
+          "techniques": {
+            "line-overlap": 2,
+            "single-line-pattern": 8
+          },
+          "iterations": 2,
+          "steps": 10
+        },
+        {
+          "seed": "nd121-calibration-5-3-20261126",
+          "score": 8.15,
+          "techniques": {
+            "line-overlap": 2,
+            "single-line-pattern": 8
+          },
+          "iterations": 2,
+          "steps": 10
+        },
+        {
+          "seed": "nd121-calibration-5-4-20261126",
+          "score": 8.332,
+          "techniques": {
+            "line-overlap": 3,
+            "single-line-pattern": 8
+          },
+          "iterations": 2,
+          "steps": 11
+        },
+        {
+          "seed": "nd121-calibration-5-5-20261126",
+          "score": 8.483,
+          "techniques": {
+            "line-overlap": 2,
+            "single-line-pattern": 8
+          },
+          "iterations": 2,
+          "steps": 10
+        },
+        {
+          "seed": "nd121-calibration-5-6-20261126",
+          "score": 8.575,
+          "techniques": {
+            "single-line-pattern": 8,
+            "line-overlap": 4
+          },
+          "iterations": 2,
+          "steps": 12
+        },
+        {
+          "seed": "nd121-calibration-5-7-20261126",
+          "score": 7.84,
+          "techniques": {
+            "single-line-pattern": 7,
+            "line-overlap": 1
+          },
+          "iterations": 2,
+          "steps": 8
+        },
+        {
+          "seed": "nd121-calibration-5-8-20261126",
+          "score": 12.526,
+          "techniques": {
+            "line-overlap": 7,
+            "single-line-pattern": 9
+          },
+          "iterations": 5,
+          "steps": 16
+        },
+        {
+          "seed": "nd121-calibration-5-9-20261126",
+          "score": 8.175,
+          "techniques": {
+            "single-line-pattern": 8,
+            "line-overlap": 1
+          },
+          "iterations": 2,
+          "steps": 9
+        },
+        {
+          "seed": "nd121-calibration-5-10-20261126",
+          "score": 16.931,
+          "techniques": {
+            "line-overlap": 8,
+            "single-line-pattern": 9,
+            "single-cell-contradiction-proof": 1
+          },
+          "iterations": 7,
+          "steps": 18
+        },
+        {
+          "seed": "nd121-calibration-5-11-20261126",
+          "score": 8.878,
+          "techniques": {
+            "single-line-pattern": 7,
+            "line-overlap": 6
+          },
+          "iterations": 2,
+          "steps": 13
+        },
+        {
+          "seed": "nd121-calibration-5-12-20261126",
+          "score": 8.544,
+          "techniques": {
+            "line-overlap": 3,
+            "single-line-pattern": 8
+          },
+          "iterations": 2,
+          "steps": 11
+        },
+        {
+          "seed": "nd121-calibration-5-13-20261126",
+          "score": 8.48,
+          "techniques": {
+            "line-overlap": 5,
+            "single-line-pattern": 8
+          },
+          "iterations": 2,
+          "steps": 13
+        },
+        {
+          "seed": "nd121-calibration-5-14-20261126",
+          "score": 8.497,
+          "techniques": {
+            "single-line-pattern": 9,
+            "line-overlap": 4
+          },
+          "iterations": 2,
+          "steps": 13
+        },
+        {
+          "seed": "nd121-calibration-5-15-20261126",
+          "score": 8.239,
+          "techniques": {
+            "single-line-pattern": 9,
+            "line-overlap": 1
+          },
+          "iterations": 2,
+          "steps": 10
+        },
+        {
+          "seed": "nd121-calibration-5-16-20261126",
+          "score": 15.57,
+          "techniques": {
+            "line-overlap": 5,
+            "single-line-pattern": 8,
+            "single-cell-contradiction-proof": 1
+          },
+          "iterations": 6,
+          "steps": 14
+        },
+        {
+          "seed": "nd121-calibration-5-17-20261126",
+          "score": 9.184,
+          "techniques": {
+            "line-overlap": 8,
+            "single-line-pattern": 8
+          },
+          "iterations": 2,
+          "steps": 16
+        },
+        {
+          "seed": "nd121-calibration-5-18-20261126",
+          "score": 8.067,
+          "techniques": {
+            "single-line-pattern": 8,
+            "line-overlap": 2
+          },
+          "iterations": 2,
+          "steps": 10
+        },
+        {
+          "seed": "nd121-calibration-5-19-20261126",
+          "score": 9.855,
+          "techniques": {
+            "single-line-pattern": 8,
+            "line-overlap": 5
+          },
+          "iterations": 3,
+          "steps": 13
+        },
+        {
+          "seed": "nd121-calibration-5-20-20261126",
+          "score": 8.448,
+          "techniques": {
+            "line-overlap": 2,
+            "single-line-pattern": 8
+          },
+          "iterations": 2,
+          "steps": 10
+        },
+        {
+          "seed": "nd121-calibration-5-21-20261126",
+          "score": 8.103,
+          "techniques": {
+            "line-overlap": 4,
+            "single-line-pattern": 6
+          },
+          "iterations": 2,
+          "steps": 10
+        },
+        {
+          "seed": "nd121-calibration-5-22-20261126",
+          "score": 8.138,
+          "techniques": {
+            "single-line-pattern": 7,
+            "line-overlap": 5
+          },
+          "iterations": 2,
+          "steps": 12
+        },
+        {
+          "seed": "nd121-calibration-5-23-20261126",
+          "score": 7.289,
+          "techniques": {
+            "single-line-pattern": 7,
+            "line-overlap": 1
+          },
+          "iterations": 1,
+          "steps": 8
+        },
+        {
+          "seed": "nd121-calibration-5-24-20261126",
+          "score": 9.853,
+          "techniques": {
+            "line-overlap": 7,
+            "single-line-pattern": 9
+          },
+          "iterations": 3,
+          "steps": 16
+        },
+        {
+          "seed": "nd121-calibration-5-25-20261126",
+          "score": 8.261,
+          "techniques": {
+            "line-overlap": 1,
+            "single-line-pattern": 9
+          },
+          "iterations": 2,
+          "steps": 10
+        },
+        {
+          "seed": "nd121-calibration-5-26-20261126",
+          "score": 8.455,
+          "techniques": {
+            "single-line-pattern": 8,
+            "line-overlap": 3
+          },
+          "iterations": 2,
+          "steps": 11
+        },
+        {
+          "seed": "nd121-calibration-5-27-20261126",
+          "score": 8.83,
+          "techniques": {
+            "line-overlap": 6,
+            "single-line-pattern": 8
+          },
+          "iterations": 2,
+          "steps": 14
+        },
+        {
+          "seed": "nd121-calibration-5-28-20261126",
+          "score": 12.295,
+          "techniques": {
+            "line-overlap": 8,
+            "single-line-pattern": 9
+          },
+          "iterations": 5,
+          "steps": 17
+        },
+        {
+          "seed": "nd121-calibration-5-29-20261126",
+          "score": 8.625,
+          "techniques": {
+            "line-overlap": 3,
+            "single-line-pattern": 9
+          },
+          "iterations": 2,
+          "steps": 12
+        },
+        {
+          "seed": "nd121-calibration-5-30-20261126",
+          "score": 8.997,
+          "techniques": {
+            "line-overlap": 6,
+            "single-line-pattern": 7
+          },
+          "iterations": 2,
+          "steps": 13
+        },
+        {
+          "seed": "nd121-calibration-5-31-20261126",
+          "score": 8.518,
+          "techniques": {
+            "single-line-pattern": 7,
+            "line-overlap": 3
+          },
+          "iterations": 2,
+          "steps": 10
+        },
+        {
+          "seed": "nd121-calibration-5-32-20261126",
+          "score": 10.138,
+          "techniques": {
+            "line-overlap": 7,
+            "single-line-pattern": 8
+          },
+          "iterations": 3,
+          "steps": 15
+        },
+        {
+          "seed": "nd121-calibration-5-33-20261126",
+          "score": 10.019,
+          "techniques": {
+            "line-overlap": 6,
+            "single-line-pattern": 9
+          },
+          "iterations": 3,
+          "steps": 15
+        },
+        {
+          "seed": "nd121-calibration-5-34-20261126",
+          "score": 9.862,
+          "techniques": {
+            "line-overlap": 7,
+            "single-line-pattern": 9
+          },
+          "iterations": 3,
+          "steps": 16
+        },
+        {
+          "seed": "nd121-calibration-5-35-20261126",
+          "score": 8.439,
+          "techniques": {
+            "line-overlap": 3,
+            "single-line-pattern": 8
+          },
+          "iterations": 2,
+          "steps": 11
+        },
+        {
+          "seed": "nd121-calibration-5-36-20261126",
+          "score": 8.449,
+          "techniques": {
+            "line-overlap": 4,
+            "single-line-pattern": 8
+          },
+          "iterations": 2,
+          "steps": 12
+        },
+        {
+          "seed": "nd121-calibration-5-37-20261126",
+          "score": 8.283,
+          "techniques": {
+            "single-line-pattern": 8,
+            "line-overlap": 1
+          },
+          "iterations": 2,
+          "steps": 9
+        },
+        {
+          "seed": "nd121-calibration-5-38-20261126",
+          "score": 8.15,
+          "techniques": {
+            "line-overlap": 2,
+            "single-line-pattern": 8
+          },
+          "iterations": 2,
+          "steps": 10
+        },
+        {
+          "seed": "nd121-calibration-5-39-20261126",
+          "score": 8.695,
+          "techniques": {
+            "line-overlap": 4,
+            "single-line-pattern": 8
+          },
+          "iterations": 2,
+          "steps": 12
+        }
+      ],
+      "elapsedMs": 35
+    },
+    {
+      "size": 6,
+      "sampleCount": 40,
+      "failures": 0,
+      "quantiles": {
+        "p05": 8.465,
+        "p10": 8.692,
+        "p20": 9,
+        "p30": 9.142,
+        "p40": 9.712,
+        "p50": 9.948,
+        "p60": 10.669,
+        "p70": 10.95,
+        "p80": 11.345,
+        "p90": 12.659,
+        "p95": 13.754
+      },
+      "scores": [
+        7.636,
+        8.465,
+        8.514,
+        8.692,
+        8.719,
+        8.838,
+        8.986,
+        9,
+        9.013,
+        9.05,
+        9.12,
+        9.142,
+        9.2,
+        9.52,
+        9.701,
+        9.712,
+        9.748,
+        9.753,
+        9.936,
+        9.948,
+        9.959,
+        10.184,
+        10.32,
+        10.669,
+        10.679,
+        10.691,
+        10.88,
+        10.95,
+        11.014,
+        11.051,
+        11.175,
+        11.345,
+        12.377,
+        12.419,
+        12.454,
+        12.659,
+        13.43,
+        13.754,
+        17.399,
+        17.758
+      ],
+      "perSeed": [
+        {
+          "seed": "nd121-calibration-6-0-20261126",
+          "score": 8.692,
+          "techniques": {
+            "single-line-pattern": 10,
+            "line-overlap": 2
+          },
+          "iterations": 2,
+          "steps": 12
+        },
+        {
+          "seed": "nd121-calibration-6-1-20261126",
+          "score": 10.669,
+          "techniques": {
+            "line-overlap": 10,
+            "single-line-pattern": 10
+          },
+          "iterations": 3,
+          "steps": 20
+        },
+        {
+          "seed": "nd121-calibration-6-2-20261126",
+          "score": 10.184,
+          "techniques": {
+            "single-line-pattern": 9,
+            "line-overlap": 7
+          },
+          "iterations": 3,
+          "steps": 16
+        },
+        {
+          "seed": "nd121-calibration-6-3-20261126",
+          "score": 12.659,
+          "techniques": {
+            "line-overlap": 11,
+            "single-line-pattern": 11
+          },
+          "iterations": 4,
+          "steps": 22
+        },
+        {
+          "seed": "nd121-calibration-6-4-20261126",
+          "score": 13.754,
+          "techniques": {
+            "line-overlap": 9,
+            "single-line-pattern": 11
+          },
+          "iterations": 6,
+          "steps": 20
+        },
+        {
+          "seed": "nd121-calibration-6-5-20261126",
+          "score": 17.399,
+          "techniques": {
+            "line-overlap": 9,
+            "single-cell-contradiction-proof": 1,
+            "single-line-pattern": 11
+          },
+          "iterations": 6,
+          "steps": 21
+        },
+        {
+          "seed": "nd121-calibration-6-6-20261126",
+          "score": 8.514,
+          "techniques": {
+            "single-line-pattern": 8,
+            "line-overlap": 1
+          },
+          "iterations": 1,
+          "steps": 9
+        },
+        {
+          "seed": "nd121-calibration-6-7-20261126",
+          "score": 9.753,
+          "techniques": {
+            "single-line-pattern": 9,
+            "line-overlap": 4
+          },
+          "iterations": 2,
+          "steps": 13
+        },
+        {
+          "seed": "nd121-calibration-6-8-20261126",
+          "score": 12.454,
+          "techniques": {
+            "line-overlap": 8,
+            "single-line-pattern": 11
+          },
+          "iterations": 4,
+          "steps": 19
+        },
+        {
+          "seed": "nd121-calibration-6-9-20261126",
+          "score": 10.32,
+          "techniques": {
+            "line-overlap": 6,
+            "single-line-pattern": 9
+          },
+          "iterations": 3,
+          "steps": 15
+        },
+        {
+          "seed": "nd121-calibration-6-10-20261126",
+          "score": 9.013,
+          "techniques": {
+            "line-overlap": 4,
+            "single-line-pattern": 10
+          },
+          "iterations": 2,
+          "steps": 14
+        },
+        {
+          "seed": "nd121-calibration-6-11-20261126",
+          "score": 9.52,
+          "techniques": {
+            "single-line-pattern": 7,
+            "line-overlap": 4
+          },
+          "iterations": 2,
+          "steps": 11
+        },
+        {
+          "seed": "nd121-calibration-6-12-20261126",
+          "score": 12.419,
+          "techniques": {
+            "single-line-pattern": 9,
+            "line-overlap": 10
+          },
+          "iterations": 4,
+          "steps": 19
+        },
+        {
+          "seed": "nd121-calibration-6-13-20261126",
+          "score": 11.345,
+          "techniques": {
+            "line-overlap": 7,
+            "single-line-pattern": 8
+          },
+          "iterations": 3,
+          "steps": 15
+        },
+        {
+          "seed": "nd121-calibration-6-14-20261126",
+          "score": 10.679,
+          "techniques": {
+            "single-line-pattern": 8,
+            "line-overlap": 5
+          },
+          "iterations": 3,
+          "steps": 13
+        },
+        {
+          "seed": "nd121-calibration-6-15-20261126",
+          "score": 8.465,
+          "techniques": {
+            "single-line-pattern": 9,
+            "line-overlap": 2
+          },
+          "iterations": 2,
+          "steps": 11
+        },
+        {
+          "seed": "nd121-calibration-6-16-20261126",
+          "score": 8.986,
+          "techniques": {
+            "line-overlap": 5,
+            "single-line-pattern": 9
+          },
+          "iterations": 2,
+          "steps": 14
+        },
+        {
+          "seed": "nd121-calibration-6-17-20261126",
+          "score": 9.959,
+          "techniques": {
+            "single-line-pattern": 11,
+            "line-overlap": 3
+          },
+          "iterations": 3,
+          "steps": 14
+        },
+        {
+          "seed": "nd121-calibration-6-18-20261126",
+          "score": 13.43,
+          "techniques": {
+            "line-overlap": 7,
+            "single-line-pattern": 11
+          },
+          "iterations": 5,
+          "steps": 18
+        },
+        {
+          "seed": "nd121-calibration-6-19-20261126",
+          "score": 8.719,
+          "techniques": {
+            "line-overlap": 3,
+            "single-line-pattern": 10
+          },
+          "iterations": 2,
+          "steps": 13
+        },
+        {
+          "seed": "nd121-calibration-6-20-20261126",
+          "score": 8.838,
+          "techniques": {
+            "line-overlap": 4,
+            "single-line-pattern": 10
+          },
+          "iterations": 2,
+          "steps": 14
+        },
+        {
+          "seed": "nd121-calibration-6-21-20261126",
+          "score": 9.748,
+          "techniques": {
+            "line-overlap": 3,
+            "single-line-pattern": 10
+          },
+          "iterations": 2,
+          "steps": 13
+        },
+        {
+          "seed": "nd121-calibration-6-22-20261126",
+          "score": 11.014,
+          "techniques": {
+            "line-overlap": 4,
+            "single-line-pattern": 11
+          },
+          "iterations": 3,
+          "steps": 15
+        },
+        {
+          "seed": "nd121-calibration-6-23-20261126",
+          "score": 9.05,
+          "techniques": {
+            "line-overlap": 7,
+            "single-line-pattern": 8
+          },
+          "iterations": 2,
+          "steps": 15
+        },
+        {
+          "seed": "nd121-calibration-6-24-20261126",
+          "score": 9.2,
+          "techniques": {
+            "line-overlap": 6,
+            "single-line-pattern": 9
+          },
+          "iterations": 2,
+          "steps": 15
+        },
+        {
+          "seed": "nd121-calibration-6-25-20261126",
+          "score": 17.758,
+          "techniques": {
+            "line-overlap": 9,
+            "single-cell-contradiction-proof": 1,
+            "single-line-pattern": 11
+          },
+          "iterations": 6,
+          "steps": 21
+        },
+        {
+          "seed": "nd121-calibration-6-26-20261126",
+          "score": 7.636,
+          "techniques": {
+            "single-line-pattern": 9,
+            "line-overlap": 1
+          },
+          "iterations": 1,
+          "steps": 10
+        },
+        {
+          "seed": "nd121-calibration-6-27-20261126",
+          "score": 9.701,
+          "techniques": {
+            "line-overlap": 3,
+            "single-line-pattern": 10
+          },
+          "iterations": 2,
+          "steps": 13
+        },
+        {
+          "seed": "nd121-calibration-6-28-20261126",
+          "score": 12.377,
+          "techniques": {
+            "line-overlap": 9,
+            "single-line-pattern": 10
+          },
+          "iterations": 4,
+          "steps": 19
+        },
+        {
+          "seed": "nd121-calibration-6-29-20261126",
+          "score": 9.142,
+          "techniques": {
+            "line-overlap": 8,
+            "single-line-pattern": 8
+          },
+          "iterations": 2,
+          "steps": 16
+        },
+        {
+          "seed": "nd121-calibration-6-30-20261126",
+          "score": 10.691,
+          "techniques": {
+            "line-overlap": 3,
+            "single-line-pattern": 11
+          },
+          "iterations": 3,
+          "steps": 14
+        },
+        {
+          "seed": "nd121-calibration-6-31-20261126",
+          "score": 9.12,
+          "techniques": {
+            "line-overlap": 6,
+            "single-line-pattern": 8
+          },
+          "iterations": 2,
+          "steps": 14
+        },
+        {
+          "seed": "nd121-calibration-6-32-20261126",
+          "score": 9,
+          "techniques": {
+            "line-overlap": 4,
+            "single-line-pattern": 10
+          },
+          "iterations": 2,
+          "steps": 14
+        },
+        {
+          "seed": "nd121-calibration-6-33-20261126",
+          "score": 10.95,
+          "techniques": {
+            "line-overlap": 7,
+            "single-line-pattern": 9
+          },
+          "iterations": 3,
+          "steps": 16
+        },
+        {
+          "seed": "nd121-calibration-6-34-20261126",
+          "score": 11.175,
+          "techniques": {
+            "line-overlap": 7,
+            "single-line-pattern": 10
+          },
+          "iterations": 3,
+          "steps": 17
+        },
+        {
+          "seed": "nd121-calibration-6-35-20261126",
+          "score": 9.712,
+          "techniques": {
+            "line-overlap": 3,
+            "single-line-pattern": 10
+          },
+          "iterations": 2,
+          "steps": 13
+        },
+        {
+          "seed": "nd121-calibration-6-36-20261126",
+          "score": 9.948,
+          "techniques": {
+            "single-line-pattern": 10,
+            "line-overlap": 5
+          },
+          "iterations": 2,
+          "steps": 15
+        },
+        {
+          "seed": "nd121-calibration-6-37-20261126",
+          "score": 9.936,
+          "techniques": {
+            "single-line-pattern": 10,
+            "line-overlap": 5
+          },
+          "iterations": 2,
+          "steps": 15
+        },
+        {
+          "seed": "nd121-calibration-6-38-20261126",
+          "score": 10.88,
+          "techniques": {
+            "single-line-pattern": 9,
+            "line-overlap": 7
+          },
+          "iterations": 3,
+          "steps": 16
+        },
+        {
+          "seed": "nd121-calibration-6-39-20261126",
+          "score": 11.051,
+          "techniques": {
+            "line-overlap": 4,
+            "single-line-pattern": 10
+          },
+          "iterations": 3,
+          "steps": 14
+        }
+      ],
+      "elapsedMs": 49
+    },
+    {
+      "size": 7,
+      "sampleCount": 40,
+      "failures": 0,
+      "quantiles": {
+        "p05": 9.963,
+        "p10": 10.218,
+        "p20": 11.115,
+        "p30": 11.573,
+        "p40": 12.09,
+        "p50": 12.351,
+        "p60": 12.564,
+        "p70": 12.97,
+        "p80": 13.7,
+        "p90": 14.197,
+        "p95": 14.563
+      },
+      "scores": [
+        9.93,
+        9.963,
+        10.08,
+        10.218,
+        10.406,
+        10.601,
+        11.095,
+        11.115,
+        11.155,
+        11.317,
+        11.448,
+        11.573,
+        11.676,
+        11.728,
+        12.079,
+        12.09,
+        12.124,
+        12.19,
+        12.278,
+        12.351,
+        12.393,
+        12.401,
+        12.524,
+        12.564,
+        12.716,
+        12.875,
+        12.94,
+        12.97,
+        13.03,
+        13.371,
+        13.635,
+        13.7,
+        13.765,
+        13.797,
+        14.163,
+        14.197,
+        14.411,
+        14.563,
+        18.065,
+        18.919
+      ],
+      "perSeed": [
+        {
+          "seed": "nd121-calibration-7-0-20261126",
+          "score": 13.635,
+          "techniques": {
+            "line-overlap": 10,
+            "single-line-pattern": 13
+          },
+          "iterations": 4,
+          "steps": 23
+        },
+        {
+          "seed": "nd121-calibration-7-1-20261126",
+          "score": 12.401,
+          "techniques": {
+            "line-overlap": 7,
+            "single-line-pattern": 12
+          },
+          "iterations": 3,
+          "steps": 19
+        },
+        {
+          "seed": "nd121-calibration-7-2-20261126",
+          "score": 10.406,
+          "techniques": {
+            "line-overlap": 8,
+            "single-line-pattern": 9
+          },
+          "iterations": 2,
+          "steps": 17
+        },
+        {
+          "seed": "nd121-calibration-7-3-20261126",
+          "score": 11.155,
+          "techniques": {
+            "single-line-pattern": 12,
+            "line-overlap": 5
+          },
+          "iterations": 2,
+          "steps": 17
+        },
+        {
+          "seed": "nd121-calibration-7-4-20261126",
+          "score": 13.765,
+          "techniques": {
+            "line-overlap": 12,
+            "single-line-pattern": 12
+          },
+          "iterations": 4,
+          "steps": 24
+        },
+        {
+          "seed": "nd121-calibration-7-5-20261126",
+          "score": 14.197,
+          "techniques": {
+            "line-overlap": 14,
+            "single-line-pattern": 12
+          },
+          "iterations": 4,
+          "steps": 26
+        },
+        {
+          "seed": "nd121-calibration-7-6-20261126",
+          "score": 12.875,
+          "techniques": {
+            "line-overlap": 11,
+            "single-line-pattern": 13
+          },
+          "iterations": 3,
+          "steps": 24
+        },
+        {
+          "seed": "nd121-calibration-7-7-20261126",
+          "score": 11.095,
+          "techniques": {
+            "single-line-pattern": 11,
+            "line-overlap": 4
+          },
+          "iterations": 2,
+          "steps": 15
+        },
+        {
+          "seed": "nd121-calibration-7-8-20261126",
+          "score": 12.351,
+          "techniques": {
+            "line-overlap": 7,
+            "single-line-pattern": 12
+          },
+          "iterations": 3,
+          "steps": 19
+        },
+        {
+          "seed": "nd121-calibration-7-9-20261126",
+          "score": 9.963,
+          "techniques": {
+            "single-line-pattern": 11,
+            "line-overlap": 3
+          },
+          "iterations": 2,
+          "steps": 14
+        },
+        {
+          "seed": "nd121-calibration-7-10-20261126",
+          "score": 11.317,
+          "techniques": {
+            "line-overlap": 8,
+            "single-line-pattern": 10
+          },
+          "iterations": 2,
+          "steps": 18
+        },
+        {
+          "seed": "nd121-calibration-7-11-20261126",
+          "score": 18.065,
+          "techniques": {
+            "line-overlap": 8,
+            "single-line-pattern": 13,
+            "single-cell-contradiction-proof": 1
+          },
+          "iterations": 6,
+          "steps": 22
+        },
+        {
+          "seed": "nd121-calibration-7-12-20261126",
+          "score": 13.7,
+          "techniques": {
+            "line-overlap": 11,
+            "single-line-pattern": 12
+          },
+          "iterations": 4,
+          "steps": 23
+        },
+        {
+          "seed": "nd121-calibration-7-13-20261126",
+          "score": 10.218,
+          "techniques": {
+            "line-overlap": 6,
+            "single-line-pattern": 9
+          },
+          "iterations": 2,
+          "steps": 15
+        },
+        {
+          "seed": "nd121-calibration-7-14-20261126",
+          "score": 18.919,
+          "techniques": {
+            "line-overlap": 14,
+            "single-line-pattern": 12,
+            "single-cell-contradiction-proof": 1
+          },
+          "iterations": 7,
+          "steps": 27
+        },
+        {
+          "seed": "nd121-calibration-7-15-20261126",
+          "score": 11.676,
+          "techniques": {
+            "line-overlap": 10,
+            "single-line-pattern": 10
+          },
+          "iterations": 3,
+          "steps": 20
+        },
+        {
+          "seed": "nd121-calibration-7-16-20261126",
+          "score": 12.278,
+          "techniques": {
+            "single-line-pattern": 11,
+            "line-overlap": 8
+          },
+          "iterations": 3,
+          "steps": 19
+        },
+        {
+          "seed": "nd121-calibration-7-17-20261126",
+          "score": 12.124,
+          "techniques": {
+            "line-overlap": 7,
+            "single-line-pattern": 12
+          },
+          "iterations": 3,
+          "steps": 19
+        },
+        {
+          "seed": "nd121-calibration-7-18-20261126",
+          "score": 13.03,
+          "techniques": {
+            "line-overlap": 13,
+            "single-line-pattern": 11
+          },
+          "iterations": 4,
+          "steps": 24
+        },
+        {
+          "seed": "nd121-calibration-7-19-20261126",
+          "score": 11.115,
+          "techniques": {
+            "line-overlap": 6,
+            "single-line-pattern": 10
+          },
+          "iterations": 2,
+          "steps": 16
+        },
+        {
+          "seed": "nd121-calibration-7-20-20261126",
+          "score": 14.411,
+          "techniques": {
+            "line-overlap": 16,
+            "single-line-pattern": 12
+          },
+          "iterations": 4,
+          "steps": 28
+        },
+        {
+          "seed": "nd121-calibration-7-21-20261126",
+          "score": 10.08,
+          "techniques": {
+            "single-line-pattern": 10,
+            "line-overlap": 8
+          },
+          "iterations": 2,
+          "steps": 18
+        },
+        {
+          "seed": "nd121-calibration-7-22-20261126",
+          "score": 12.524,
+          "techniques": {
+            "line-overlap": 10,
+            "single-line-pattern": 11
+          },
+          "iterations": 3,
+          "steps": 21
+        },
+        {
+          "seed": "nd121-calibration-7-23-20261126",
+          "score": 11.448,
+          "techniques": {
+            "line-overlap": 9,
+            "single-line-pattern": 10
+          },
+          "iterations": 2,
+          "steps": 19
+        },
+        {
+          "seed": "nd121-calibration-7-24-20261126",
+          "score": 14.163,
+          "techniques": {
+            "line-overlap": 17,
+            "single-line-pattern": 10
+          },
+          "iterations": 4,
+          "steps": 27
+        },
+        {
+          "seed": "nd121-calibration-7-25-20261126",
+          "score": 12.97,
+          "techniques": {
+            "line-overlap": 10,
+            "single-line-pattern": 13
+          },
+          "iterations": 4,
+          "steps": 23
+        },
+        {
+          "seed": "nd121-calibration-7-26-20261126",
+          "score": 12.393,
+          "techniques": {
+            "single-line-pattern": 12,
+            "line-overlap": 8
+          },
+          "iterations": 3,
+          "steps": 20
+        },
+        {
+          "seed": "nd121-calibration-7-27-20261126",
+          "score": 9.93,
+          "techniques": {
+            "line-overlap": 3,
+            "single-line-pattern": 11
+          },
+          "iterations": 2,
+          "steps": 14
+        },
+        {
+          "seed": "nd121-calibration-7-28-20261126",
+          "score": 12.716,
+          "techniques": {
+            "line-overlap": 14,
+            "single-line-pattern": 10
+          },
+          "iterations": 3,
+          "steps": 24
+        },
+        {
+          "seed": "nd121-calibration-7-29-20261126",
+          "score": 11.573,
+          "techniques": {
+            "line-overlap": 6,
+            "single-line-pattern": 13
+          },
+          "iterations": 3,
+          "steps": 19
+        },
+        {
+          "seed": "nd121-calibration-7-30-20261126",
+          "score": 10.601,
+          "techniques": {
+            "line-overlap": 9,
+            "single-line-pattern": 10
+          },
+          "iterations": 2,
+          "steps": 19
+        },
+        {
+          "seed": "nd121-calibration-7-31-20261126",
+          "score": 12.564,
+          "techniques": {
+            "single-line-pattern": 11,
+            "line-overlap": 9
+          },
+          "iterations": 3,
+          "steps": 20
+        },
+        {
+          "seed": "nd121-calibration-7-32-20261126",
+          "score": 12.19,
+          "techniques": {
+            "line-overlap": 9,
+            "single-line-pattern": 10
+          },
+          "iterations": 3,
+          "steps": 19
+        },
+        {
+          "seed": "nd121-calibration-7-33-20261126",
+          "score": 12.94,
+          "techniques": {
+            "line-overlap": 11,
+            "single-line-pattern": 13
+          },
+          "iterations": 3,
+          "steps": 24
+        },
+        {
+          "seed": "nd121-calibration-7-34-20261126",
+          "score": 14.563,
+          "techniques": {
+            "line-overlap": 9,
+            "single-line-pattern": 12
+          },
+          "iterations": 5,
+          "steps": 21
+        },
+        {
+          "seed": "nd121-calibration-7-35-20261126",
+          "score": 12.09,
+          "techniques": {
+            "line-overlap": 11,
+            "single-line-pattern": 12
+          },
+          "iterations": 3,
+          "steps": 23
+        },
+        {
+          "seed": "nd121-calibration-7-36-20261126",
+          "score": 11.728,
+          "techniques": {
+            "line-overlap": 10,
+            "single-line-pattern": 11
+          },
+          "iterations": 3,
+          "steps": 21
+        },
+        {
+          "seed": "nd121-calibration-7-37-20261126",
+          "score": 13.371,
+          "techniques": {
+            "line-overlap": 9,
+            "single-line-pattern": 12
+          },
+          "iterations": 4,
+          "steps": 21
+        },
+        {
+          "seed": "nd121-calibration-7-38-20261126",
+          "score": 13.797,
+          "techniques": {
+            "line-overlap": 9,
+            "single-line-pattern": 13
+          },
+          "iterations": 4,
+          "steps": 22
+        },
+        {
+          "seed": "nd121-calibration-7-39-20261126",
+          "score": 12.079,
+          "techniques": {
+            "line-overlap": 14,
+            "single-line-pattern": 11
+          },
+          "iterations": 3,
+          "steps": 25
+        }
+      ],
+      "elapsedMs": 76
+    },
+    {
+      "size": 8,
+      "sampleCount": 40,
+      "failures": 0,
+      "quantiles": {
+        "p05": 11.574,
+        "p10": 12.065,
+        "p20": 12.833,
+        "p30": 13.119,
+        "p40": 13.635,
+        "p50": 13.914,
+        "p60": 14.083,
+        "p70": 14.808,
+        "p80": 15.492,
+        "p90": 16.178,
+        "p95": 16.425
+      },
+      "scores": [
+        10.864,
+        11.574,
+        11.885,
+        12.065,
+        12.274,
+        12.659,
+        12.815,
+        12.833,
+        13.011,
+        13.032,
+        13.045,
+        13.119,
+        13.429,
+        13.629,
+        13.631,
+        13.635,
+        13.736,
+        13.776,
+        13.81,
+        13.914,
+        13.923,
+        13.97,
+        14.021,
+        14.083,
+        14.094,
+        14.65,
+        14.744,
+        14.808,
+        14.845,
+        15.261,
+        15.287,
+        15.492,
+        15.554,
+        15.655,
+        15.896,
+        16.178,
+        16.398,
+        16.425,
+        24.333,
+        24.993
+      ],
+      "perSeed": [
+        {
+          "seed": "nd121-calibration-8-0-20261126",
+          "score": 14.65,
+          "techniques": {
+            "line-overlap": 9,
+            "single-line-pattern": 15
+          },
+          "iterations": 4,
+          "steps": 24
+        },
+        {
+          "seed": "nd121-calibration-8-1-20261126",
+          "score": 15.655,
+          "techniques": {
+            "line-overlap": 15,
+            "single-line-pattern": 15
+          },
+          "iterations": 5,
+          "steps": 30
+        },
+        {
+          "seed": "nd121-calibration-8-2-20261126",
+          "score": 13.776,
+          "techniques": {
+            "single-line-pattern": 14,
+            "line-overlap": 11
+          },
+          "iterations": 3,
+          "steps": 25
+        },
+        {
+          "seed": "nd121-calibration-8-3-20261126",
+          "score": 12.833,
+          "techniques": {
+            "line-overlap": 12,
+            "single-line-pattern": 11
+          },
+          "iterations": 3,
+          "steps": 23
+        },
+        {
+          "seed": "nd121-calibration-8-4-20261126",
+          "score": 14.845,
+          "techniques": {
+            "line-overlap": 16,
+            "single-line-pattern": 12
+          },
+          "iterations": 4,
+          "steps": 28
+        },
+        {
+          "seed": "nd121-calibration-8-5-20261126",
+          "score": 15.896,
+          "techniques": {
+            "line-overlap": 11,
+            "single-line-pattern": 13
+          },
+          "iterations": 5,
+          "steps": 24
+        },
+        {
+          "seed": "nd121-calibration-8-6-20261126",
+          "score": 14.808,
+          "techniques": {
+            "line-overlap": 13,
+            "single-line-pattern": 15
+          },
+          "iterations": 4,
+          "steps": 28
+        },
+        {
+          "seed": "nd121-calibration-8-7-20261126",
+          "score": 11.885,
+          "techniques": {
+            "single-line-pattern": 12,
+            "line-overlap": 6
+          },
+          "iterations": 2,
+          "steps": 18
+        },
+        {
+          "seed": "nd121-calibration-8-8-20261126",
+          "score": 16.398,
+          "techniques": {
+            "line-overlap": 20,
+            "single-line-pattern": 14
+          },
+          "iterations": 5,
+          "steps": 34
+        },
+        {
+          "seed": "nd121-calibration-8-9-20261126",
+          "score": 13.736,
+          "techniques": {
+            "line-overlap": 12,
+            "single-line-pattern": 14
+          },
+          "iterations": 3,
+          "steps": 26
+        },
+        {
+          "seed": "nd121-calibration-8-10-20261126",
+          "score": 14.744,
+          "techniques": {
+            "line-overlap": 16,
+            "single-line-pattern": 14
+          },
+          "iterations": 4,
+          "steps": 30
+        },
+        {
+          "seed": "nd121-calibration-8-11-20261126",
+          "score": 12.815,
+          "techniques": {
+            "single-line-pattern": 12,
+            "line-overlap": 12
+          },
+          "iterations": 3,
+          "steps": 24
+        },
+        {
+          "seed": "nd121-calibration-8-12-20261126",
+          "score": 12.274,
+          "techniques": {
+            "line-overlap": 7,
+            "single-line-pattern": 13
+          },
+          "iterations": 2,
+          "steps": 20
+        },
+        {
+          "seed": "nd121-calibration-8-13-20261126",
+          "score": 15.554,
+          "techniques": {
+            "line-overlap": 17,
+            "single-line-pattern": 14
+          },
+          "iterations": 4,
+          "steps": 31
+        },
+        {
+          "seed": "nd121-calibration-8-14-20261126",
+          "score": 13.032,
+          "techniques": {
+            "line-overlap": 8,
+            "single-line-pattern": 12
+          },
+          "iterations": 3,
+          "steps": 20
+        },
+        {
+          "seed": "nd121-calibration-8-15-20261126",
+          "score": 15.492,
+          "techniques": {
+            "line-overlap": 15,
+            "single-line-pattern": 14
+          },
+          "iterations": 4,
+          "steps": 29
+        },
+        {
+          "seed": "nd121-calibration-8-16-20261126",
+          "score": 13.97,
+          "techniques": {
+            "line-overlap": 12,
+            "single-line-pattern": 13
+          },
+          "iterations": 3,
+          "steps": 25
+        },
+        {
+          "seed": "nd121-calibration-8-17-20261126",
+          "score": 13.635,
+          "techniques": {
+            "line-overlap": 12,
+            "single-line-pattern": 10
+          },
+          "iterations": 3,
+          "steps": 22
+        },
+        {
+          "seed": "nd121-calibration-8-18-20261126",
+          "score": 12.659,
+          "techniques": {
+            "single-line-pattern": 14,
+            "line-overlap": 8
+          },
+          "iterations": 3,
+          "steps": 22
+        },
+        {
+          "seed": "nd121-calibration-8-19-20261126",
+          "score": 13.629,
+          "techniques": {
+            "line-overlap": 10,
+            "single-line-pattern": 14
+          },
+          "iterations": 3,
+          "steps": 24
+        },
+        {
+          "seed": "nd121-calibration-8-20-20261126",
+          "score": 13.119,
+          "techniques": {
+            "line-overlap": 12,
+            "single-line-pattern": 13
+          },
+          "iterations": 3,
+          "steps": 25
+        },
+        {
+          "seed": "nd121-calibration-8-21-20261126",
+          "score": 14.094,
+          "techniques": {
+            "line-overlap": 14,
+            "single-line-pattern": 13
+          },
+          "iterations": 3,
+          "steps": 27
+        },
+        {
+          "seed": "nd121-calibration-8-22-20261126",
+          "score": 13.914,
+          "techniques": {
+            "line-overlap": 13,
+            "single-line-pattern": 14
+          },
+          "iterations": 3,
+          "steps": 27
+        },
+        {
+          "seed": "nd121-calibration-8-23-20261126",
+          "score": 10.864,
+          "techniques": {
+            "single-line-pattern": 11,
+            "line-overlap": 9
+          },
+          "iterations": 2,
+          "steps": 20
+        },
+        {
+          "seed": "nd121-calibration-8-24-20261126",
+          "score": 13.011,
+          "techniques": {
+            "line-overlap": 8,
+            "single-line-pattern": 12
+          },
+          "iterations": 3,
+          "steps": 20
+        },
+        {
+          "seed": "nd121-calibration-8-25-20261126",
+          "score": 12.065,
+          "techniques": {
+            "single-line-pattern": 14,
+            "line-overlap": 5
+          },
+          "iterations": 2,
+          "steps": 19
+        },
+        {
+          "seed": "nd121-calibration-8-26-20261126",
+          "score": 15.287,
+          "techniques": {
+            "line-overlap": 15,
+            "single-line-pattern": 13
+          },
+          "iterations": 4,
+          "steps": 28
+        },
+        {
+          "seed": "nd121-calibration-8-27-20261126",
+          "score": 24.333,
+          "techniques": {
+            "single-cell-contradiction-proof": 2,
+            "single-line-pattern": 15,
+            "line-overlap": 11
+          },
+          "iterations": 8,
+          "steps": 28
+        },
+        {
+          "seed": "nd121-calibration-8-28-20261126",
+          "score": 24.993,
+          "techniques": {
+            "line-overlap": 23,
+            "single-cell-contradiction-proof": 1,
+            "single-line-pattern": 14
+          },
+          "iterations": 10,
+          "steps": 38
+        },
+        {
+          "seed": "nd121-calibration-8-29-20261126",
+          "score": 14.083,
+          "techniques": {
+            "line-overlap": 15,
+            "single-line-pattern": 11
+          },
+          "iterations": 3,
+          "steps": 26
+        },
+        {
+          "seed": "nd121-calibration-8-30-20261126",
+          "score": 13.631,
+          "techniques": {
+            "line-overlap": 14,
+            "single-line-pattern": 12
+          },
+          "iterations": 3,
+          "steps": 26
+        },
+        {
+          "seed": "nd121-calibration-8-31-20261126",
+          "score": 13.429,
+          "techniques": {
+            "line-overlap": 10,
+            "single-line-pattern": 13
+          },
+          "iterations": 3,
+          "steps": 23
+        },
+        {
+          "seed": "nd121-calibration-8-32-20261126",
+          "score": 13.81,
+          "techniques": {
+            "line-overlap": 13,
+            "single-line-pattern": 12
+          },
+          "iterations": 3,
+          "steps": 25
+        },
+        {
+          "seed": "nd121-calibration-8-33-20261126",
+          "score": 15.261,
+          "techniques": {
+            "line-overlap": 17,
+            "single-line-pattern": 14
+          },
+          "iterations": 4,
+          "steps": 31
+        },
+        {
+          "seed": "nd121-calibration-8-34-20261126",
+          "score": 11.574,
+          "techniques": {
+            "single-line-pattern": 12,
+            "line-overlap": 4
+          },
+          "iterations": 2,
+          "steps": 16
+        },
+        {
+          "seed": "nd121-calibration-8-35-20261126",
+          "score": 14.021,
+          "techniques": {
+            "line-overlap": 15,
+            "single-line-pattern": 13
+          },
+          "iterations": 3,
+          "steps": 28
+        },
+        {
+          "seed": "nd121-calibration-8-36-20261126",
+          "score": 13.045,
+          "techniques": {
+            "line-overlap": 13,
+            "single-line-pattern": 13
+          },
+          "iterations": 3,
+          "steps": 26
+        },
+        {
+          "seed": "nd121-calibration-8-37-20261126",
+          "score": 13.923,
+          "techniques": {
+            "line-overlap": 9,
+            "single-line-pattern": 15
+          },
+          "iterations": 3,
+          "steps": 24
+        },
+        {
+          "seed": "nd121-calibration-8-38-20261126",
+          "score": 16.178,
+          "techniques": {
+            "line-overlap": 21,
+            "single-line-pattern": 14
+          },
+          "iterations": 5,
+          "steps": 35
+        },
+        {
+          "seed": "nd121-calibration-8-39-20261126",
+          "score": 16.425,
+          "techniques": {
+            "line-overlap": 19,
+            "single-line-pattern": 14
+          },
+          "iterations": 5,
+          "steps": 33
+        }
+      ],
+      "elapsedMs": 105
+    },
+    {
+      "size": 9,
+      "sampleCount": 40,
+      "failures": 0,
+      "quantiles": {
+        "p05": 13.265,
+        "p10": 13.536,
+        "p20": 13.859,
+        "p30": 14.521,
+        "p40": 15.286,
+        "p50": 15.847,
+        "p60": 16.353,
+        "p70": 17.254,
+        "p80": 18.768,
+        "p90": 19.981,
+        "p95": 25.076
+      },
+      "scores": [
+        13.182,
+        13.265,
+        13.271,
+        13.536,
+        13.537,
+        13.682,
+        13.731,
+        13.859,
+        14.162,
+        14.258,
+        14.483,
+        14.521,
+        15.166,
+        15.199,
+        15.215,
+        15.286,
+        15.402,
+        15.403,
+        15.613,
+        15.847,
+        15.881,
+        15.887,
+        16.147,
+        16.353,
+        16.447,
+        16.566,
+        16.742,
+        17.254,
+        17.427,
+        17.99,
+        18.333,
+        18.768,
+        19.809,
+        19.864,
+        19.969,
+        19.981,
+        21.361,
+        25.076,
+        27.223,
+        52.595
+      ],
+      "perSeed": [
+        {
+          "seed": "nd121-calibration-9-0-20261126",
+          "score": 15.286,
+          "techniques": {
+            "line-overlap": 17,
+            "single-line-pattern": 15
+          },
+          "iterations": 3,
+          "steps": 32
+        },
+        {
+          "seed": "nd121-calibration-9-1-20261126",
+          "score": 14.162,
+          "techniques": {
+            "line-overlap": 13,
+            "single-line-pattern": 14
+          },
+          "iterations": 2,
+          "steps": 27
+        },
+        {
+          "seed": "nd121-calibration-9-2-20261126",
+          "score": 15.887,
+          "techniques": {
+            "line-overlap": 13,
+            "single-line-pattern": 16
+          },
+          "iterations": 4,
+          "steps": 29
+        },
+        {
+          "seed": "nd121-calibration-9-3-20261126",
+          "score": 16.147,
+          "techniques": {
+            "line-overlap": 14,
+            "single-line-pattern": 15
+          },
+          "iterations": 4,
+          "steps": 29
+        },
+        {
+          "seed": "nd121-calibration-9-4-20261126",
+          "score": 52.595,
+          "techniques": {
+            "line-overlap": 24,
+            "single-cell-contradiction-proof": 6,
+            "single-line-pattern": 17
+          },
+          "iterations": 22,
+          "steps": 47
+        },
+        {
+          "seed": "nd121-calibration-9-5-20261126",
+          "score": 19.864,
+          "techniques": {
+            "line-overlap": 22,
+            "single-line-pattern": 17
+          },
+          "iterations": 7,
+          "steps": 39
+        },
+        {
+          "seed": "nd121-calibration-9-6-20261126",
+          "score": 15.847,
+          "techniques": {
+            "line-overlap": 22,
+            "single-line-pattern": 15
+          },
+          "iterations": 4,
+          "steps": 37
+        },
+        {
+          "seed": "nd121-calibration-9-7-20261126",
+          "score": 15.403,
+          "techniques": {
+            "single-line-pattern": 14,
+            "line-overlap": 15
+          },
+          "iterations": 3,
+          "steps": 29
+        },
+        {
+          "seed": "nd121-calibration-9-8-20261126",
+          "score": 14.258,
+          "techniques": {
+            "line-overlap": 13,
+            "single-line-pattern": 15
+          },
+          "iterations": 3,
+          "steps": 28
+        },
+        {
+          "seed": "nd121-calibration-9-9-20261126",
+          "score": 16.742,
+          "techniques": {
+            "line-overlap": 18,
+            "single-line-pattern": 16
+          },
+          "iterations": 4,
+          "steps": 34
+        },
+        {
+          "seed": "nd121-calibration-9-10-20261126",
+          "score": 17.427,
+          "techniques": {
+            "line-overlap": 22,
+            "single-line-pattern": 16
+          },
+          "iterations": 4,
+          "steps": 38
+        },
+        {
+          "seed": "nd121-calibration-9-11-20261126",
+          "score": 18.333,
+          "techniques": {
+            "line-overlap": 26,
+            "single-line-pattern": 13
+          },
+          "iterations": 5,
+          "steps": 39
+        },
+        {
+          "seed": "nd121-calibration-9-12-20261126",
+          "score": 27.223,
+          "techniques": {
+            "line-overlap": 34,
+            "single-cell-contradiction-proof": 1,
+            "single-line-pattern": 16
+          },
+          "iterations": 10,
+          "steps": 51
+        },
+        {
+          "seed": "nd121-calibration-9-13-20261126",
+          "score": 17.254,
+          "techniques": {
+            "line-overlap": 24,
+            "single-line-pattern": 13
+          },
+          "iterations": 4,
+          "steps": 37
+        },
+        {
+          "seed": "nd121-calibration-9-14-20261126",
+          "score": 16.353,
+          "techniques": {
+            "single-line-pattern": 16,
+            "line-overlap": 15
+          },
+          "iterations": 4,
+          "steps": 31
+        },
+        {
+          "seed": "nd121-calibration-9-15-20261126",
+          "score": 13.859,
+          "techniques": {
+            "line-overlap": 11,
+            "single-line-pattern": 16
+          },
+          "iterations": 3,
+          "steps": 27
+        },
+        {
+          "seed": "nd121-calibration-9-16-20261126",
+          "score": 19.969,
+          "techniques": {
+            "line-overlap": 20,
+            "single-line-pattern": 17
+          },
+          "iterations": 7,
+          "steps": 37
+        },
+        {
+          "seed": "nd121-calibration-9-17-20261126",
+          "score": 15.881,
+          "techniques": {
+            "line-overlap": 18,
+            "single-line-pattern": 15
+          },
+          "iterations": 3,
+          "steps": 33
+        },
+        {
+          "seed": "nd121-calibration-9-18-20261126",
+          "score": 15.215,
+          "techniques": {
+            "line-overlap": 11,
+            "single-line-pattern": 15
+          },
+          "iterations": 3,
+          "steps": 26
+        },
+        {
+          "seed": "nd121-calibration-9-19-20261126",
+          "score": 13.682,
+          "techniques": {
+            "line-overlap": 11,
+            "single-line-pattern": 13
+          },
+          "iterations": 2,
+          "steps": 24
+        },
+        {
+          "seed": "nd121-calibration-9-20-20261126",
+          "score": 25.076,
+          "techniques": {
+            "line-overlap": 21,
+            "single-line-pattern": 17,
+            "single-cell-contradiction-proof": 1
+          },
+          "iterations": 9,
+          "steps": 39
+        },
+        {
+          "seed": "nd121-calibration-9-21-20261126",
+          "score": 17.99,
+          "techniques": {
+            "line-overlap": 19,
+            "single-line-pattern": 16
+          },
+          "iterations": 5,
+          "steps": 35
+        },
+        {
+          "seed": "nd121-calibration-9-22-20261126",
+          "score": 19.809,
+          "techniques": {
+            "line-overlap": 21,
+            "single-line-pattern": 17
+          },
+          "iterations": 7,
+          "steps": 38
+        },
+        {
+          "seed": "nd121-calibration-9-23-20261126",
+          "score": 16.566,
+          "techniques": {
+            "line-overlap": 17,
+            "single-line-pattern": 15
+          },
+          "iterations": 4,
+          "steps": 32
+        },
+        {
+          "seed": "nd121-calibration-9-24-20261126",
+          "score": 13.537,
+          "techniques": {
+            "line-overlap": 11,
+            "single-line-pattern": 12
+          },
+          "iterations": 2,
+          "steps": 23
+        },
+        {
+          "seed": "nd121-calibration-9-25-20261126",
+          "score": 16.447,
+          "techniques": {
+            "line-overlap": 17,
+            "single-line-pattern": 16
+          },
+          "iterations": 4,
+          "steps": 33
+        },
+        {
+          "seed": "nd121-calibration-9-26-20261126",
+          "score": 18.768,
+          "techniques": {
+            "line-overlap": 18,
+            "single-line-pattern": 15
+          },
+          "iterations": 6,
+          "steps": 33
+        },
+        {
+          "seed": "nd121-calibration-9-27-20261126",
+          "score": 13.731,
+          "techniques": {
+            "line-overlap": 9,
+            "single-line-pattern": 14
+          },
+          "iterations": 2,
+          "steps": 23
+        },
+        {
+          "seed": "nd121-calibration-9-28-20261126",
+          "score": 14.521,
+          "techniques": {
+            "line-overlap": 15,
+            "single-line-pattern": 13
+          },
+          "iterations": 3,
+          "steps": 28
+        },
+        {
+          "seed": "nd121-calibration-9-29-20261126",
+          "score": 15.613,
+          "techniques": {
+            "single-line-pattern": 15,
+            "line-overlap": 16
+          },
+          "iterations": 4,
+          "steps": 31
+        },
+        {
+          "seed": "nd121-calibration-9-30-20261126",
+          "score": 15.402,
+          "techniques": {
+            "line-overlap": 15,
+            "single-line-pattern": 15
+          },
+          "iterations": 3,
+          "steps": 30
+        },
+        {
+          "seed": "nd121-calibration-9-31-20261126",
+          "score": 13.182,
+          "techniques": {
+            "line-overlap": 15,
+            "single-line-pattern": 13
+          },
+          "iterations": 2,
+          "steps": 28
+        },
+        {
+          "seed": "nd121-calibration-9-32-20261126",
+          "score": 14.483,
+          "techniques": {
+            "line-overlap": 14,
+            "single-line-pattern": 12
+          },
+          "iterations": 3,
+          "steps": 26
+        },
+        {
+          "seed": "nd121-calibration-9-33-20261126",
+          "score": 15.166,
+          "techniques": {
+            "line-overlap": 13,
+            "single-line-pattern": 15
+          },
+          "iterations": 4,
+          "steps": 28
+        },
+        {
+          "seed": "nd121-calibration-9-34-20261126",
+          "score": 13.536,
+          "techniques": {
+            "line-overlap": 13,
+            "single-line-pattern": 15
+          },
+          "iterations": 2,
+          "steps": 28
+        },
+        {
+          "seed": "nd121-calibration-9-35-20261126",
+          "score": 19.981,
+          "techniques": {
+            "line-overlap": 22,
+            "single-line-pattern": 17
+          },
+          "iterations": 7,
+          "steps": 39
+        },
+        {
+          "seed": "nd121-calibration-9-36-20261126",
+          "score": 13.265,
+          "techniques": {
+            "line-overlap": 10,
+            "single-line-pattern": 13
+          },
+          "iterations": 2,
+          "steps": 23
+        },
+        {
+          "seed": "nd121-calibration-9-37-20261126",
+          "score": 13.271,
+          "techniques": {
+            "line-overlap": 9,
+            "single-line-pattern": 14
+          },
+          "iterations": 2,
+          "steps": 23
+        },
+        {
+          "seed": "nd121-calibration-9-38-20261126",
+          "score": 15.199,
+          "techniques": {
+            "single-line-pattern": 14,
+            "line-overlap": 15
+          },
+          "iterations": 3,
+          "steps": 29
+        },
+        {
+          "seed": "nd121-calibration-9-39-20261126",
+          "score": 21.361,
+          "techniques": {
+            "line-overlap": 24,
+            "single-line-pattern": 16
+          },
+          "iterations": 8,
+          "steps": 40
+        }
+      ],
+      "elapsedMs": 277
+    },
+    {
+      "size": 10,
+      "sampleCount": 40,
+      "failures": 0,
+      "quantiles": {
+        "p05": 13.877,
+        "p10": 15.022,
+        "p20": 15.771,
+        "p30": 16.172,
+        "p40": 16.499,
+        "p50": 17.195,
+        "p60": 18.179,
+        "p70": 19.407,
+        "p80": 21.144,
+        "p90": 32.347,
+        "p95": 43.242
+      },
+      "scores": [
+        13.352,
+        13.877,
+        13.988,
+        15.022,
+        15.253,
+        15.516,
+        15.721,
+        15.771,
+        15.804,
+        15.938,
+        16.127,
+        16.172,
+        16.238,
+        16.25,
+        16.458,
+        16.499,
+        16.719,
+        16.995,
+        17.162,
+        17.195,
+        17.341,
+        17.347,
+        17.693,
+        18.179,
+        18.201,
+        18.4,
+        18.537,
+        19.407,
+        19.879,
+        20.314,
+        20.832,
+        21.144,
+        23.988,
+        27.005,
+        28.785,
+        32.347,
+        34.678,
+        43.242,
+        44.078,
+        54.873
+      ],
+      "perSeed": [
+        {
+          "seed": "nd121-calibration-10-0-20261126",
+          "score": 16.238,
+          "techniques": {
+            "line-overlap": 18,
+            "single-line-pattern": 15
+          },
+          "iterations": 3,
+          "steps": 33
+        },
+        {
+          "seed": "nd121-calibration-10-1-20261126",
+          "score": 15.938,
+          "techniques": {
+            "line-overlap": 17,
+            "single-line-pattern": 16
+          },
+          "iterations": 3,
+          "steps": 33
+        },
+        {
+          "seed": "nd121-calibration-10-2-20261126",
+          "score": 17.195,
+          "techniques": {
+            "single-line-pattern": 16,
+            "line-overlap": 21
+          },
+          "iterations": 3,
+          "steps": 37
+        },
+        {
+          "seed": "nd121-calibration-10-3-20261126",
+          "score": 17.162,
+          "techniques": {
+            "line-overlap": 19,
+            "single-line-pattern": 17
+          },
+          "iterations": 4,
+          "steps": 36
+        },
+        {
+          "seed": "nd121-calibration-10-4-20261126",
+          "score": 15.253,
+          "techniques": {
+            "line-overlap": 13,
+            "single-line-pattern": 14
+          },
+          "iterations": 3,
+          "steps": 27
+        },
+        {
+          "seed": "nd121-calibration-10-5-20261126",
+          "score": 17.341,
+          "techniques": {
+            "line-overlap": 20,
+            "single-line-pattern": 18
+          },
+          "iterations": 4,
+          "steps": 38
+        },
+        {
+          "seed": "nd121-calibration-10-6-20261126",
+          "score": 18.4,
+          "techniques": {
+            "line-overlap": 21,
+            "single-line-pattern": 17
+          },
+          "iterations": 4,
+          "steps": 38
+        },
+        {
+          "seed": "nd121-calibration-10-7-20261126",
+          "score": 13.877,
+          "techniques": {
+            "single-line-pattern": 15,
+            "line-overlap": 7
+          },
+          "iterations": 2,
+          "steps": 22
+        },
+        {
+          "seed": "nd121-calibration-10-8-20261126",
+          "score": 34.678,
+          "techniques": {
+            "line-overlap": 31,
+            "single-cell-contradiction-proof": 2,
+            "single-line-pattern": 17
+          },
+          "iterations": 14,
+          "steps": 50
+        },
+        {
+          "seed": "nd121-calibration-10-9-20261126",
+          "score": 20.832,
+          "techniques": {
+            "line-overlap": 27,
+            "single-line-pattern": 18
+          },
+          "iterations": 6,
+          "steps": 45
+        },
+        {
+          "seed": "nd121-calibration-10-10-20261126",
+          "score": 16.719,
+          "techniques": {
+            "line-overlap": 18,
+            "single-line-pattern": 14
+          },
+          "iterations": 3,
+          "steps": 32
+        },
+        {
+          "seed": "nd121-calibration-10-11-20261126",
+          "score": 16.458,
+          "techniques": {
+            "line-overlap": 11,
+            "single-line-pattern": 18
+          },
+          "iterations": 4,
+          "steps": 29
+        },
+        {
+          "seed": "nd121-calibration-10-12-20261126",
+          "score": 17.347,
+          "techniques": {
+            "line-overlap": 23,
+            "single-line-pattern": 17
+          },
+          "iterations": 4,
+          "steps": 40
+        },
+        {
+          "seed": "nd121-calibration-10-13-20261126",
+          "score": 17.693,
+          "techniques": {
+            "line-overlap": 21,
+            "single-line-pattern": 17
+          },
+          "iterations": 4,
+          "steps": 38
+        },
+        {
+          "seed": "nd121-calibration-10-14-20261126",
+          "score": 16.25,
+          "techniques": {
+            "line-overlap": 20,
+            "single-line-pattern": 17
+          },
+          "iterations": 3,
+          "steps": 37
+        },
+        {
+          "seed": "nd121-calibration-10-15-20261126",
+          "score": 16.172,
+          "techniques": {
+            "single-line-pattern": 17,
+            "line-overlap": 15
+          },
+          "iterations": 4,
+          "steps": 32
+        },
+        {
+          "seed": "nd121-calibration-10-16-20261126",
+          "score": 16.995,
+          "techniques": {
+            "line-overlap": 19,
+            "single-line-pattern": 16
+          },
+          "iterations": 3,
+          "steps": 35
+        },
+        {
+          "seed": "nd121-calibration-10-17-20261126",
+          "score": 13.988,
+          "techniques": {
+            "line-overlap": 11,
+            "single-line-pattern": 14
+          },
+          "iterations": 2,
+          "steps": 25
+        },
+        {
+          "seed": "nd121-calibration-10-18-20261126",
+          "score": 44.078,
+          "techniques": {
+            "line-overlap": 36,
+            "single-cell-contradiction-proof": 3,
+            "single-line-pattern": 18
+          },
+          "iterations": 19,
+          "steps": 57
+        },
+        {
+          "seed": "nd121-calibration-10-19-20261126",
+          "score": 20.314,
+          "techniques": {
+            "line-overlap": 19,
+            "single-line-pattern": 19
+          },
+          "iterations": 6,
+          "steps": 38
+        },
+        {
+          "seed": "nd121-calibration-10-20-20261126",
+          "score": 19.879,
+          "techniques": {
+            "line-overlap": 31,
+            "single-line-pattern": 18
+          },
+          "iterations": 6,
+          "steps": 49
+        },
+        {
+          "seed": "nd121-calibration-10-21-20261126",
+          "score": 16.499,
+          "techniques": {
+            "line-overlap": 13,
+            "single-line-pattern": 16
+          },
+          "iterations": 3,
+          "steps": 29
+        },
+        {
+          "seed": "nd121-calibration-10-22-20261126",
+          "score": 13.352,
+          "techniques": {
+            "line-overlap": 15,
+            "single-line-pattern": 14
+          },
+          "iterations": 2,
+          "steps": 29
+        },
+        {
+          "seed": "nd121-calibration-10-23-20261126",
+          "score": 18.537,
+          "techniques": {
+            "line-overlap": 23,
+            "single-line-pattern": 18
+          },
+          "iterations": 5,
+          "steps": 41
+        },
+        {
+          "seed": "nd121-calibration-10-24-20261126",
+          "score": 32.347,
+          "techniques": {
+            "line-overlap": 25,
+            "single-line-pattern": 18,
+            "single-cell-contradiction-proof": 2
+          },
+          "iterations": 12,
+          "steps": 45
+        },
+        {
+          "seed": "nd121-calibration-10-25-20261126",
+          "score": 28.785,
+          "techniques": {
+            "line-overlap": 36,
+            "single-line-pattern": 17,
+            "single-cell-contradiction-proof": 1
+          },
+          "iterations": 11,
+          "steps": 54
+        },
+        {
+          "seed": "nd121-calibration-10-26-20261126",
+          "score": 19.407,
+          "techniques": {
+            "line-overlap": 22,
+            "single-line-pattern": 18
+          },
+          "iterations": 5,
+          "steps": 40
+        },
+        {
+          "seed": "nd121-calibration-10-27-20261126",
+          "score": 23.988,
+          "techniques": {
+            "line-overlap": 33,
+            "single-line-pattern": 19
+          },
+          "iterations": 8,
+          "steps": 52
+        },
+        {
+          "seed": "nd121-calibration-10-28-20261126",
+          "score": 21.144,
+          "techniques": {
+            "line-overlap": 29,
+            "single-line-pattern": 18
+          },
+          "iterations": 6,
+          "steps": 47
+        },
+        {
+          "seed": "nd121-calibration-10-29-20261126",
+          "score": 15.804,
+          "techniques": {
+            "single-line-pattern": 17,
+            "line-overlap": 16
+          },
+          "iterations": 3,
+          "steps": 33
+        },
+        {
+          "seed": "nd121-calibration-10-30-20261126",
+          "score": 43.242,
+          "techniques": {
+            "line-overlap": 30,
+            "single-cell-contradiction-proof": 4,
+            "single-line-pattern": 19
+          },
+          "iterations": 17,
+          "steps": 53
+        },
+        {
+          "seed": "nd121-calibration-10-31-20261126",
+          "score": 18.201,
+          "techniques": {
+            "line-overlap": 23,
+            "single-line-pattern": 16
+          },
+          "iterations": 4,
+          "steps": 39
+        },
+        {
+          "seed": "nd121-calibration-10-32-20261126",
+          "score": 15.771,
+          "techniques": {
+            "line-overlap": 15,
+            "single-line-pattern": 16
+          },
+          "iterations": 3,
+          "steps": 31
+        },
+        {
+          "seed": "nd121-calibration-10-33-20261126",
+          "score": 15.721,
+          "techniques": {
+            "single-line-pattern": 16,
+            "line-overlap": 19
+          },
+          "iterations": 3,
+          "steps": 35
+        },
+        {
+          "seed": "nd121-calibration-10-34-20261126",
+          "score": 27.005,
+          "techniques": {
+            "line-overlap": 30,
+            "single-line-pattern": 15,
+            "single-cell-contradiction-proof": 1
+          },
+          "iterations": 10,
+          "steps": 46
+        },
+        {
+          "seed": "nd121-calibration-10-35-20261126",
+          "score": 18.179,
+          "techniques": {
+            "line-overlap": 29,
+            "single-line-pattern": 14
+          },
+          "iterations": 4,
+          "steps": 43
+        },
+        {
+          "seed": "nd121-calibration-10-36-20261126",
+          "score": 15.516,
+          "techniques": {
+            "line-overlap": 15,
+            "single-line-pattern": 16
+          },
+          "iterations": 3,
+          "steps": 31
+        },
+        {
+          "seed": "nd121-calibration-10-37-20261126",
+          "score": 16.127,
+          "techniques": {
+            "line-overlap": 19,
+            "single-line-pattern": 15
+          },
+          "iterations": 3,
+          "steps": 34
+        },
+        {
+          "seed": "nd121-calibration-10-38-20261126",
+          "score": 54.873,
+          "techniques": {
+            "line-overlap": 31,
+            "single-cell-contradiction-proof": 6,
+            "single-line-pattern": 17
+          },
+          "iterations": 23,
+          "steps": 54
+        },
+        {
+          "seed": "nd121-calibration-10-39-20261126",
+          "score": 15.022,
+          "techniques": {
+            "single-line-pattern": 17,
+            "line-overlap": 9
+          },
+          "iterations": 3,
+          "steps": 26
+        }
+      ],
+      "elapsedMs": 461
+    },
+    {
+      "size": 11,
+      "sampleCount": 40,
+      "failures": 0,
+      "quantiles": {
+        "p05": 16.815,
+        "p10": 17.173,
+        "p20": 17.786,
+        "p30": 18.146,
+        "p40": 18.442,
+        "p50": 18.984,
+        "p60": 19.531,
+        "p70": 20.248,
+        "p80": 21.017,
+        "p90": 22.693,
+        "p95": 33.775
+      },
+      "scores": [
+        16.126,
+        16.815,
+        17.063,
+        17.173,
+        17.665,
+        17.726,
+        17.743,
+        17.786,
+        17.834,
+        18.032,
+        18.094,
+        18.146,
+        18.278,
+        18.367,
+        18.388,
+        18.442,
+        18.455,
+        18.474,
+        18.576,
+        18.984,
+        19.192,
+        19.265,
+        19.381,
+        19.531,
+        19.652,
+        19.655,
+        20.1,
+        20.248,
+        20.397,
+        20.615,
+        20.752,
+        21.017,
+        21.542,
+        21.781,
+        22.113,
+        22.693,
+        24.731,
+        33.775,
+        37.147,
+        54.339
+      ],
+      "perSeed": [
+        {
+          "seed": "nd121-calibration-11-0-20261126",
+          "score": 18.442,
+          "techniques": {
+            "line-overlap": 23,
+            "single-line-pattern": 16
+          },
+          "iterations": 4,
+          "steps": 39
+        },
+        {
+          "seed": "nd121-calibration-11-1-20261126",
+          "score": 16.126,
+          "techniques": {
+            "single-line-pattern": 16,
+            "line-overlap": 18
+          },
+          "iterations": 3,
+          "steps": 34
+        },
+        {
+          "seed": "nd121-calibration-11-2-20261126",
+          "score": 20.752,
+          "techniques": {
+            "line-overlap": 30,
+            "single-line-pattern": 18
+          },
+          "iterations": 5,
+          "steps": 48
+        },
+        {
+          "seed": "nd121-calibration-11-3-20261126",
+          "score": 17.786,
+          "techniques": {
+            "single-line-pattern": 18,
+            "line-overlap": 15
+          },
+          "iterations": 3,
+          "steps": 33
+        },
+        {
+          "seed": "nd121-calibration-11-4-20261126",
+          "score": 21.542,
+          "techniques": {
+            "line-overlap": 33,
+            "single-line-pattern": 19
+          },
+          "iterations": 5,
+          "steps": 52
+        },
+        {
+          "seed": "nd121-calibration-11-5-20261126",
+          "score": 17.726,
+          "techniques": {
+            "single-line-pattern": 21,
+            "line-overlap": 14
+          },
+          "iterations": 3,
+          "steps": 35
+        },
+        {
+          "seed": "nd121-calibration-11-6-20261126",
+          "score": 17.063,
+          "techniques": {
+            "single-line-pattern": 17,
+            "line-overlap": 16
+          },
+          "iterations": 3,
+          "steps": 33
+        },
+        {
+          "seed": "nd121-calibration-11-7-20261126",
+          "score": 19.531,
+          "techniques": {
+            "line-overlap": 26,
+            "single-line-pattern": 19
+          },
+          "iterations": 4,
+          "steps": 45
+        },
+        {
+          "seed": "nd121-calibration-11-8-20261126",
+          "score": 18.984,
+          "techniques": {
+            "line-overlap": 26,
+            "single-line-pattern": 18
+          },
+          "iterations": 5,
+          "steps": 44
+        },
+        {
+          "seed": "nd121-calibration-11-9-20261126",
+          "score": 18.388,
+          "techniques": {
+            "line-overlap": 23,
+            "single-line-pattern": 17
+          },
+          "iterations": 3,
+          "steps": 40
+        },
+        {
+          "seed": "nd121-calibration-11-10-20261126",
+          "score": 16.815,
+          "techniques": {
+            "single-line-pattern": 16,
+            "line-overlap": 14
+          },
+          "iterations": 3,
+          "steps": 30
+        },
+        {
+          "seed": "nd121-calibration-11-11-20261126",
+          "score": 18.094,
+          "techniques": {
+            "single-line-pattern": 18,
+            "line-overlap": 22
+          },
+          "iterations": 4,
+          "steps": 40
+        },
+        {
+          "seed": "nd121-calibration-11-12-20261126",
+          "score": 20.397,
+          "techniques": {
+            "line-overlap": 32,
+            "single-line-pattern": 16
+          },
+          "iterations": 5,
+          "steps": 48
+        },
+        {
+          "seed": "nd121-calibration-11-13-20261126",
+          "score": 20.1,
+          "techniques": {
+            "line-overlap": 26,
+            "single-line-pattern": 17
+          },
+          "iterations": 5,
+          "steps": 43
+        },
+        {
+          "seed": "nd121-calibration-11-14-20261126",
+          "score": 22.693,
+          "techniques": {
+            "line-overlap": 31,
+            "single-line-pattern": 21
+          },
+          "iterations": 7,
+          "steps": 52
+        },
+        {
+          "seed": "nd121-calibration-11-15-20261126",
+          "score": 24.731,
+          "techniques": {
+            "line-overlap": 40,
+            "single-line-pattern": 20
+          },
+          "iterations": 7,
+          "steps": 60
+        },
+        {
+          "seed": "nd121-calibration-11-16-20261126",
+          "score": 17.834,
+          "techniques": {
+            "line-overlap": 19,
+            "single-line-pattern": 19
+          },
+          "iterations": 3,
+          "steps": 38
+        },
+        {
+          "seed": "nd121-calibration-11-17-20261126",
+          "score": 18.367,
+          "techniques": {
+            "line-overlap": 19,
+            "single-line-pattern": 19
+          },
+          "iterations": 3,
+          "steps": 38
+        },
+        {
+          "seed": "nd121-calibration-11-18-20261126",
+          "score": 17.743,
+          "techniques": {
+            "line-overlap": 22,
+            "single-line-pattern": 18
+          },
+          "iterations": 3,
+          "steps": 40
+        },
+        {
+          "seed": "nd121-calibration-11-19-20261126",
+          "score": 20.615,
+          "techniques": {
+            "single-line-pattern": 17,
+            "line-overlap": 28
+          },
+          "iterations": 5,
+          "steps": 45
+        },
+        {
+          "seed": "nd121-calibration-11-20-20261126",
+          "score": 33.775,
+          "techniques": {
+            "single-line-pattern": 19,
+            "line-overlap": 36,
+            "single-cell-contradiction-proof": 2
+          },
+          "iterations": 12,
+          "steps": 57
+        },
+        {
+          "seed": "nd121-calibration-11-21-20261126",
+          "score": 17.665,
+          "techniques": {
+            "line-overlap": 21,
+            "single-line-pattern": 17
+          },
+          "iterations": 3,
+          "steps": 38
+        },
+        {
+          "seed": "nd121-calibration-11-22-20261126",
+          "score": 18.474,
+          "techniques": {
+            "line-overlap": 24,
+            "single-line-pattern": 16
+          },
+          "iterations": 3,
+          "steps": 40
+        },
+        {
+          "seed": "nd121-calibration-11-23-20261126",
+          "score": 18.455,
+          "techniques": {
+            "single-line-pattern": 18,
+            "line-overlap": 21
+          },
+          "iterations": 4,
+          "steps": 39
+        },
+        {
+          "seed": "nd121-calibration-11-24-20261126",
+          "score": 17.173,
+          "techniques": {
+            "line-overlap": 12,
+            "single-line-pattern": 20
+          },
+          "iterations": 3,
+          "steps": 32
+        },
+        {
+          "seed": "nd121-calibration-11-25-20261126",
+          "score": 19.265,
+          "techniques": {
+            "line-overlap": 25,
+            "single-line-pattern": 20
+          },
+          "iterations": 4,
+          "steps": 45
+        },
+        {
+          "seed": "nd121-calibration-11-26-20261126",
+          "score": 19.192,
+          "techniques": {
+            "line-overlap": 26,
+            "single-line-pattern": 17
+          },
+          "iterations": 3,
+          "steps": 43
+        },
+        {
+          "seed": "nd121-calibration-11-27-20261126",
+          "score": 20.248,
+          "techniques": {
+            "line-overlap": 33,
+            "single-line-pattern": 17
+          },
+          "iterations": 5,
+          "steps": 50
+        },
+        {
+          "seed": "nd121-calibration-11-28-20261126",
+          "score": 18.146,
+          "techniques": {
+            "line-overlap": 18,
+            "single-line-pattern": 18
+          },
+          "iterations": 3,
+          "steps": 36
+        },
+        {
+          "seed": "nd121-calibration-11-29-20261126",
+          "score": 19.381,
+          "techniques": {
+            "line-overlap": 23,
+            "single-line-pattern": 15
+          },
+          "iterations": 4,
+          "steps": 38
+        },
+        {
+          "seed": "nd121-calibration-11-30-20261126",
+          "score": 21.781,
+          "techniques": {
+            "line-overlap": 31,
+            "single-line-pattern": 18
+          },
+          "iterations": 5,
+          "steps": 49
+        },
+        {
+          "seed": "nd121-calibration-11-31-20261126",
+          "score": 22.113,
+          "techniques": {
+            "line-overlap": 28,
+            "single-line-pattern": 20
+          },
+          "iterations": 6,
+          "steps": 48
+        },
+        {
+          "seed": "nd121-calibration-11-32-20261126",
+          "score": 19.652,
+          "techniques": {
+            "line-overlap": 20,
+            "single-line-pattern": 18
+          },
+          "iterations": 4,
+          "steps": 38
+        },
+        {
+          "seed": "nd121-calibration-11-33-20261126",
+          "score": 19.655,
+          "techniques": {
+            "line-overlap": 27,
+            "single-line-pattern": 19
+          },
+          "iterations": 4,
+          "steps": 46
+        },
+        {
+          "seed": "nd121-calibration-11-34-20261126",
+          "score": 18.032,
+          "techniques": {
+            "line-overlap": 20,
+            "single-line-pattern": 16
+          },
+          "iterations": 3,
+          "steps": 36
+        },
+        {
+          "seed": "nd121-calibration-11-35-20261126",
+          "score": 21.017,
+          "techniques": {
+            "single-line-pattern": 20,
+            "line-overlap": 25
+          },
+          "iterations": 5,
+          "steps": 45
+        },
+        {
+          "seed": "nd121-calibration-11-36-20261126",
+          "score": 54.339,
+          "techniques": {
+            "line-overlap": 40,
+            "single-line-pattern": 19,
+            "single-cell-contradiction-proof": 5
+          },
+          "iterations": 23,
+          "steps": 64
+        },
+        {
+          "seed": "nd121-calibration-11-37-20261126",
+          "score": 37.147,
+          "techniques": {
+            "line-overlap": 31,
+            "single-cell-contradiction-proof": 3,
+            "single-line-pattern": 19
+          },
+          "iterations": 12,
+          "steps": 53
+        },
+        {
+          "seed": "nd121-calibration-11-38-20261126",
+          "score": 18.576,
+          "techniques": {
+            "line-overlap": 22,
+            "single-line-pattern": 15
+          },
+          "iterations": 3,
+          "steps": 37
+        },
+        {
+          "seed": "nd121-calibration-11-39-20261126",
+          "score": 18.278,
+          "techniques": {
+            "line-overlap": 19,
+            "single-line-pattern": 19
+          },
+          "iterations": 3,
+          "steps": 38
+        }
+      ],
+      "elapsedMs": 611
+    },
+    {
+      "size": 12,
+      "sampleCount": 40,
+      "failures": 0,
+      "quantiles": {
+        "p05": 17.89,
+        "p10": 18.699,
+        "p20": 19.797,
+        "p30": 20.408,
+        "p40": 21.339,
+        "p50": 21.853,
+        "p60": 22.713,
+        "p70": 23.751,
+        "p80": 26.124,
+        "p90": 29.442,
+        "p95": 40.641
+      },
+      "scores": [
+        17.329,
+        17.89,
+        18.305,
+        18.699,
+        18.762,
+        19.239,
+        19.489,
+        19.797,
+        20.033,
+        20.26,
+        20.352,
+        20.408,
+        20.682,
+        20.931,
+        21.185,
+        21.339,
+        21.417,
+        21.729,
+        21.745,
+        21.853,
+        21.894,
+        22.153,
+        22.479,
+        22.713,
+        23.055,
+        23.618,
+        23.649,
+        23.751,
+        24.183,
+        25.295,
+        25.43,
+        26.124,
+        26.623,
+        27.493,
+        28.581,
+        29.442,
+        40.433,
+        40.641,
+        48.966,
+        68.25
+      ],
+      "perSeed": [
+        {
+          "seed": "nd121-calibration-12-0-20261126",
+          "score": 21.185,
+          "techniques": {
+            "line-overlap": 26,
+            "single-line-pattern": 19
+          },
+          "iterations": 4,
+          "steps": 45
+        },
+        {
+          "seed": "nd121-calibration-12-1-20261126",
+          "score": 19.239,
+          "techniques": {
+            "line-overlap": 23,
+            "single-line-pattern": 22
+          },
+          "iterations": 3,
+          "steps": 45
+        },
+        {
+          "seed": "nd121-calibration-12-2-20261126",
+          "score": 19.489,
+          "techniques": {
+            "line-overlap": 25,
+            "single-line-pattern": 17
+          },
+          "iterations": 4,
+          "steps": 42
+        },
+        {
+          "seed": "nd121-calibration-12-3-20261126",
+          "score": 20.033,
+          "techniques": {
+            "line-overlap": 23,
+            "single-line-pattern": 20
+          },
+          "iterations": 3,
+          "steps": 43
+        },
+        {
+          "seed": "nd121-calibration-12-4-20261126",
+          "score": 17.329,
+          "techniques": {
+            "line-overlap": 20,
+            "single-line-pattern": 22
+          },
+          "iterations": 3,
+          "steps": 42
+        },
+        {
+          "seed": "nd121-calibration-12-5-20261126",
+          "score": 21.729,
+          "techniques": {
+            "line-overlap": 33,
+            "single-line-pattern": 19
+          },
+          "iterations": 4,
+          "steps": 52
+        },
+        {
+          "seed": "nd121-calibration-12-6-20261126",
+          "score": 18.762,
+          "techniques": {
+            "line-overlap": 22,
+            "single-line-pattern": 21
+          },
+          "iterations": 3,
+          "steps": 43
+        },
+        {
+          "seed": "nd121-calibration-12-7-20261126",
+          "score": 23.751,
+          "techniques": {
+            "line-overlap": 31,
+            "single-line-pattern": 22
+          },
+          "iterations": 6,
+          "steps": 53
+        },
+        {
+          "seed": "nd121-calibration-12-8-20261126",
+          "score": 23.649,
+          "techniques": {
+            "line-overlap": 40,
+            "single-line-pattern": 20
+          },
+          "iterations": 5,
+          "steps": 60
+        },
+        {
+          "seed": "nd121-calibration-12-9-20261126",
+          "score": 26.124,
+          "techniques": {
+            "line-overlap": 46,
+            "single-line-pattern": 22
+          },
+          "iterations": 7,
+          "steps": 68
+        },
+        {
+          "seed": "nd121-calibration-12-10-20261126",
+          "score": 22.153,
+          "techniques": {
+            "line-overlap": 27,
+            "single-line-pattern": 23
+          },
+          "iterations": 5,
+          "steps": 50
+        },
+        {
+          "seed": "nd121-calibration-12-11-20261126",
+          "score": 22.713,
+          "techniques": {
+            "line-overlap": 38,
+            "single-line-pattern": 19
+          },
+          "iterations": 6,
+          "steps": 57
+        },
+        {
+          "seed": "nd121-calibration-12-12-20261126",
+          "score": 18.699,
+          "techniques": {
+            "line-overlap": 30,
+            "single-line-pattern": 16
+          },
+          "iterations": 3,
+          "steps": 46
+        },
+        {
+          "seed": "nd121-calibration-12-13-20261126",
+          "score": 22.479,
+          "techniques": {
+            "line-overlap": 39,
+            "single-line-pattern": 18
+          },
+          "iterations": 5,
+          "steps": 57
+        },
+        {
+          "seed": "nd121-calibration-12-14-20261126",
+          "score": 21.894,
+          "techniques": {
+            "line-overlap": 28,
+            "single-line-pattern": 20
+          },
+          "iterations": 5,
+          "steps": 48
+        },
+        {
+          "seed": "nd121-calibration-12-15-20261126",
+          "score": 20.682,
+          "techniques": {
+            "line-overlap": 33,
+            "single-line-pattern": 19
+          },
+          "iterations": 4,
+          "steps": 52
+        },
+        {
+          "seed": "nd121-calibration-12-16-20261126",
+          "score": 29.442,
+          "techniques": {
+            "line-overlap": 47,
+            "single-line-pattern": 21,
+            "single-cell-contradiction-proof": 1
+          },
+          "iterations": 8,
+          "steps": 69
+        },
+        {
+          "seed": "nd121-calibration-12-17-20261126",
+          "score": 40.641,
+          "techniques": {
+            "line-overlap": 49,
+            "single-line-pattern": 21,
+            "single-cell-contradiction-proof": 1
+          },
+          "iterations": 18,
+          "steps": 71
+        },
+        {
+          "seed": "nd121-calibration-12-18-20261126",
+          "score": 20.408,
+          "techniques": {
+            "line-overlap": 30,
+            "single-line-pattern": 18
+          },
+          "iterations": 4,
+          "steps": 48
+        },
+        {
+          "seed": "nd121-calibration-12-19-20261126",
+          "score": 21.853,
+          "techniques": {
+            "line-overlap": 30,
+            "single-line-pattern": 21
+          },
+          "iterations": 4,
+          "steps": 51
+        },
+        {
+          "seed": "nd121-calibration-12-20-20261126",
+          "score": 26.623,
+          "techniques": {
+            "line-overlap": 40,
+            "single-line-pattern": 18
+          },
+          "iterations": 8,
+          "steps": 58
+        },
+        {
+          "seed": "nd121-calibration-12-21-20261126",
+          "score": 27.493,
+          "techniques": {
+            "single-line-pattern": 21,
+            "line-overlap": 32,
+            "single-cell-contradiction-proof": 1
+          },
+          "iterations": 8,
+          "steps": 54
+        },
+        {
+          "seed": "nd121-calibration-12-22-20261126",
+          "score": 17.89,
+          "techniques": {
+            "line-overlap": 19,
+            "single-line-pattern": 16
+          },
+          "iterations": 3,
+          "steps": 35
+        },
+        {
+          "seed": "nd121-calibration-12-23-20261126",
+          "score": 20.352,
+          "techniques": {
+            "single-line-pattern": 21,
+            "line-overlap": 28
+          },
+          "iterations": 4,
+          "steps": 49
+        },
+        {
+          "seed": "nd121-calibration-12-24-20261126",
+          "score": 24.183,
+          "techniques": {
+            "line-overlap": 42,
+            "single-line-pattern": 22
+          },
+          "iterations": 7,
+          "steps": 64
+        },
+        {
+          "seed": "nd121-calibration-12-25-20261126",
+          "score": 23.618,
+          "techniques": {
+            "line-overlap": 43,
+            "single-line-pattern": 21
+          },
+          "iterations": 5,
+          "steps": 64
+        },
+        {
+          "seed": "nd121-calibration-12-26-20261126",
+          "score": 23.055,
+          "techniques": {
+            "line-overlap": 34,
+            "single-line-pattern": 22
+          },
+          "iterations": 5,
+          "steps": 56
+        },
+        {
+          "seed": "nd121-calibration-12-27-20261126",
+          "score": 21.417,
+          "techniques": {
+            "line-overlap": 27,
+            "single-line-pattern": 20
+          },
+          "iterations": 4,
+          "steps": 47
+        },
+        {
+          "seed": "nd121-calibration-12-28-20261126",
+          "score": 18.305,
+          "techniques": {
+            "line-overlap": 18,
+            "single-line-pattern": 19
+          },
+          "iterations": 3,
+          "steps": 37
+        },
+        {
+          "seed": "nd121-calibration-12-29-20261126",
+          "score": 68.25,
+          "techniques": {
+            "line-overlap": 51,
+            "single-cell-contradiction-proof": 7,
+            "single-line-pattern": 21
+          },
+          "iterations": 28,
+          "steps": 79
+        },
+        {
+          "seed": "nd121-calibration-12-30-20261126",
+          "score": 28.581,
+          "techniques": {
+            "line-overlap": 38,
+            "single-line-pattern": 22
+          },
+          "iterations": 10,
+          "steps": 60
+        },
+        {
+          "seed": "nd121-calibration-12-31-20261126",
+          "score": 20.931,
+          "techniques": {
+            "single-line-pattern": 19,
+            "line-overlap": 29
+          },
+          "iterations": 4,
+          "steps": 48
+        },
+        {
+          "seed": "nd121-calibration-12-32-20261126",
+          "score": 25.43,
+          "techniques": {
+            "line-overlap": 48,
+            "single-line-pattern": 19
+          },
+          "iterations": 7,
+          "steps": 67
+        },
+        {
+          "seed": "nd121-calibration-12-33-20261126",
+          "score": 19.797,
+          "techniques": {
+            "single-line-pattern": 21,
+            "line-overlap": 24
+          },
+          "iterations": 4,
+          "steps": 45
+        },
+        {
+          "seed": "nd121-calibration-12-34-20261126",
+          "score": 20.26,
+          "techniques": {
+            "line-overlap": 27,
+            "single-line-pattern": 18
+          },
+          "iterations": 3,
+          "steps": 45
+        },
+        {
+          "seed": "nd121-calibration-12-35-20261126",
+          "score": 40.433,
+          "techniques": {
+            "line-overlap": 53,
+            "single-line-pattern": 21,
+            "single-cell-contradiction-proof": 1
+          },
+          "iterations": 17,
+          "steps": 75
+        },
+        {
+          "seed": "nd121-calibration-12-36-20261126",
+          "score": 48.966,
+          "techniques": {
+            "line-overlap": 53,
+            "single-line-pattern": 19,
+            "single-cell-contradiction-proof": 3
+          },
+          "iterations": 20,
+          "steps": 75
+        },
+        {
+          "seed": "nd121-calibration-12-37-20261126",
+          "score": 21.745,
+          "techniques": {
+            "line-overlap": 38,
+            "single-line-pattern": 19
+          },
+          "iterations": 5,
+          "steps": 57
+        },
+        {
+          "seed": "nd121-calibration-12-38-20261126",
+          "score": 25.295,
+          "techniques": {
+            "line-overlap": 36,
+            "single-line-pattern": 23
+          },
+          "iterations": 7,
+          "steps": 59
+        },
+        {
+          "seed": "nd121-calibration-12-39-20261126",
+          "score": 21.339,
+          "techniques": {
+            "single-line-pattern": 20,
+            "line-overlap": 29
+          },
+          "iterations": 4,
+          "steps": 49
+        }
+      ],
+      "elapsedMs": 996
+    },
+    {
+      "size": 13,
+      "sampleCount": 40,
+      "failures": 0,
+      "quantiles": {
+        "p05": 19.403,
+        "p10": 19.823,
+        "p20": 20.929,
+        "p30": 21.252,
+        "p40": 22.15,
+        "p50": 22.746,
+        "p60": 23.204,
+        "p70": 24.026,
+        "p80": 25.8,
+        "p90": 26.704,
+        "p95": 38.623
+      },
+      "scores": [
+        18.778,
+        19.403,
+        19.507,
+        19.823,
+        20.265,
+        20.333,
+        20.589,
+        20.929,
+        20.935,
+        21.155,
+        21.161,
+        21.252,
+        21.831,
+        22.048,
+        22.063,
+        22.15,
+        22.178,
+        22.263,
+        22.609,
+        22.746,
+        22.78,
+        22.783,
+        22.998,
+        23.204,
+        23.251,
+        23.264,
+        23.608,
+        24.026,
+        24.16,
+        25.061,
+        25.587,
+        25.8,
+        25.916,
+        26.199,
+        26.567,
+        26.704,
+        32.265,
+        38.623,
+        40.797,
+        77.61
+      ],
+      "perSeed": [
+        {
+          "seed": "nd121-calibration-13-0-20261126",
+          "score": 21.831,
+          "techniques": {
+            "line-overlap": 28,
+            "single-line-pattern": 23
+          },
+          "iterations": 4,
+          "steps": 51
+        },
+        {
+          "seed": "nd121-calibration-13-1-20261126",
+          "score": 40.797,
+          "techniques": {
+            "line-overlap": 58,
+            "single-cell-contradiction-proof": 1,
+            "single-line-pattern": 22
+          },
+          "iterations": 16,
+          "steps": 81
+        },
+        {
+          "seed": "nd121-calibration-13-2-20261126",
+          "score": 20.929,
+          "techniques": {
+            "line-overlap": 29,
+            "single-line-pattern": 20
+          },
+          "iterations": 3,
+          "steps": 49
+        },
+        {
+          "seed": "nd121-calibration-13-3-20261126",
+          "score": 21.252,
+          "techniques": {
+            "line-overlap": 22,
+            "single-line-pattern": 21
+          },
+          "iterations": 3,
+          "steps": 43
+        },
+        {
+          "seed": "nd121-calibration-13-4-20261126",
+          "score": 20.935,
+          "techniques": {
+            "single-line-pattern": 20,
+            "line-overlap": 31
+          },
+          "iterations": 3,
+          "steps": 51
+        },
+        {
+          "seed": "nd121-calibration-13-5-20261126",
+          "score": 22.048,
+          "techniques": {
+            "line-overlap": 30,
+            "single-line-pattern": 22
+          },
+          "iterations": 4,
+          "steps": 52
+        },
+        {
+          "seed": "nd121-calibration-13-6-20261126",
+          "score": 77.61,
+          "techniques": {
+            "line-overlap": 68,
+            "single-line-pattern": 24,
+            "single-cell-contradiction-proof": 8
+          },
+          "iterations": 33,
+          "steps": 100
+        },
+        {
+          "seed": "nd121-calibration-13-7-20261126",
+          "score": 32.265,
+          "techniques": {
+            "line-overlap": 59,
+            "single-line-pattern": 23
+          },
+          "iterations": 10,
+          "steps": 82
+        },
+        {
+          "seed": "nd121-calibration-13-8-20261126",
+          "score": 23.264,
+          "techniques": {
+            "line-overlap": 34,
+            "single-line-pattern": 21
+          },
+          "iterations": 4,
+          "steps": 55
+        },
+        {
+          "seed": "nd121-calibration-13-9-20261126",
+          "score": 22.15,
+          "techniques": {
+            "line-overlap": 34,
+            "single-line-pattern": 20
+          },
+          "iterations": 4,
+          "steps": 54
+        },
+        {
+          "seed": "nd121-calibration-13-10-20261126",
+          "score": 26.704,
+          "techniques": {
+            "line-overlap": 47,
+            "single-line-pattern": 25
+          },
+          "iterations": 7,
+          "steps": 72
+        },
+        {
+          "seed": "nd121-calibration-13-11-20261126",
+          "score": 24.16,
+          "techniques": {
+            "line-overlap": 43,
+            "single-line-pattern": 19
+          },
+          "iterations": 5,
+          "steps": 62
+        },
+        {
+          "seed": "nd121-calibration-13-12-20261126",
+          "score": 23.608,
+          "techniques": {
+            "line-overlap": 36,
+            "single-line-pattern": 22
+          },
+          "iterations": 5,
+          "steps": 58
+        },
+        {
+          "seed": "nd121-calibration-13-13-20261126",
+          "score": 22.78,
+          "techniques": {
+            "line-overlap": 42,
+            "single-line-pattern": 20
+          },
+          "iterations": 5,
+          "steps": 62
+        },
+        {
+          "seed": "nd121-calibration-13-14-20261126",
+          "score": 25.916,
+          "techniques": {
+            "line-overlap": 51,
+            "single-line-pattern": 23
+          },
+          "iterations": 6,
+          "steps": 74
+        },
+        {
+          "seed": "nd121-calibration-13-15-20261126",
+          "score": 20.265,
+          "techniques": {
+            "single-line-pattern": 20,
+            "line-overlap": 24
+          },
+          "iterations": 3,
+          "steps": 44
+        },
+        {
+          "seed": "nd121-calibration-13-16-20261126",
+          "score": 19.403,
+          "techniques": {
+            "line-overlap": 19,
+            "single-line-pattern": 18
+          },
+          "iterations": 3,
+          "steps": 37
+        },
+        {
+          "seed": "nd121-calibration-13-17-20261126",
+          "score": 22.998,
+          "techniques": {
+            "line-overlap": 33,
+            "single-line-pattern": 24
+          },
+          "iterations": 5,
+          "steps": 57
+        },
+        {
+          "seed": "nd121-calibration-13-18-20261126",
+          "score": 21.161,
+          "techniques": {
+            "line-overlap": 32,
+            "single-line-pattern": 18
+          },
+          "iterations": 3,
+          "steps": 50
+        },
+        {
+          "seed": "nd121-calibration-13-19-20261126",
+          "score": 25.8,
+          "techniques": {
+            "line-overlap": 43,
+            "single-line-pattern": 21
+          },
+          "iterations": 6,
+          "steps": 64
+        },
+        {
+          "seed": "nd121-calibration-13-20-20261126",
+          "score": 22.063,
+          "techniques": {
+            "line-overlap": 30,
+            "single-line-pattern": 21
+          },
+          "iterations": 4,
+          "steps": 51
+        },
+        {
+          "seed": "nd121-calibration-13-21-20261126",
+          "score": 26.199,
+          "techniques": {
+            "line-overlap": 45,
+            "single-line-pattern": 23
+          },
+          "iterations": 7,
+          "steps": 68
+        },
+        {
+          "seed": "nd121-calibration-13-22-20261126",
+          "score": 25.587,
+          "techniques": {
+            "line-overlap": 46,
+            "single-line-pattern": 20
+          },
+          "iterations": 6,
+          "steps": 66
+        },
+        {
+          "seed": "nd121-calibration-13-23-20261126",
+          "score": 20.333,
+          "techniques": {
+            "line-overlap": 26,
+            "single-line-pattern": 21
+          },
+          "iterations": 4,
+          "steps": 47
+        },
+        {
+          "seed": "nd121-calibration-13-24-20261126",
+          "score": 22.609,
+          "techniques": {
+            "line-overlap": 37,
+            "single-line-pattern": 22
+          },
+          "iterations": 4,
+          "steps": 59
+        },
+        {
+          "seed": "nd121-calibration-13-25-20261126",
+          "score": 38.623,
+          "techniques": {
+            "line-overlap": 55,
+            "single-cell-contradiction-proof": 1,
+            "single-line-pattern": 22
+          },
+          "iterations": 14,
+          "steps": 78
+        },
+        {
+          "seed": "nd121-calibration-13-26-20261126",
+          "score": 26.567,
+          "techniques": {
+            "line-overlap": 45,
+            "single-line-pattern": 22
+          },
+          "iterations": 6,
+          "steps": 67
+        },
+        {
+          "seed": "nd121-calibration-13-27-20261126",
+          "score": 24.026,
+          "techniques": {
+            "line-overlap": 39,
+            "single-line-pattern": 24
+          },
+          "iterations": 5,
+          "steps": 63
+        },
+        {
+          "seed": "nd121-calibration-13-28-20261126",
+          "score": 22.746,
+          "techniques": {
+            "single-line-pattern": 20,
+            "line-overlap": 33
+          },
+          "iterations": 3,
+          "steps": 53
+        },
+        {
+          "seed": "nd121-calibration-13-29-20261126",
+          "score": 22.263,
+          "techniques": {
+            "line-overlap": 23,
+            "single-line-pattern": 22
+          },
+          "iterations": 4,
+          "steps": 45
+        },
+        {
+          "seed": "nd121-calibration-13-30-20261126",
+          "score": 21.155,
+          "techniques": {
+            "line-overlap": 40,
+            "single-line-pattern": 21
+          },
+          "iterations": 4,
+          "steps": 61
+        },
+        {
+          "seed": "nd121-calibration-13-31-20261126",
+          "score": 22.783,
+          "techniques": {
+            "line-overlap": 41,
+            "single-line-pattern": 21
+          },
+          "iterations": 4,
+          "steps": 62
+        },
+        {
+          "seed": "nd121-calibration-13-32-20261126",
+          "score": 23.204,
+          "techniques": {
+            "line-overlap": 43,
+            "single-line-pattern": 20
+          },
+          "iterations": 5,
+          "steps": 63
+        },
+        {
+          "seed": "nd121-calibration-13-33-20261126",
+          "score": 25.061,
+          "techniques": {
+            "line-overlap": 43,
+            "single-line-pattern": 22
+          },
+          "iterations": 6,
+          "steps": 65
+        },
+        {
+          "seed": "nd121-calibration-13-34-20261126",
+          "score": 23.251,
+          "techniques": {
+            "line-overlap": 37,
+            "single-line-pattern": 17
+          },
+          "iterations": 4,
+          "steps": 54
+        },
+        {
+          "seed": "nd121-calibration-13-35-20261126",
+          "score": 18.778,
+          "techniques": {
+            "line-overlap": 19,
+            "single-line-pattern": 21
+          },
+          "iterations": 3,
+          "steps": 40
+        },
+        {
+          "seed": "nd121-calibration-13-36-20261126",
+          "score": 19.507,
+          "techniques": {
+            "line-overlap": 21,
+            "single-line-pattern": 19
+          },
+          "iterations": 3,
+          "steps": 40
+        },
+        {
+          "seed": "nd121-calibration-13-37-20261126",
+          "score": 19.823,
+          "techniques": {
+            "line-overlap": 20,
+            "single-line-pattern": 23
+          },
+          "iterations": 3,
+          "steps": 43
+        },
+        {
+          "seed": "nd121-calibration-13-38-20261126",
+          "score": 22.178,
+          "techniques": {
+            "line-overlap": 36,
+            "single-line-pattern": 19
+          },
+          "iterations": 4,
+          "steps": 55
+        },
+        {
+          "seed": "nd121-calibration-13-39-20261126",
+          "score": 20.589,
+          "techniques": {
+            "line-overlap": 30,
+            "single-line-pattern": 19
+          },
+          "iterations": 3,
+          "steps": 49
+        }
+      ],
+      "elapsedMs": 2165
+    },
+    {
+      "size": 14,
+      "sampleCount": 40,
+      "failures": 0,
+      "quantiles": {
+        "p05": 20.672,
+        "p10": 21.126,
+        "p20": 22.126,
+        "p30": 23.221,
+        "p40": 25.01,
+        "p50": 26.393,
+        "p60": 26.994,
+        "p70": 29.877,
+        "p80": 40.707,
+        "p90": 54.924,
+        "p95": 70.66
+      },
+      "scores": [
+        20.33,
+        20.672,
+        20.71,
+        21.126,
+        21.337,
+        21.948,
+        22.035,
+        22.126,
+        22.295,
+        22.391,
+        23.118,
+        23.221,
+        23.247,
+        23.359,
+        24.769,
+        25.01,
+        25.027,
+        25.776,
+        25.83,
+        26.393,
+        26.752,
+        26.855,
+        26.956,
+        26.994,
+        27.534,
+        27.782,
+        29.589,
+        29.877,
+        30.359,
+        33.777,
+        39.68,
+        40.707,
+        45.834,
+        46.213,
+        50.236,
+        54.924,
+        60.363,
+        70.66,
+        71.724,
+        85.421
+      ],
+      "perSeed": [
+        {
+          "seed": "nd121-calibration-14-0-20261126",
+          "score": 26.752,
+          "techniques": {
+            "line-overlap": 56,
+            "single-line-pattern": 25
+          },
+          "iterations": 7,
+          "steps": 81
+        },
+        {
+          "seed": "nd121-calibration-14-1-20261126",
+          "score": 27.534,
+          "techniques": {
+            "single-line-pattern": 23,
+            "line-overlap": 43
+          },
+          "iterations": 6,
+          "steps": 66
+        },
+        {
+          "seed": "nd121-calibration-14-2-20261126",
+          "score": 25.776,
+          "techniques": {
+            "line-overlap": 52,
+            "single-line-pattern": 20
+          },
+          "iterations": 6,
+          "steps": 72
+        },
+        {
+          "seed": "nd121-calibration-14-3-20261126",
+          "score": 25.01,
+          "techniques": {
+            "line-overlap": 38,
+            "single-line-pattern": 23
+          },
+          "iterations": 5,
+          "steps": 61
+        },
+        {
+          "seed": "nd121-calibration-14-4-20261126",
+          "score": 27.782,
+          "techniques": {
+            "line-overlap": 46,
+            "single-line-pattern": 23
+          },
+          "iterations": 7,
+          "steps": 69
+        },
+        {
+          "seed": "nd121-calibration-14-5-20261126",
+          "score": 50.236,
+          "techniques": {
+            "line-overlap": 70,
+            "single-line-pattern": 27,
+            "single-cell-contradiction-proof": 1
+          },
+          "iterations": 22,
+          "steps": 98
+        },
+        {
+          "seed": "nd121-calibration-14-6-20261126",
+          "score": 29.589,
+          "techniques": {
+            "line-overlap": 62,
+            "single-line-pattern": 22
+          },
+          "iterations": 7,
+          "steps": 84
+        },
+        {
+          "seed": "nd121-calibration-14-7-20261126",
+          "score": 45.834,
+          "techniques": {
+            "line-overlap": 71,
+            "single-line-pattern": 26,
+            "single-cell-contradiction-proof": 1
+          },
+          "iterations": 19,
+          "steps": 98
+        },
+        {
+          "seed": "nd121-calibration-14-8-20261126",
+          "score": 23.359,
+          "techniques": {
+            "line-overlap": 35,
+            "single-line-pattern": 21
+          },
+          "iterations": 3,
+          "steps": 56
+        },
+        {
+          "seed": "nd121-calibration-14-9-20261126",
+          "score": 23.247,
+          "techniques": {
+            "line-overlap": 39,
+            "single-line-pattern": 22
+          },
+          "iterations": 4,
+          "steps": 61
+        },
+        {
+          "seed": "nd121-calibration-14-10-20261126",
+          "score": 21.126,
+          "techniques": {
+            "line-overlap": 28,
+            "single-line-pattern": 20
+          },
+          "iterations": 3,
+          "steps": 48
+        },
+        {
+          "seed": "nd121-calibration-14-11-20261126",
+          "score": 20.672,
+          "techniques": {
+            "line-overlap": 27,
+            "single-line-pattern": 20
+          },
+          "iterations": 3,
+          "steps": 47
+        },
+        {
+          "seed": "nd121-calibration-14-12-20261126",
+          "score": 23.221,
+          "techniques": {
+            "line-overlap": 33,
+            "single-line-pattern": 22
+          },
+          "iterations": 4,
+          "steps": 55
+        },
+        {
+          "seed": "nd121-calibration-14-13-20261126",
+          "score": 85.421,
+          "techniques": {
+            "line-overlap": 74,
+            "single-cell-contradiction-proof": 4,
+            "line-pattern-contradiction-proof": 3,
+            "single-line-pattern": 23
+          },
+          "iterations": 23,
+          "steps": 104
+        },
+        {
+          "seed": "nd121-calibration-14-14-20261126",
+          "score": 26.956,
+          "techniques": {
+            "line-overlap": 44,
+            "single-line-pattern": 25
+          },
+          "iterations": 5,
+          "steps": 69
+        },
+        {
+          "seed": "nd121-calibration-14-15-20261126",
+          "score": 30.359,
+          "techniques": {
+            "line-overlap": 51,
+            "single-line-pattern": 24
+          },
+          "iterations": 9,
+          "steps": 75
+        },
+        {
+          "seed": "nd121-calibration-14-16-20261126",
+          "score": 21.337,
+          "techniques": {
+            "line-overlap": 28,
+            "single-line-pattern": 18
+          },
+          "iterations": 3,
+          "steps": 46
+        },
+        {
+          "seed": "nd121-calibration-14-17-20261126",
+          "score": 22.126,
+          "techniques": {
+            "line-overlap": 26,
+            "single-line-pattern": 22
+          },
+          "iterations": 3,
+          "steps": 48
+        },
+        {
+          "seed": "nd121-calibration-14-18-20261126",
+          "score": 40.707,
+          "techniques": {
+            "line-overlap": 65,
+            "single-cell-contradiction-proof": 1,
+            "single-line-pattern": 24
+          },
+          "iterations": 15,
+          "steps": 90
+        },
+        {
+          "seed": "nd121-calibration-14-19-20261126",
+          "score": 26.393,
+          "techniques": {
+            "line-overlap": 49,
+            "single-line-pattern": 24
+          },
+          "iterations": 6,
+          "steps": 73
+        },
+        {
+          "seed": "nd121-calibration-14-20-20261126",
+          "score": 60.363,
+          "techniques": {
+            "line-overlap": 60,
+            "single-line-pattern": 25,
+            "single-cell-contradiction-proof": 5
+          },
+          "iterations": 23,
+          "steps": 90
+        },
+        {
+          "seed": "nd121-calibration-14-21-20261126",
+          "score": 22.295,
+          "techniques": {
+            "line-overlap": 39,
+            "single-line-pattern": 22
+          },
+          "iterations": 4,
+          "steps": 61
+        },
+        {
+          "seed": "nd121-calibration-14-22-20261126",
+          "score": 54.924,
+          "techniques": {
+            "line-overlap": 73,
+            "single-line-pattern": 27,
+            "single-cell-contradiction-proof": 2
+          },
+          "iterations": 24,
+          "steps": 102
+        },
+        {
+          "seed": "nd121-calibration-14-23-20261126",
+          "score": 26.855,
+          "techniques": {
+            "line-overlap": 46,
+            "single-line-pattern": 24
+          },
+          "iterations": 7,
+          "steps": 70
+        },
+        {
+          "seed": "nd121-calibration-14-24-20261126",
+          "score": 24.769,
+          "techniques": {
+            "line-overlap": 41,
+            "single-line-pattern": 23
+          },
+          "iterations": 5,
+          "steps": 64
+        },
+        {
+          "seed": "nd121-calibration-14-25-20261126",
+          "score": 23.118,
+          "techniques": {
+            "line-overlap": 36,
+            "single-line-pattern": 23
+          },
+          "iterations": 4,
+          "steps": 59
+        },
+        {
+          "seed": "nd121-calibration-14-26-20261126",
+          "score": 26.994,
+          "techniques": {
+            "line-overlap": 45,
+            "single-line-pattern": 23
+          },
+          "iterations": 6,
+          "steps": 68
+        },
+        {
+          "seed": "nd121-calibration-14-27-20261126",
+          "score": 21.948,
+          "techniques": {
+            "line-overlap": 31,
+            "single-line-pattern": 19
+          },
+          "iterations": 3,
+          "steps": 50
+        },
+        {
+          "seed": "nd121-calibration-14-28-20261126",
+          "score": 70.66,
+          "techniques": {
+            "single-line-pattern": 27,
+            "line-overlap": 56,
+            "single-cell-contradiction-proof": 7
+          },
+          "iterations": 28,
+          "steps": 90
+        },
+        {
+          "seed": "nd121-calibration-14-29-20261126",
+          "score": 20.33,
+          "techniques": {
+            "line-overlap": 28,
+            "single-line-pattern": 22
+          },
+          "iterations": 3,
+          "steps": 50
+        },
+        {
+          "seed": "nd121-calibration-14-30-20261126",
+          "score": 22.391,
+          "techniques": {
+            "line-overlap": 27,
+            "single-line-pattern": 21
+          },
+          "iterations": 3,
+          "steps": 48
+        },
+        {
+          "seed": "nd121-calibration-14-31-20261126",
+          "score": 39.68,
+          "techniques": {
+            "line-overlap": 57,
+            "single-line-pattern": 24,
+            "single-cell-contradiction-proof": 1
+          },
+          "iterations": 14,
+          "steps": 82
+        },
+        {
+          "seed": "nd121-calibration-14-32-20261126",
+          "score": 25.027,
+          "techniques": {
+            "line-overlap": 51,
+            "single-line-pattern": 23
+          },
+          "iterations": 5,
+          "steps": 74
+        },
+        {
+          "seed": "nd121-calibration-14-33-20261126",
+          "score": 29.877,
+          "techniques": {
+            "line-overlap": 62,
+            "single-line-pattern": 22
+          },
+          "iterations": 7,
+          "steps": 84
+        },
+        {
+          "seed": "nd121-calibration-14-34-20261126",
+          "score": 20.71,
+          "techniques": {
+            "line-overlap": 23,
+            "single-line-pattern": 23
+          },
+          "iterations": 3,
+          "steps": 46
+        },
+        {
+          "seed": "nd121-calibration-14-35-20261126",
+          "score": 22.035,
+          "techniques": {
+            "line-overlap": 28,
+            "single-line-pattern": 21
+          },
+          "iterations": 3,
+          "steps": 49
+        },
+        {
+          "seed": "nd121-calibration-14-36-20261126",
+          "score": 46.213,
+          "techniques": {
+            "line-overlap": 62,
+            "single-line-pattern": 26,
+            "single-cell-contradiction-proof": 3
+          },
+          "iterations": 16,
+          "steps": 91
+        },
+        {
+          "seed": "nd121-calibration-14-37-20261126",
+          "score": 33.777,
+          "techniques": {
+            "line-overlap": 66,
+            "single-line-pattern": 24
+          },
+          "iterations": 10,
+          "steps": 90
+        },
+        {
+          "seed": "nd121-calibration-14-38-20261126",
+          "score": 71.724,
+          "techniques": {
+            "line-overlap": 64,
+            "single-cell-contradiction-proof": 6,
+            "single-line-pattern": 27
+          },
+          "iterations": 31,
+          "steps": 97
+        },
+        {
+          "seed": "nd121-calibration-14-39-20261126",
+          "score": 25.83,
+          "techniques": {
+            "line-overlap": 53,
+            "single-line-pattern": 18
+          },
+          "iterations": 5,
+          "steps": 71
+        }
+      ],
+      "elapsedMs": 2770
+    },
+    {
+      "size": 15,
+      "sampleCount": 40,
+      "failures": 0,
+      "quantiles": {
+        "p05": 21.663,
+        "p10": 24.343,
+        "p20": 24.799,
+        "p30": 25.695,
+        "p40": 26.815,
+        "p50": 27.231,
+        "p60": 28.588,
+        "p70": 29.115,
+        "p80": 30.845,
+        "p90": 43.514,
+        "p95": 51.783
+      },
+      "scores": [
+        20.368,
+        21.663,
+        22.365,
+        24.343,
+        24.395,
+        24.576,
+        24.589,
+        24.799,
+        24.816,
+        25.102,
+        25.641,
+        25.695,
+        25.882,
+        26.618,
+        26.65,
+        26.815,
+        26.993,
+        27.015,
+        27.209,
+        27.231,
+        28.141,
+        28.184,
+        28.445,
+        28.588,
+        28.881,
+        29.086,
+        29.087,
+        29.115,
+        29.375,
+        29.639,
+        29.956,
+        30.845,
+        30.874,
+        31.263,
+        32.252,
+        43.514,
+        45.813,
+        51.783,
+        68.562,
+        85.721
+      ],
+      "perSeed": [
+        {
+          "seed": "nd121-calibration-15-0-20261126",
+          "score": 24.343,
+          "techniques": {
+            "line-overlap": 35,
+            "single-line-pattern": 21
+          },
+          "iterations": 4,
+          "steps": 56
+        },
+        {
+          "seed": "nd121-calibration-15-1-20261126",
+          "score": 27.015,
+          "techniques": {
+            "line-overlap": 44,
+            "single-line-pattern": 23
+          },
+          "iterations": 6,
+          "steps": 67
+        },
+        {
+          "seed": "nd121-calibration-15-2-20261126",
+          "score": 25.882,
+          "techniques": {
+            "single-line-pattern": 27,
+            "line-overlap": 44
+          },
+          "iterations": 4,
+          "steps": 71
+        },
+        {
+          "seed": "nd121-calibration-15-3-20261126",
+          "score": 26.993,
+          "techniques": {
+            "line-overlap": 54,
+            "single-line-pattern": 23
+          },
+          "iterations": 5,
+          "steps": 77
+        },
+        {
+          "seed": "nd121-calibration-15-4-20261126",
+          "score": 28.445,
+          "techniques": {
+            "line-overlap": 59,
+            "single-line-pattern": 23
+          },
+          "iterations": 5,
+          "steps": 82
+        },
+        {
+          "seed": "nd121-calibration-15-5-20261126",
+          "score": 27.209,
+          "techniques": {
+            "line-overlap": 54,
+            "single-line-pattern": 27
+          },
+          "iterations": 5,
+          "steps": 81
+        },
+        {
+          "seed": "nd121-calibration-15-6-20261126",
+          "score": 28.881,
+          "techniques": {
+            "line-overlap": 56,
+            "single-line-pattern": 25
+          },
+          "iterations": 7,
+          "steps": 81
+        },
+        {
+          "seed": "nd121-calibration-15-7-20261126",
+          "score": 28.588,
+          "techniques": {
+            "line-overlap": 50,
+            "single-line-pattern": 24
+          },
+          "iterations": 5,
+          "steps": 74
+        },
+        {
+          "seed": "nd121-calibration-15-8-20261126",
+          "score": 30.874,
+          "techniques": {
+            "line-overlap": 55,
+            "single-line-pattern": 24
+          },
+          "iterations": 7,
+          "steps": 79
+        },
+        {
+          "seed": "nd121-calibration-15-9-20261126",
+          "score": 32.252,
+          "techniques": {
+            "line-overlap": 63,
+            "single-line-pattern": 29
+          },
+          "iterations": 7,
+          "steps": 92
+        },
+        {
+          "seed": "nd121-calibration-15-10-20261126",
+          "score": 45.813,
+          "techniques": {
+            "line-overlap": 77,
+            "single-line-pattern": 25,
+            "single-cell-contradiction-proof": 1
+          },
+          "iterations": 16,
+          "steps": 103
+        },
+        {
+          "seed": "nd121-calibration-15-11-20261126",
+          "score": 20.368,
+          "techniques": {
+            "single-line-pattern": 22,
+            "line-overlap": 26
+          },
+          "iterations": 2,
+          "steps": 48
+        },
+        {
+          "seed": "nd121-calibration-15-12-20261126",
+          "score": 29.639,
+          "techniques": {
+            "line-overlap": 63,
+            "single-line-pattern": 24
+          },
+          "iterations": 7,
+          "steps": 87
+        },
+        {
+          "seed": "nd121-calibration-15-13-20261126",
+          "score": 24.589,
+          "techniques": {
+            "single-line-pattern": 22,
+            "line-overlap": 40
+          },
+          "iterations": 4,
+          "steps": 62
+        },
+        {
+          "seed": "nd121-calibration-15-14-20261126",
+          "score": 24.816,
+          "techniques": {
+            "single-line-pattern": 26,
+            "line-overlap": 31
+          },
+          "iterations": 4,
+          "steps": 57
+        },
+        {
+          "seed": "nd121-calibration-15-15-20261126",
+          "score": 85.721,
+          "techniques": {
+            "line-overlap": 84,
+            "single-cell-contradiction-proof": 8,
+            "single-line-pattern": 27
+          },
+          "iterations": 36,
+          "steps": 119
+        },
+        {
+          "seed": "nd121-calibration-15-16-20261126",
+          "score": 22.365,
+          "techniques": {
+            "line-overlap": 28,
+            "single-line-pattern": 24
+          },
+          "iterations": 3,
+          "steps": 52
+        },
+        {
+          "seed": "nd121-calibration-15-17-20261126",
+          "score": 24.395,
+          "techniques": {
+            "line-overlap": 37,
+            "single-line-pattern": 25
+          },
+          "iterations": 4,
+          "steps": 62
+        },
+        {
+          "seed": "nd121-calibration-15-18-20261126",
+          "score": 25.641,
+          "techniques": {
+            "line-overlap": 47,
+            "single-line-pattern": 22
+          },
+          "iterations": 4,
+          "steps": 69
+        },
+        {
+          "seed": "nd121-calibration-15-19-20261126",
+          "score": 30.845,
+          "techniques": {
+            "line-overlap": 63,
+            "single-line-pattern": 26
+          },
+          "iterations": 7,
+          "steps": 89
+        },
+        {
+          "seed": "nd121-calibration-15-20-20261126",
+          "score": 26.618,
+          "techniques": {
+            "line-overlap": 45,
+            "single-line-pattern": 24
+          },
+          "iterations": 5,
+          "steps": 69
+        },
+        {
+          "seed": "nd121-calibration-15-21-20261126",
+          "score": 29.086,
+          "techniques": {
+            "line-overlap": 66,
+            "single-line-pattern": 27
+          },
+          "iterations": 7,
+          "steps": 93
+        },
+        {
+          "seed": "nd121-calibration-15-22-20261126",
+          "score": 43.514,
+          "techniques": {
+            "line-overlap": 79,
+            "single-cell-contradiction-proof": 1,
+            "single-line-pattern": 27
+          },
+          "iterations": 15,
+          "steps": 107
+        },
+        {
+          "seed": "nd121-calibration-15-23-20261126",
+          "score": 68.562,
+          "techniques": {
+            "single-line-pattern": 26,
+            "line-overlap": 77,
+            "single-cell-contradiction-proof": 6
+          },
+          "iterations": 27,
+          "steps": 109
+        },
+        {
+          "seed": "nd121-calibration-15-24-20261126",
+          "score": 21.663,
+          "techniques": {
+            "line-overlap": 28,
+            "single-line-pattern": 21
+          },
+          "iterations": 3,
+          "steps": 49
+        },
+        {
+          "seed": "nd121-calibration-15-25-20261126",
+          "score": 51.783,
+          "techniques": {
+            "line-overlap": 69,
+            "single-cell-contradiction-proof": 2,
+            "single-line-pattern": 27
+          },
+          "iterations": 20,
+          "steps": 98
+        },
+        {
+          "seed": "nd121-calibration-15-26-20261126",
+          "score": 29.115,
+          "techniques": {
+            "line-overlap": 51,
+            "single-line-pattern": 25
+          },
+          "iterations": 6,
+          "steps": 76
+        },
+        {
+          "seed": "nd121-calibration-15-27-20261126",
+          "score": 27.231,
+          "techniques": {
+            "line-overlap": 56,
+            "single-line-pattern": 26
+          },
+          "iterations": 5,
+          "steps": 82
+        },
+        {
+          "seed": "nd121-calibration-15-28-20261126",
+          "score": 25.102,
+          "techniques": {
+            "line-overlap": 36,
+            "single-line-pattern": 24
+          },
+          "iterations": 5,
+          "steps": 60
+        },
+        {
+          "seed": "nd121-calibration-15-29-20261126",
+          "score": 24.799,
+          "techniques": {
+            "line-overlap": 42,
+            "single-line-pattern": 23
+          },
+          "iterations": 4,
+          "steps": 65
+        },
+        {
+          "seed": "nd121-calibration-15-30-20261126",
+          "score": 26.815,
+          "techniques": {
+            "line-overlap": 45,
+            "single-line-pattern": 26
+          },
+          "iterations": 5,
+          "steps": 71
+        },
+        {
+          "seed": "nd121-calibration-15-31-20261126",
+          "score": 31.263,
+          "techniques": {
+            "line-overlap": 61,
+            "single-line-pattern": 27
+          },
+          "iterations": 7,
+          "steps": 88
+        },
+        {
+          "seed": "nd121-calibration-15-32-20261126",
+          "score": 26.65,
+          "techniques": {
+            "single-line-pattern": 24,
+            "line-overlap": 42
+          },
+          "iterations": 5,
+          "steps": 66
+        },
+        {
+          "seed": "nd121-calibration-15-33-20261126",
+          "score": 25.695,
+          "techniques": {
+            "line-overlap": 39,
+            "single-line-pattern": 26
+          },
+          "iterations": 5,
+          "steps": 65
+        },
+        {
+          "seed": "nd121-calibration-15-34-20261126",
+          "score": 28.141,
+          "techniques": {
+            "single-line-pattern": 24,
+            "line-overlap": 47
+          },
+          "iterations": 5,
+          "steps": 71
+        },
+        {
+          "seed": "nd121-calibration-15-35-20261126",
+          "score": 29.956,
+          "techniques": {
+            "line-overlap": 67,
+            "single-line-pattern": 24
+          },
+          "iterations": 6,
+          "steps": 91
+        },
+        {
+          "seed": "nd121-calibration-15-36-20261126",
+          "score": 29.087,
+          "techniques": {
+            "line-overlap": 52,
+            "single-line-pattern": 25
+          },
+          "iterations": 6,
+          "steps": 77
+        },
+        {
+          "seed": "nd121-calibration-15-37-20261126",
+          "score": 28.184,
+          "techniques": {
+            "line-overlap": 53,
+            "single-line-pattern": 23
+          },
+          "iterations": 6,
+          "steps": 76
+        },
+        {
+          "seed": "nd121-calibration-15-38-20261126",
+          "score": 29.375,
+          "techniques": {
+            "line-overlap": 52,
+            "single-line-pattern": 25
+          },
+          "iterations": 8,
+          "steps": 77
+        },
+        {
+          "seed": "nd121-calibration-15-39-20261126",
+          "score": 24.576,
+          "techniques": {
+            "line-overlap": 39,
+            "single-line-pattern": 25
+          },
+          "iterations": 4,
+          "steps": 64
+        }
+      ],
+      "elapsedMs": 7044
+    }
+  ]
+}

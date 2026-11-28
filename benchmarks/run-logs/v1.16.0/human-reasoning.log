@@ -1,0 +1,16 @@
+
+> nonodream@1.16.0 bench:reasoning
+> node benchmarks/human-reasoning-benchmark.js
+
+NonoDream human-reasoning regression benchmark
+Fixtures are correctness checks, not human-calibrated difficulty labels.
+
+PASS line-consensus-5x5                     2.45 ms  15 trace steps
+PASS single-cell-contradiction-7x7          2.26 ms  27 trace steps
+PASS two-cell-forcing-5x5                   0.75 ms  12 trace steps
+PASS line-pattern-contradiction-5x5         0.69 ms  15 trace steps
+PASS nested-line-pattern-proof-7x7          3.97 ms  21 trace steps
+PASS paired-line-consistency-5x5            1.26 ms  7 trace steps
+PASS three-line-consistency-5x5             0.81 ms  4 trace steps
+
+7/7 fixtures passed.

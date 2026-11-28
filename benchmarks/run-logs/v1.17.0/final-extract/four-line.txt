@@ -1,0 +1,4 @@
+
+> nonodream@1.17.0 bench:four-line
+> node benchmarks/four-line-consistency-benchmark.js
+

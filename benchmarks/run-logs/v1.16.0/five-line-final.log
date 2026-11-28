@@ -1,0 +1,104 @@
+
+> nonodream@1.16.0 bench:five-line
+> node benchmarks/five-line-consistency-benchmark.js
+
+{
+  "benchmark": "five-line-consistency-v1",
+  "fixture": {
+    "id": "five-line-unique-8x8-column-quintuple-01",
+    "grid": "8x8",
+    "exactUniqueSolutions": 1,
+    "exactSearchNodes": 2449,
+    "exactSearchOrientation": "columns",
+    "fourLineBaseline": {
+      "status": "stalled",
+      "fourLineChecks": 49823,
+      "proofBudgetExhausted": true
+    },
+    "fiveLine": {
+      "status": "stalled",
+      "axis": "columns",
+      "checks": 5647,
+      "patternRemovals": 4,
+      "rowChecks": 0,
+      "columnChecks": 5647,
+      "forcedCells": [
+        {
+          "row": 1,
+          "col": 1,
+          "value": 0
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "value": 1
+        }
+      ],
+      "forcedTraceCellCount": 2,
+      "oppositeAssumptions": "both independently returned zero exact completions"
+    }
+  },
+  "budgetSweep": [
+    {
+      "budget": 1,
+      "checks": 0,
+      "patternRemovals": 0,
+      "forcedTargetCells": 0,
+      "proofBudgetExhausted": true
+    },
+    {
+      "budget": 1000,
+      "checks": 0,
+      "patternRemovals": 0,
+      "forcedTargetCells": 0,
+      "proofBudgetExhausted": true
+    },
+    {
+      "budget": 5000,
+      "checks": 4348,
+      "patternRemovals": 3,
+      "forcedTargetCells": 0,
+      "proofBudgetExhausted": true
+    },
+    {
+      "budget": 6000,
+      "checks": 5647,
+      "patternRemovals": 4,
+      "forcedTargetCells": 2,
+      "proofBudgetExhausted": true
+    },
+    {
+      "budget": 12000,
+      "checks": 11736,
+      "patternRemovals": 5,
+      "forcedTargetCells": 2,
+      "proofBudgetExhausted": true
+    },
+    {
+      "budget": 50000,
+      "checks": 16365,
+      "patternRemovals": 9,
+      "forcedTargetCells": 2,
+      "proofBudgetExhausted": false
+    }
+  ],
+  "randomizedSoundness": {
+    "cases": 220,
+    "gridSizes": "5x5-15x15",
+    "budgets": [
+      1,
+      1000,
+      6000,
+      25000,
+      50000
+    ],
+    "falseContradictions": 0,
+    "wrongDeductions": 0,
+    "committedCells": 23663,
+    "casesWithFiveLinePatternRemovals": 8,
+    "totalFiveLineChecks": 688115,
+    "maxFiveLineChecks": 49999
+  },
+  "elapsedMs": 329.67,
+  "scope": "One independently unique hand-authored partial-state fixture plus randomized known-solution checks; sampled soundness evidence, not a formal proof or human-difficulty calibration."
+}

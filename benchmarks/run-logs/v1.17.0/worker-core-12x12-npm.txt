@@ -1,0 +1,516 @@
+
+> nonodream@1.17.0 bench:five-line-worker
+> node --expose-gc benchmarks/five-line-worker-stress-benchmark.js
+
+{
+  "benchmark": "five-line-active-worker-preload-stress-v1",
+  "path": "generatePreloadedPuzzle shared core invoked exactly as the Worker message handler invokes it; not a browser Worker thread measurement",
+  "runtime": {
+    "node": "v22.16.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "explicitGc": true
+  },
+  "profile": {
+    "mastery": 1,
+    "techniqueObservations": 8,
+    "techniqueReadiness": 1,
+    "fiveLineBudgetPerCandidate": 50000
+  },
+  "grid": "12x12",
+  "candidateCountRequested": 5,
+  "sampleCount": 8,
+  "result": {
+    "successfulRuns": 8,
+    "candidatesEvaluated": 40,
+    "candidateFailures": 0,
+    "candidatesWithFiveLineWork": 1,
+    "batchFiveLineChecks": 49912,
+    "maximumCandidateChecks": 49912,
+    "maximumPatternRemovals": 2,
+    "latencyMs": {
+      "mean": 339.39,
+      "median": 351.13,
+      "p90": 431.08,
+      "max": 431.08
+    },
+    "maximumTransientHeapIncreaseKiB": 16804.03,
+    "maximumRetainedHeapDeltaAfterGcKiB": 153.68,
+    "maximumRssDeltaKiB": 26560
+  },
+  "runs": [
+    {
+      "seed": "nonodream-v1-17-five-line-active-worker-12x12-000",
+      "elapsedMs": 171.29,
+      "candidatesEvaluated": 5,
+      "candidateFailures": 0,
+      "selectedSeed": "nonodream-v1-17-five-line-active-worker-12x12-000:candidate:4",
+      "selectedFiveLineChecks": 0,
+      "fiveLineCandidateWork": [
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-000",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 33.389,
+          "reasoningScore": 22.589,
+          "engineRelativeDifficultyPercentile": 0.7881,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-000:candidate:1",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 34.523,
+          "reasoningScore": 23.723,
+          "engineRelativeDifficultyPercentile": 0.8654,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-000:candidate:2",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 33.537,
+          "reasoningScore": 22.737,
+          "engineRelativeDifficultyPercentile": 0.7986,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-000:candidate:3",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 32.435,
+          "reasoningScore": 21.635,
+          "engineRelativeDifficultyPercentile": 0.7203,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-000:candidate:4",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 35.314,
+          "reasoningScore": 24.514,
+          "engineRelativeDifficultyPercentile": 0.9012,
+          "selected": true
+        }
+      ],
+      "batchFiveLineChecks": 0,
+      "heapIncreaseKiB": 4394.06,
+      "retainedHeapDeltaKiB": 153.68,
+      "rssDeltaKiB": 7400
+    },
+    {
+      "seed": "nonodream-v1-17-five-line-active-worker-12x12-001",
+      "elapsedMs": 286.95,
+      "candidatesEvaluated": 5,
+      "candidateFailures": 0,
+      "selectedSeed": "nonodream-v1-17-five-line-active-worker-12x12-001:candidate:2",
+      "selectedFiveLineChecks": 0,
+      "fiveLineCandidateWork": [
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-001",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 32.759,
+          "reasoningScore": 21.959,
+          "engineRelativeDifficultyPercentile": 0.7433,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-001:candidate:1",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 32.593,
+          "reasoningScore": 21.793,
+          "engineRelativeDifficultyPercentile": 0.7315,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-001:candidate:2",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 34.626,
+          "reasoningScore": 23.826,
+          "engineRelativeDifficultyPercentile": 0.8724,
+          "selected": true
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-001:candidate:3",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 31.837,
+          "reasoningScore": 21.037,
+          "engineRelativeDifficultyPercentile": 0.6119,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-001:candidate:4",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 29.305,
+          "reasoningScore": 18.505,
+          "engineRelativeDifficultyPercentile": 0.2108,
+          "selected": false
+        }
+      ],
+      "batchFiveLineChecks": 0,
+      "heapIncreaseKiB": 7010.75,
+      "retainedHeapDeltaKiB": -5.24,
+      "rssDeltaKiB": 26560
+    },
+    {
+      "seed": "nonodream-v1-17-five-line-active-worker-12x12-002",
+      "elapsedMs": 368.58,
+      "candidatesEvaluated": 5,
+      "candidateFailures": 0,
+      "selectedSeed": "nonodream-v1-17-five-line-active-worker-12x12-002:candidate:3",
+      "selectedFiveLineChecks": 0,
+      "fiveLineCandidateWork": [
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-002",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 31.97,
+          "reasoningScore": 21.17,
+          "engineRelativeDifficultyPercentile": 0.6494,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-002:candidate:1",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 30.247,
+          "reasoningScore": 19.447,
+          "engineRelativeDifficultyPercentile": 0.3412,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-002:candidate:2",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 27.825,
+          "reasoningScore": 17.025,
+          "engineRelativeDifficultyPercentile": 0.068,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-002:candidate:3",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 35.119,
+          "reasoningScore": 24.319,
+          "engineRelativeDifficultyPercentile": 0.9004,
+          "selected": true
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-002:candidate:4",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 28.658,
+          "reasoningScore": 17.858,
+          "engineRelativeDifficultyPercentile": 0.1353,
+          "selected": false
+        }
+      ],
+      "batchFiveLineChecks": 0,
+      "heapIncreaseKiB": 6690.76,
+      "retainedHeapDeltaKiB": 23.32,
+      "rssDeltaKiB": 8800
+    },
+    {
+      "seed": "nonodream-v1-17-five-line-active-worker-12x12-003",
+      "elapsedMs": 351.13,
+      "candidatesEvaluated": 5,
+      "candidateFailures": 0,
+      "selectedSeed": "nonodream-v1-17-five-line-active-worker-12x12-003:candidate:2",
+      "selectedFiveLineChecks": 0,
+      "fiveLineCandidateWork": [
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-003",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 32.054,
+          "reasoningScore": 21.254,
+          "engineRelativeDifficultyPercentile": 0.6732,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-003:candidate:1",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 29.296,
+          "reasoningScore": 18.496,
+          "engineRelativeDifficultyPercentile": 0.209,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-003:candidate:2",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 32.416,
+          "reasoningScore": 21.616,
+          "engineRelativeDifficultyPercentile": 0.719,
+          "selected": true
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-003:candidate:3",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 31.295,
+          "reasoningScore": 20.495,
+          "engineRelativeDifficultyPercentile": 0.4853,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-003:candidate:4",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 29.63,
+          "reasoningScore": 18.83,
+          "engineRelativeDifficultyPercentile": 0.2755,
+          "selected": false
+        }
+      ],
+      "batchFiveLineChecks": 0,
+      "heapIncreaseKiB": 8457.81,
+      "retainedHeapDeltaKiB": 50.38,
+      "rssDeltaKiB": -6068
+    },
+    {
+      "seed": "nonodream-v1-17-five-line-active-worker-12x12-004",
+      "elapsedMs": 303.74,
+      "candidatesEvaluated": 5,
+      "candidateFailures": 0,
+      "selectedSeed": "nonodream-v1-17-five-line-active-worker-12x12-004:candidate:3",
+      "selectedFiveLineChecks": 0,
+      "fiveLineCandidateWork": [
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-004",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 30.227,
+          "reasoningScore": 19.427,
+          "engineRelativeDifficultyPercentile": 0.3395,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-004:candidate:1",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 29.837,
+          "reasoningScore": 19.037,
+          "engineRelativeDifficultyPercentile": 0.307,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-004:candidate:2",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 30.105,
+          "reasoningScore": 19.305,
+          "engineRelativeDifficultyPercentile": 0.3293,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-004:candidate:3",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 34.056,
+          "reasoningScore": 23.256,
+          "engineRelativeDifficultyPercentile": 0.8338,
+          "selected": true
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-004:candidate:4",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 31.904,
+          "reasoningScore": 21.104,
+          "engineRelativeDifficultyPercentile": 0.6308,
+          "selected": false
+        }
+      ],
+      "batchFiveLineChecks": 0,
+      "heapIncreaseKiB": 10270.63,
+      "retainedHeapDeltaKiB": 9.44,
+      "rssDeltaKiB": 1660
+    },
+    {
+      "seed": "nonodream-v1-17-five-line-active-worker-12x12-005",
+      "elapsedMs": 419.51,
+      "candidatesEvaluated": 5,
+      "candidateFailures": 0,
+      "selectedSeed": "nonodream-v1-17-five-line-active-worker-12x12-005",
+      "selectedFiveLineChecks": 0,
+      "fiveLineCandidateWork": [
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-005",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 69.869,
+          "reasoningScore": 59.069,
+          "engineRelativeDifficultyPercentile": 0.975,
+          "selected": true
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-005:candidate:1",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 29.479,
+          "reasoningScore": 18.679,
+          "engineRelativeDifficultyPercentile": 0.2454,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-005:candidate:2",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 32.199,
+          "reasoningScore": 21.399,
+          "engineRelativeDifficultyPercentile": 0.7036,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-005:candidate:3",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 33.996,
+          "reasoningScore": 23.196,
+          "engineRelativeDifficultyPercentile": 0.8297,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-005:candidate:4",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 30.036,
+          "reasoningScore": 19.236,
+          "engineRelativeDifficultyPercentile": 0.3236,
+          "selected": false
+        }
+      ],
+      "batchFiveLineChecks": 0,
+      "heapIncreaseKiB": 6936.37,
+      "retainedHeapDeltaKiB": 107.89,
+      "rssDeltaKiB": 9396
+    },
+    {
+      "seed": "nonodream-v1-17-five-line-active-worker-12x12-006",
+      "elapsedMs": 382.86,
+      "candidatesEvaluated": 5,
+      "candidateFailures": 0,
+      "selectedSeed": "nonodream-v1-17-five-line-active-worker-12x12-006:candidate:1",
+      "selectedFiveLineChecks": 49912,
+      "fiveLineCandidateWork": [
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-006",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 37.834,
+          "reasoningScore": 27.034,
+          "engineRelativeDifficultyPercentile": 0.9119,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-006:candidate:1",
+          "checks": 49912,
+          "patternRemovals": 2,
+          "score": 137.869,
+          "reasoningScore": 127.069,
+          "engineRelativeDifficultyPercentile": 0.975,
+          "selected": true
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-006:candidate:2",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 29.509,
+          "reasoningScore": 18.709,
+          "engineRelativeDifficultyPercentile": 0.2514,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-006:candidate:3",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 30.918,
+          "reasoningScore": 20.118,
+          "engineRelativeDifficultyPercentile": 0.3971,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-006:candidate:4",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 31.456,
+          "reasoningScore": 20.656,
+          "engineRelativeDifficultyPercentile": 0.5231,
+          "selected": false
+        }
+      ],
+      "batchFiveLineChecks": 49912,
+      "heapIncreaseKiB": 5822.24,
+      "retainedHeapDeltaKiB": -40.59,
+      "rssDeltaKiB": -6052
+    },
+    {
+      "seed": "nonodream-v1-17-five-line-active-worker-12x12-007",
+      "elapsedMs": 431.08,
+      "candidatesEvaluated": 5,
+      "candidateFailures": 0,
+      "selectedSeed": "nonodream-v1-17-five-line-active-worker-12x12-007",
+      "selectedFiveLineChecks": 0,
+      "fiveLineCandidateWork": [
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-007",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 35.823,
+          "reasoningScore": 25.023,
+          "engineRelativeDifficultyPercentile": 0.9033,
+          "selected": true
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-007:candidate:1",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 30.367,
+          "reasoningScore": 19.567,
+          "engineRelativeDifficultyPercentile": 0.3512,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-007:candidate:2",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 32.025,
+          "reasoningScore": 21.225,
+          "engineRelativeDifficultyPercentile": 0.665,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-007:candidate:3",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 27.756,
+          "reasoningScore": 16.956,
+          "engineRelativeDifficultyPercentile": 0.0637,
+          "selected": false
+        },
+        {
+          "seed": "nonodream-v1-17-five-line-active-worker-12x12-007:candidate:4",
+          "checks": 0,
+          "patternRemovals": 0,
+          "score": 29.855,
+          "reasoningScore": 19.055,
+          "engineRelativeDifficultyPercentile": 0.3085,
+          "selected": false
+        }
+      ],
+      "batchFiveLineChecks": 0,
+      "heapIncreaseKiB": 16804.03,
+      "retainedHeapDeltaKiB": 41.22,
+      "rssDeltaKiB": 5084
+    }
+  ],
+  "scope": "Synthetic fully-ready Bayesian profile. Measures the Worker-preload shared core with five-line budget enabled on every candidate. Candidate-level counters disclose whether generated puzzles actually consumed that budget. It does not model browser Worker isolation or Android devices."
+}

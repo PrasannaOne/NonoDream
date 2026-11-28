@@ -1,0 +1,4 @@
+
+> nonodream@1.12.0 bench:stress
+> node --expose-gc benchmarks/performance-stress-benchmark.js
+

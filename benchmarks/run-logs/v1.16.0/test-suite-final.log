@@ -1,0 +1,1022 @@
+
+> nonodream@1.16.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: foreground timer accumulates only active intervals across background pauses
+ok 1 - foreground timer accumulates only active intervals across background pauses
+  ---
+  duration_ms: 0.896582
+  type: 'test'
+  ...
+# Subtest: foreground timer never subtracts time if a monotonic reading regresses
+ok 2 - foreground timer never subtracts time if a monotonic reading regresses
+  ---
+  duration_ms: 0.216291
+  type: 'test'
+  ...
+# Subtest: old wall-clock startedAtMs is never interpreted as active play duration
+ok 3 - old wall-clock startedAtMs is never interpreted as active play duration
+  ---
+  duration_ms: 0.244853
+  type: 'test'
+  ...
+# Subtest: active elapsed time is bounded and safely migrated in progress snapshots
+ok 4 - active elapsed time is bounded and safely migrated in progress snapshots
+  ---
+  duration_ms: 0.987767
+  type: 'test'
+  ...
+# Subtest: cross and fill behaviour is retained as separate player evidence
+ok 5 - cross and fill behaviour is retained as separate player evidence
+  ---
+  duration_ms: 0.516798
+  type: 'test'
+  ...
+# Subtest: recent player outcomes preserve fill, cross and completed-line telemetry
+ok 6 - recent player outcomes preserve fill, cross and completed-line telemetry
+  ---
+  duration_ms: 1.401071
+  type: 'test'
+  ...
+# Subtest: target difficulty percentile rises with Bayesian mastery
+ok 7 - target difficulty percentile rises with Bayesian mastery
+  ---
+  duration_ms: 3.525207
+  type: 'test'
+  ...
+# Subtest: candidate ranking selects a lower or higher reasoning score by target percentile
+ok 8 - candidate ranking selects a lower or higher reasoning score by target percentile
+  ---
+  duration_ms: 0.189812
+  type: 'test'
+  ...
+# Subtest: clue-rhythm novelty breaks ties only after equal reasoning and solution novelty
+ok 9 - clue-rhythm novelty breaks ties only after equal reasoning and solution novelty
+  ---
+  duration_ms: 0.213117
+  type: 'test'
+  ...
+# Subtest: expert background candidate pool expands only after strong mastery or repeated advanced-technique evidence
+ok 10 - expert background candidate pool expands only after strong mastery or repeated advanced-technique evidence
+  ---
+  duration_ms: 0.321608
+  type: 'test'
+  ...
+# Subtest: generation reasoning budgets grow conservatively with Bayesian mastery
+ok 11 - generation reasoning budgets grow conservatively with Bayesian mastery
+  ---
+  duration_ms: 0.384661
+  type: 'test'
+  ...
+# Subtest: experienced Bayesian profile can unlock bounded nested line-pattern generation
+ok 12 - experienced Bayesian profile can unlock bounded nested line-pattern generation
+  ---
+  duration_ms: 120.652305
+  type: 'test'
+  ...
+# Subtest: adaptive generation rejects unsupported nested proof depth
+ok 13 - adaptive generation rejects unsupported nested proof depth
+  ---
+  duration_ms: 0.574023
+  type: 'test'
+  ...
+# Subtest: adaptive generator evaluates and selects a validated 15x15 candidate batch
+ok 14 - adaptive generator evaluates and selects a validated 15x15 candidate batch
+  ---
+  duration_ms: 426.63163
+  type: 'test'
+  ...
+# Subtest: adaptive generation rejects invalid reasoning budgets instead of silently changing them
+ok 15 - adaptive generation rejects invalid reasoning budgets instead of silently changing them
+  ---
+  duration_ms: 0.781962
+  type: 'test'
+  ...
+# Subtest: advanced reasoning budgets require their own Bayesian skill exposure after the first sampling puzzle
+ok 16 - advanced reasoning budgets require their own Bayesian skill exposure after the first sampling puzzle
+  ---
+  duration_ms: 0.425642
+  type: 'test'
+  ...
+# Subtest: adaptive generation validates every supported grid size from 5x5 through 15x15
+ok 17 - adaptive generation validates every supported grid size from 5x5 through 15x15
+  ---
+  duration_ms: 117.552906
+  type: 'test'
+  ...
+# Subtest: human difficulty ratings adjust candidate choice without overriding the mastery prior
+ok 18 - human difficulty ratings adjust candidate choice without overriding the mastery prior
+  ---
+  duration_ms: 0.394516
+  type: 'test'
+  ...
+# Subtest: adaptive generation reports and applies optional human difficulty feedback
+ok 19 - adaptive generation reports and applies optional human difficulty feedback
+  ---
+  duration_ms: 3.349766
+  type: 'test'
+  ...
+# Subtest: clean active-time pace moves fast players to harder candidates sooner, but about-right feedback holds challenge
+ok 20 - clean active-time pace moves fast players to harder candidates sooner, but about-right feedback holds challenge
+  ---
+  duration_ms: 0.149142
+  type: 'test'
+  ...
+# Subtest: candidate ranking uses the size-normalised engine percentile when calibration is available
+ok 21 - candidate ranking uses the size-normalised engine percentile when calibration is available
+  ---
+  duration_ms: 0.18212
+  type: 'test'
+  ...
+# Subtest: three-line reasoning is introduced only at high mastery and then follows its own readiness evidence
+ok 22 - three-line reasoning is introduced only at high mastery and then follows its own readiness evidence
+  ---
+  duration_ms: 0.127139
+  type: 'test'
+  ...
+# Subtest: adaptive generation rejects an out-of-range three-line proof budget
+ok 23 - adaptive generation rejects an out-of-range three-line proof budget
+  ---
+  duration_ms: 0.257363
+  type: 'test'
+  ...
+# Subtest: four-line reasoning requires very high mastery and its own repeated readiness evidence
+ok 24 - four-line reasoning requires very high mastery and its own repeated readiness evidence
+  ---
+  duration_ms: 0.139097
+  type: 'test'
+  ...
+# Subtest: adaptive generation rejects an out-of-range four-line proof budget
+ok 25 - adaptive generation rejects an out-of-range four-line proof budget
+  ---
+  duration_ms: 0.158816
+  type: 'test'
+  ...
+# Subtest: preload identity is pinned to the Bayesian-selected grid size
+ok 26 - preload identity is pinned to the Bayesian-selected grid size
+  ---
+  duration_ms: 2.284484
+  type: 'test'
+  ...
+# Subtest: candidate pool size is part of deterministic preload identity
+ok 27 - candidate pool size is part of deterministic preload identity
+  ---
+  duration_ms: 0.236451
+  type: 'test'
+  ...
+# Subtest: worker-side generator honours the requested adaptive size
+ok 28 - worker-side generator honours the requested adaptive size
+  ---
+  duration_ms: 105.060764
+  type: 'test'
+  ...
+# Subtest: preloader retains the selected puzzle analysis and candidate metadata
+ok 29 - preloader retains the selected puzzle analysis and candidate metadata
+  ---
+  duration_ms: 2.991253
+  type: 'test'
+  ...
+# Subtest: solution-pattern history is part of preload identity and is passed to the worker generator
+ok 30 - solution-pattern history is part of preload identity and is passed to the worker generator
+  ---
+  duration_ms: 2.397501
+  type: 'test'
+  ...
+# Subtest: clue-pattern history changes preload identity independently of solution-pattern history
+ok 31 - clue-pattern history changes preload identity independently of solution-pattern history
+  ---
+  duration_ms: 0.299315
+  type: 'test'
+  ...
+# Subtest: difficulty feedback is part of preload identity and reaches worker generation
+ok 32 - difficulty feedback is part of preload identity and reaches worker generation
+  ---
+  duration_ms: 3.50065
+  type: 'test'
+  ...
+# Subtest: pace signal is included in preload identity and reaches worker difficulty selection
+ok 33 - pace signal is included in preload identity and reaches worker difficulty selection
+  ---
+  duration_ms: 4.023036
+  type: 'test'
+  ...
+# Subtest: experienced Worker preload receives four-line budget while the app fallback remains separate
+ok 34 - experienced Worker preload receives four-line budget while the app fallback remains separate
+  ---
+  duration_ms: 50.520887
+  type: 'test'
+  ...
+# Subtest: five-line reasoning reaches the Worker only after four-line readiness; foreground fallback stays disabled
+ok 35 - five-line reasoning reaches the Worker only after four-line readiness; foreground fallback stays disabled
+  ---
+  duration_ms: 1.17103
+  type: 'test'
+  ...
+# Subtest: fast accurate expert fast-tracks across several grid sizes
+ok 36 - fast accurate expert fast-tracks across several grid sizes
+  ---
+  duration_ms: 3.986021
+  type: 'test'
+  ...
+# Subtest: slow but accurate players progress steadily and are never penalised for time
+ok 37 - slow but accurate players progress steadily and are never penalised for time
+  ---
+  duration_ms: 0.395267
+  type: 'test'
+  ...
+# Subtest: fast but inaccurate play does not unlock the fast lane
+ok 38 - fast but inaccurate play does not unlock the fast lane
+  ---
+  duration_ms: 0.455677
+  type: 'test'
+  ...
+# Subtest: multi-size fast lane requires measured fill and cross accuracy, not speed and global evidence alone
+ok 39 - multi-size fast lane requires measured fill and cross accuracy, not speed and global evidence alone
+  ---
+  duration_ms: 1.240352
+  type: 'test'
+  ...
+# Subtest: legacy fast outcomes without fill/cross accuracy remain on steady progression
+ok 40 - legacy fast outcomes without fill/cross accuracy remain on steady progression
+  ---
+  duration_ms: 0.234088
+  type: 'test'
+  ...
+# Subtest: missing time data never creates a speed bonus or a time penalty
+ok 41 - missing time data never creates a speed bonus or a time penalty
+  ---
+  duration_ms: 0.16175
+  type: 'test'
+  ...
+# Subtest: one about-right rating establishes a remembered soft comfortable-size preference
+ok 42 - one about-right rating establishes a remembered soft comfortable-size preference
+  ---
+  duration_ms: 0.596896
+  type: 'test'
+  ...
+# Subtest: comfortable-size preference is released by a too-easy rating
+ok 43 - comfortable-size preference is released by a too-easy rating
+  ---
+  duration_ms: 0.607933
+  type: 'test'
+  ...
+# Subtest: repeated difficult outcomes hold grid size instead of bouncing players backwards
+ok 44 - repeated difficult outcomes hold grid size instead of bouncing players backwards
+  ---
+  duration_ms: 0.412963
+  type: 'test'
+  ...
+# Subtest: a struggling player graduates one grid size after three completed boards at the same size
+ok 45 - a struggling player graduates one grid size after three completed boards at the same size
+  ---
+  duration_ms: 0.486823
+  type: 'test'
+  ...
+# Subtest: progression never exceeds supported grid bounds
+ok 46 - progression never exceeds supported grid bounds
+  ---
+  duration_ms: 0.271434
+  type: 'test'
+  ...
+# Subtest: new player starts with a conservative prior and neutral 7x7 grid
+ok 47 - new player starts with a conservative prior and neutral 7x7 grid
+  ---
+  duration_ms: 2.4097
+  type: 'test'
+  ...
+# Subtest: incomplete puzzles do not count as failures
+ok 48 - incomplete puzzles do not count as failures
+  ---
+  duration_ms: 0.503548
+  type: 'test'
+  ...
+# Subtest: clean completions increase mastery evidence
+ok 49 - clean completions increase mastery evidence
+  ---
+  duration_ms: 1.79773
+  type: 'test'
+  ...
+# Subtest: hints and mistakes reduce the strength of success evidence
+ok 50 - hints and mistakes reduce the strength of success evidence
+  ---
+  duration_ms: 0.505782
+  type: 'test'
+  ...
+# Subtest: slow or untimed clean play progresses steadily and remains inside supported grid bounds
+ok 51 - slow or untimed clean play progresses steadily and remains inside supported grid bounds
+  ---
+  duration_ms: 17.779611
+  type: 'test'
+  ...
+# Subtest: malformed player models are normalised safely
+ok 52 - malformed player models are normalised safely
+  ---
+  duration_ms: 0.427275
+  type: 'test'
+  ...
+# Subtest: completion evidence is normalised for grid area and action volume
+ok 53 - completion evidence is normalised for grid area and action volume
+  ---
+  duration_ms: 0.258995
+  type: 'test'
+  ...
+# Subtest: elapsed time is retained for future calibration but does not penalise slower players
+ok 54 - elapsed time is retained for future calibration but does not penalise slower players
+  ---
+  duration_ms: 0.28925
+  type: 'test'
+  ...
+# Subtest: optional difficulty feedback is stored locally, bounded, and replaceable for the same puzzle
+ok 55 - optional difficulty feedback is stored locally, bounded, and replaceable for the same puzzle
+  ---
+  duration_ms: 0.937743
+  type: 'test'
+  ...
+# Subtest: old player-model saves migrate without losing Bayesian evidence and start with empty ratings
+ok 56 - old player-model saves migrate without losing Bayesian evidence and start with empty ratings
+  ---
+  duration_ms: 1.103079
+  type: 'test'
+  ...
+# Subtest: difficulty feedback is bounded, recent-weighted, and independent of grid-size mastery
+ok 57 - difficulty feedback is bounded, recent-weighted, and independent of grid-size mastery
+  ---
+  duration_ms: 0.395537
+  type: 'test'
+  ...
+# Subtest: repeated human difficulty feedback gently nudges grid size by one step
+ok 58 - repeated human difficulty feedback gently nudges grid size by one step
+  ---
+  duration_ms: 0.494215
+  type: 'test'
+  ...
+# Subtest: difficulty feedback grid nudges respect the 5x5 and 15x15 boundaries
+ok 59 - difficulty feedback grid nudges respect the 5x5 and 15x15 boundaries
+  ---
+  duration_ms: 0.363339
+  type: 'test'
+  ...
+# Subtest: mixed difficulty ratings do not force a grid-size nudge
+ok 60 - mixed difficulty ratings do not force a grid-size nudge
+  ---
+  duration_ms: 0.256111
+  type: 'test'
+  ...
+# Subtest: malformed difficulty-feedback records are dropped during model normalisation
+ok 61 - malformed difficulty-feedback records are dropped during model normalisation
+  ---
+  duration_ms: 0.208901
+  type: 'test'
+  ...
+# Subtest: schema-4 feedback saves migrate to schema 12 without losing ratings or Bayesian evidence
+ok 62 - schema-4 feedback saves migrate to schema 12 without losing ratings or Bayesian evidence
+  ---
+  duration_ms: 0.149842
+  type: 'test'
+  ...
+# Subtest: repeated ratings create a one-shot grid adjustment that can be consumed
+ok 63 - repeated ratings create a one-shot grid adjustment that can be consumed
+  ---
+  duration_ms: 0.663225
+  type: 'test'
+  ...
+# Subtest: schema-9 player models preserve prior technique evidence and add a neutral three-line prior
+ok 64 - schema-9 player models preserve prior technique evidence and add a neutral three-line prior
+  ---
+  duration_ms: 0.157424
+  type: 'test'
+  ...
+# Subtest: clue signatures are valid, compact and expose a fixed normalised feature vector
+ok 65 - clue signatures are valid, compact and expose a fixed normalised feature vector
+  ---
+  duration_ms: 11.914348
+  type: 'test'
+  ...
+# Subtest: clue rhythm is invariant under rotation and row/column transpose
+ok 66 - clue rhythm is invariant under rotation and row/column transpose
+  ---
+  duration_ms: 0.700581
+  type: 'test'
+  ...
+# Subtest: clue novelty compares different supported grid sizes using normalised clue structure
+ok 67 - clue novelty compares different supported grid sizes using normalised clue structure
+  ---
+  duration_ms: 2.176083
+  type: 'test'
+  ...
+# Subtest: clue history rejects malformed signatures, de-duplicates and remains bounded
+ok 68 - clue history rejects malformed signatures, de-duplicates and remains bounded
+  ---
+  duration_ms: 10.77733
+  type: 'test'
+  ...
+# Subtest: a new player starts directly on a neutral 7x7 board without self-classification
+ok 69 - a new player starts directly on a neutral 7x7 board without self-classification
+  ---
+  duration_ms: 2.076294
+  type: 'test'
+  ...
+# Subtest: legacy v1.6 self-placement metadata is discarded on migration
+ok 70 - legacy v1.6 self-placement metadata is discarded on migration
+  ---
+  duration_ms: 0.285064
+  type: 'test'
+  ...
+# Subtest: observed gameplay takes over naturally after the first completion
+ok 71 - observed gameplay takes over naturally after the first completion
+  ---
+  duration_ms: 1.664272
+  type: 'test'
+  ...
+# Subtest: engine difficulty calibration contains 40 valid deterministic samples for every grid size
+ok 72 - engine difficulty calibration contains 40 valid deterministic samples for every grid size
+  ---
+  duration_ms: 1.145982
+  type: 'test'
+  ...
+# Subtest: calibrated engine-relative percentile is monotonic and anchored near the reference quantiles
+ok 73 - calibrated engine-relative percentile is monotonic and anchored near the reference quantiles
+  ---
+  duration_ms: 0.636315
+  type: 'test'
+  ...
+# Subtest: calibration rejects unknown sizes and non-finite reasoning scores
+ok 74 - calibration rejects unknown sizes and non-finite reasoning scores
+  ---
+  duration_ms: 0.191064
+  type: 'test'
+  ...
+# Subtest: difficulty analyser exposes size-normalised engine percentile without claiming human calibration
+ok 75 - difficulty analyser exposes size-normalised engine percentile without claiming human calibration
+  ---
+  duration_ms: 3.620308
+  type: 'test'
+  ...
+# Subtest: five-line fixture clues match its solution and are independently unique
+ok 76 - five-line fixture clues match its solution and are independently unique
+  ---
+  duration_ms: 17.569119
+  type: 'test'
+  ...
+# Subtest: five-column consistency forces two cells after the four-line solver stalls
+ok 77 - five-column consistency forces two cells after the four-line solver stalls
+  ---
+  duration_ms: 65.92587
+  type: 'test'
+  ...
+# Subtest: row-only five-line diagnostics do not claim the column fixture proof
+ok 78 - row-only five-line diagnostics do not claim the column fixture proof
+  ---
+  duration_ms: 24.632
+  type: 'test'
+  ...
+# Subtest: five-line proof budgets never exceed their cap or prune incomplete groups
+ok 79 - five-line proof budgets never exceed their cap or prune incomplete groups
+  ---
+  duration_ms: 112.607814
+  type: 'test'
+  ...
+# Subtest: bounded five-line reasoning agrees with 110 randomized known-solution partial boards
+ok 80 - bounded five-line reasoning agrees with 110 randomized known-solution partial boards
+  ---
+  duration_ms: 377.936981
+  type: 'test'
+  ...
+# Subtest: four-line consistency proves two cells unavailable to every exact completion
+ok 81 - four-line consistency proves two cells unavailable to every exact completion
+  ---
+  duration_ms: 212.212168
+  type: 'test'
+  ...
+# Subtest: four-line reasoning solves a generated unique 15x15 puzzle that stalls without it
+ok 82 - four-line reasoning solves a generated unique 15x15 puzzle that stalls without it
+  ---
+  duration_ms: 1202.356604
+  type: 'test'
+  ...
+# Subtest: four-line budget exhaustion never prunes an incomplete quadruple
+ok 83 - four-line budget exhaustion never prunes an incomplete quadruple
+  ---
+  duration_ms: 8.466166
+  type: 'test'
+  ...
+# Subtest: bounded four-line reasoning agrees with 110 known-valid partial boards
+ok 84 - bounded four-line reasoning agrees with 110 known-valid partial boards
+  ---
+  duration_ms: 57.428338
+  type: 'test'
+  ...
+# Subtest: four-line consistency proves the fixture through the column-primary path alone
+ok 85 - four-line consistency proves the fixture through the column-primary path alone
+  ---
+  duration_ms: 47.560109
+  type: 'test'
+  ...
+# Subtest: four-line budget boundary never exceeds its cap or commits partial-tuple results
+ok 86 - four-line budget boundary never exceeds its cap or commits partial-tuple results
+  ---
+  duration_ms: 16.962157
+  type: 'test'
+  ...
+# Subtest: four-line axis diagnostic accepts only both, rows, or columns
+ok 87 - four-line axis diagnostic accepts only both, rows, or columns
+  ---
+  duration_ms: 0.217713
+  type: 'test'
+  ...
+# Subtest: hand-reviewed human-reasoning benchmark fixtures stay unique, clue-consistent and deduction-solvable
+ok 88 - hand-reviewed human-reasoning benchmark fixtures stay unique, clue-consistent and deduction-solvable
+  ---
+  duration_ms: 23.703301
+  type: 'test'
+  ...
+# Subtest: single-cell contradiction proof retains the line-deduction trail and final conflict
+ok 89 - single-cell contradiction proof retains the line-deduction trail and final conflict
+  ---
+  duration_ms: 0.759148
+  type: 'test'
+  ...
+# Subtest: two-cell proof preserves why each rejected combination failed
+ok 90 - two-cell proof preserves why each rejected combination failed
+  ---
+  duration_ms: 0.55242
+  type: 'test'
+  ...
+# Subtest: line-pattern proof rejects only contradicted complete arrangements
+ok 91 - line-pattern proof rejects only contradicted complete arrangements
+  ---
+  duration_ms: 0.603857
+  type: 'test'
+  ...
+# Subtest: nested line-pattern proof solves a unique puzzle that stalls with one proof layer
+ok 92 - nested line-pattern proof solves a unique puzzle that stalls with one proof layer
+  ---
+  duration_ms: 5.097512
+  type: 'test'
+  ...
+# Subtest: paired-line consistency solves a unique puzzle that ordinary line deductions cannot finish
+ok 93 - paired-line consistency solves a unique puzzle that ordinary line deductions cannot finish
+  ---
+  duration_ms: 0.654782
+  type: 'test'
+  ...
+# Subtest: independent row-mask oracle differentially verifies seeded generated puzzles
+ok 94 - independent row-mask oracle differentially verifies seeded generated puzzles
+  ---
+  duration_ms: 113.057032
+  type: 'test'
+  ...
+# Subtest: independent oracle verifies 8x8 through 10x10 with strict per-case node budgets
+ok 95 - independent oracle verifies 8x8 through 10x10 with strict per-case node budgets
+  ---
+  duration_ms: 335.190169
+  type: 'test'
+  ...
+# Subtest: independent oracle reports bounded-out separately from a proven solution count
+ok 96 - independent oracle reports bounded-out separately from a proven solution count
+  ---
+  duration_ms: 18.355787
+  type: 'test'
+  ...
+# Subtest: independent row-mask oracle extends exact differential checks through 15x15
+ok 97 - independent row-mask oracle extends exact differential checks through 15x15
+  ---
+  duration_ms: 6461.733428
+  type: 'test'
+  ...
+# Subtest: independent oracle chooses the lower-branching orientation without changing exact counts
+ok 98 - independent oracle chooses the lower-branching orientation without changing exact counts
+  ---
+  duration_ms: 0.339735
+  type: 'test'
+  ...
+# Subtest: old Nonogram workspace is migrated into the NonoDream save key
+ok 99 - old Nonogram workspace is migrated into the NonoDream save key
+  ---
+  duration_ms: 1.987923
+  type: 'test'
+  ...
+# Subtest: paired-line check budgets are strict and partial work never becomes a false deduction
+ok 100 - paired-line check budgets are strict and partial work never becomes a false deduction
+  ---
+  duration_ms: 5.076451
+  type: 'test'
+  ...
+# Subtest: paired-line proof is repeatable and respects the configured probe ceiling
+ok 101 - paired-line proof is repeatable and respects the configured probe ceiling
+  ---
+  duration_ms: 1.800014
+  type: 'test'
+  ...
+# Subtest: bounded paired-line propagation never contradicts or solves a different seeded solution
+ok 102 - bounded paired-line propagation never contradicts or solves a different seeded solution
+  ---
+  duration_ms: 61.318847
+  type: 'test'
+  ...
+# Subtest: legacy global-only Bayesian saves migrate without losing evidence
+ok 103 - legacy global-only Bayesian saves migrate without losing evidence
+  ---
+  duration_ms: 1.386359
+  type: 'test'
+  ...
+# Subtest: technique readiness updates only for techniques exposed by completed puzzles
+ok 104 - technique readiness updates only for techniques exposed by completed puzzles
+  ---
+  duration_ms: 2.555796
+  type: 'test'
+  ...
+# Subtest: paired-line readiness receives evidence only when paired-line consistency appears in a solved puzzle trace
+ok 105 - paired-line readiness receives evidence only when paired-line consistency appears in a solved puzzle trace
+  ---
+  duration_ms: 0.393815
+  type: 'test'
+  ...
+# Subtest: assisted completion gives weaker technique evidence than a clean completion
+ok 106 - assisted completion gives weaker technique evidence than a clean completion
+  ---
+  duration_ms: 0.392954
+  type: 'test'
+  ...
+# Subtest: unseen advanced skills do not drag down a beginner cold start
+ok 107 - unseen advanced skills do not drag down a beginner cold start
+  ---
+  duration_ms: 1.740115
+  type: 'test'
+  ...
+# Subtest: adaptive mastery responds to technique evidence and the controller remains gradual
+ok 108 - adaptive mastery responds to technique evidence and the controller remains gradual
+  ---
+  duration_ms: 29.260325
+  type: 'test'
+  ...
+# Subtest: a struggling player does not move backwards and can graduate slowly after repeated completions
+ok 109 - a struggling player does not move backwards and can graduate slowly after repeated completions
+  ---
+  duration_ms: 0.516417
+  type: 'test'
+  ...
+# Subtest: three-line readiness receives evidence only after its technique appears in a completed puzzle trace
+ok 110 - three-line readiness receives evidence only after its technique appears in a completed puzzle trace
+  ---
+  duration_ms: 0.191965
+  type: 'test'
+  ...
+# Subtest: four-line readiness begins with a neutral prior and updates only after explicit trace exposure
+ok 111 - four-line readiness begins with a neutral prior and updates only after explicit trace exposure
+  ---
+  duration_ms: 0.339294
+  type: 'test'
+  ...
+# Subtest: schema-10 player models preserve earlier technique evidence and add a neutral four-line prior
+ok 112 - schema-10 player models preserve earlier technique evidence and add a neutral four-line prior
+  ---
+  duration_ms: 0.903382
+  type: 'test'
+  ...
+# Subtest: five-line readiness receives exposure evidence only from a completed puzzle trace
+ok 113 - five-line readiness receives exposure evidence only from a completed puzzle trace
+  ---
+  duration_ms: 0.298724
+  type: 'test'
+  ...
+# Subtest: schema-11 models preserve four-line evidence and add a neutral five-line prior
+ok 114 - schema-11 models preserve four-line evidence and add a neutral five-line prior
+  ---
+  duration_ms: 0.140098
+  type: 'test'
+  ...
+# Subtest: progress accepts 15x15 snapshots and retains action counters
+ok 115 - progress accepts 15x15 snapshots and retains action counters
+  ---
+  duration_ms: 1.723089
+  type: 'test'
+  ...
+# Subtest: full game reset clears canonical and legacy progress but preserves the separate theme preference
+ok 116 - full game reset clears canonical and legacy progress but preserves the separate theme preference
+  ---
+  duration_ms: 1.033565
+  type: 'test'
+  ...
+# Subtest: completed journeys persist a bounded solution-pattern history and old saves migrate empty
+ok 117 - completed journeys persist a bounded solution-pattern history and old saves migrate empty
+  ---
+  duration_ms: 11.960076
+  type: 'test'
+  ...
+# Subtest: clue-pattern history migrates empty and remains bounded in progress saves
+ok 118 - clue-pattern history migrates empty and remains bounded in progress saves
+  ---
+  duration_ms: 0.778256
+  type: 'test'
+  ...
+# Subtest: v0.8 canonical save migrates into v0.9 while preserving journey progress and adding an empty clue history
+ok 119 - v0.8 canonical save migrates into v0.9 while preserving journey progress and adding an empty clue history
+  ---
+  duration_ms: 0.202772
+  type: 'test'
+  ...
+# Subtest: legacy v0.8 standalone progress is migrated into the current game profile without losing progress
+ok 120 - legacy v0.8 standalone progress is migrated into the current game profile without losing progress
+  ---
+  duration_ms: 0.507544
+  type: 'test'
+  ...
+# Subtest: solution-pattern signature is invariant under all rotations and reflections
+ok 121 - solution-pattern signature is invariant under all rotations and reflections
+  ---
+  duration_ms: 4.664279
+  type: 'test'
+  ...
+# Subtest: solution-pattern signatures are validated and canonical histories are bounded
+ok 122 - solution-pattern signatures are validated and canonical histories are bounded
+  ---
+  duration_ms: 4.695105
+  type: 'test'
+  ...
+# Subtest: exact rotated or reflected solution grids are rejected even on small grids
+ok 123 - exact rotated or reflected solution grids are rejected even on small grids
+  ---
+  duration_ms: 0.671428
+  type: 'test'
+  ...
+# Subtest: very close solution patterns are rejected on larger grids but small-grid novelty remains permissive
+ok 124 - very close solution patterns are rejected on larger grids but small-grid novelty remains permissive
+  ---
+  duration_ms: 2.390161
+  type: 'test'
+  ...
+# Subtest: solution-pattern comparison ignores different grid dimensions
+ok 125 - solution-pattern comparison ignores different grid dimensions
+  ---
+  duration_ms: 1.136519
+  type: 'test'
+  ...
+# Subtest: adaptive candidate batches avoid exact symmetry repeats and report pattern novelty
+ok 126 - adaptive candidate batches avoid exact symmetry repeats and report pattern novelty
+  ---
+  duration_ms: 54.883707
+  type: 'test'
+  ...
+# Subtest: generator rejects a previously seen seeded solution before expensive validation
+ok 127 - generator rejects a previously seen seeded solution before expensive validation
+  ---
+  duration_ms: 7.017614
+  type: 'test'
+  ...
+# Subtest: saved seeded puzzles can still be reconstructed even when their own solution-pattern signature is in history
+ok 128 - saved seeded puzzles can still be reconstructed even when their own solution-pattern signature is in history
+  ---
+  duration_ms: 3.055388
+  type: 'test'
+  ...
+# Subtest: solution validator accepts 15x15 and rejects 16x16
+ok 129 - solution validator accepts 15x15 and rejects 16x16
+  ---
+  duration_ms: 1.025814
+  type: 'test'
+  ...
+# Subtest: solver emits named human-logic traces without changing its solving result
+ok 130 - solver emits named human-logic traces without changing its solving result
+  ---
+  duration_ms: 2.44379
+  type: 'test'
+  ...
+# Subtest: difficulty analyser exposes its provisional deterministic solver scope
+ok 131 - difficulty analyser exposes its provisional deterministic solver scope
+  ---
+  duration_ms: 1.363876
+  type: 'test'
+  ...
+# Subtest: single-cell contradiction proof solves a unique puzzle that basic line logic stalls on
+ok 132 - single-cell contradiction proof solves a unique puzzle that basic line logic stalls on
+  ---
+  duration_ms: 2.254629
+  type: 'test'
+  ...
+# Subtest: two-cell forcing proves shared values only after checking all four combinations
+ok 133 - two-cell forcing proves shared values only after checking all four combinations
+  ---
+  duration_ms: 1.795737
+  type: 'test'
+  ...
+# Subtest: adaptive generator can create a 15x15 unique, human-logic-solvable puzzle
+ok 134 - adaptive generator can create a 15x15 unique, human-logic-solvable puzzle
+  ---
+  duration_ms: 128.730915
+  type: 'test'
+  ...
+# Subtest: complete candidate boards that violate a row clue are rejected as contradictions
+ok 135 - complete candidate boards that violate a row clue are rejected as contradictions
+  ---
+  duration_ms: 0.200779
+  type: 'test'
+  ...
+# Subtest: seeded puzzles across the supported range preserve clue, uniqueness, solver and replay invariants
+ok 136 - seeded puzzles across the supported range preserve clue, uniqueness, solver and replay invariants
+  ---
+  duration_ms: 51.869571
+  type: 'test'
+  ...
+# Subtest: every advertised human technique is implemented and modelled
+ok 137 - every advertised human technique is implemented and modelled
+  ---
+  duration_ms: 6.950846
+  type: 'test'
+  ...
+# Subtest: solver distinguishes invalid input, proven contradiction, ordinary stall and exhausted proof budget
+ok 138 - solver distinguishes invalid input, proven contradiction, ordinary stall and exhausted proof budget
+  ---
+  duration_ms: 1.150639
+  type: 'test'
+  ...
+# Subtest: adversarial low-budget solver profiles never invent a contradiction or commit a wrong cell
+ok 139 - adversarial low-budget solver profiles never invent a contradiction or commit a wrong cell
+  ---
+  duration_ms: 212.140077
+  type: 'test'
+  ...
+# Subtest: randomized known-solution partial boards never trigger false contradictions or wrong deductions
+ok 140 - randomized known-solution partial boards never trigger false contradictions or wrong deductions
+  ---
+  duration_ms: 415.751671
+  type: 'test'
+  ...
+# Subtest: three-line consistency proves a forced cell where ordinary line logic stalls
+ok 141 - three-line consistency proves a forced cell where ordinary line logic stalls
+  ---
+  duration_ms: 1.317808
+  type: 'test'
+  ...
+# Subtest: three-line proof-budget exhaustion preserves untested tuples and never invents contradiction
+ok 142 - three-line proof-budget exhaustion preserves untested tuples and never invents contradiction
+  ---
+  duration_ms: 0.291553
+  type: 'test'
+  ...
+# Subtest: v1.3 deterministic reference corpus covers all eleven square sizes
+ok 143 - v1.3 deterministic reference corpus covers all eleven square sizes
+  ---
+  duration_ms: 1.026705
+  type: 'test'
+  ...
+# Subtest: all 55 reference puzzles remain clue-consistent, unique and solvable under recorded human-logic budgets
+ok 144 - all 55 reference puzzles remain clue-consistent, unique and solvable under recorded human-logic budgets
+  ---
+  duration_ms: 85.675949
+  type: 'test'
+  ...
+# Subtest: offline app shell includes the new adaptive generator module
+ok 145 - offline app shell includes the new adaptive generator module
+  ---
+  duration_ms: 7.813587
+  type: 'test'
+  ...
+# Subtest: manifest icon paths resolve to packaged NonoDream icons
+ok 146 - manifest icon paths resolve to packaged NonoDream icons
+  ---
+  duration_ms: 2.361318
+  type: 'test'
+  ...
+# Subtest: experienced player profiles request a wider worker candidate pool while foreground fallback stays bounded
+ok 147 - experienced player profiles request a wider worker candidate pool while foreground fallback stays bounded
+  ---
+  duration_ms: 1.204199
+  type: 'test'
+  ...
+# Subtest: game entrypoint imports the production adaptive generator
+ok 148 - game entrypoint imports the production adaptive generator
+  ---
+  duration_ms: 2.940048
+  type: 'test'
+  ...
+# Subtest: every offline app-shell asset exists in the packaged project
+ok 149 - every offline app-shell asset exists in the packaged project
+  ---
+  duration_ms: 8.817348
+  type: 'test'
+  ...
+# Subtest: settings explain the local adaptive profile and expose separate learning-only and full-game resets
+ok 150 - settings explain the local adaptive profile and expose separate learning-only and full-game resets
+  ---
+  duration_ms: 1.510654
+  type: 'test'
+  ...
+# Subtest: historical v1.3 product contract and current release metadata remain complete
+ok 151 - historical v1.3 product contract and current release metadata remain complete
+  ---
+  duration_ms: 21.921073
+  type: 'test'
+  ...
+# Subtest: active-time and interaction telemetry are wired into gameplay and persistence
+ok 152 - active-time and interaction telemetry are wired into gameplay and persistence
+  ---
+  duration_ms: 2.235371
+  type: 'test'
+  ...
+# Subtest: v1.4 historical release documentation remains complete
+ok 153 - v1.4 historical release documentation remains complete
+  ---
+  duration_ms: 4.859358
+  type: 'test'
+  ...
+# Subtest: v1.5 adaptive progression uses clean pace acceleration and comfortable grid feedback
+ok 154 - v1.5 adaptive progression uses clean pace acceleration and comfortable grid feedback
+  ---
+  duration_ms: 7.860126
+  type: 'test'
+  ...
+# Subtest: v1.5 release metadata and fast-lane progression benchmark are packaged
+ok 155 - v1.5 release metadata and fast-lane progression benchmark are packaged
+  ---
+  duration_ms: 2.133539
+  type: 'test'
+  ...
+# Subtest: v1.6 cold-start placement and engine-relative difficulty calibration are packaged
+ok 156 - v1.6 cold-start placement and engine-relative difficulty calibration are packaged
+  ---
+  duration_ms: 3.520759
+  type: 'test'
+  ...
+# Subtest: v1.8 independent oracle release artifacts and honest scope are packaged
+ok 157 - v1.8 independent oracle release artifacts and honest scope are packaged
+  ---
+  duration_ms: 1.324097
+  type: 'test'
+  ...
+# Subtest: v1.10 full-range verification and performance artifacts are packaged
+ok 158 - v1.10 full-range verification and performance artifacts are packaged
+  ---
+  duration_ms: 5.55394
+  type: 'test'
+  ...
+# Subtest: v1.11 randomized proof-soundness assurance is packaged and accurately scoped
+ok 159 - v1.11 randomized proof-soundness assurance is packaged and accurately scoped
+  ---
+  duration_ms: 5.806635
+  type: 'test'
+  ...
+# Subtest: v1.13 three-line reasoning, bounded Worker budget and schema migration are packaged
+ok 160 - v1.13 three-line reasoning, bounded Worker budget and schema migration are packaged
+  ---
+  duration_ms: 1.302585
+  type: 'test'
+  ...
+# Subtest: v1.14 four-line reasoning, Bayesian gate and foreground safety are packaged
+ok 161 - v1.14 four-line reasoning, Bayesian gate and foreground safety are packaged
+  ---
+  duration_ms: 1.650252
+  type: 'test'
+  ...
+# Subtest: v1.15 four-line axis diagnostics, column-only proof and budget assurance are packaged
+ok 162 - v1.15 four-line axis diagnostics, column-only proof and budget assurance are packaged
+  ---
+  duration_ms: 1.115567
+  type: 'test'
+  ...
+# Subtest: v1.16 five-line consistency fixture, adaptive gate, foreground safety and release artifacts are packaged
+ok 163 - v1.16 five-line consistency fixture, adaptive gate, foreground safety and release artifacts are packaged
+  ---
+  duration_ms: 2.790094
+  type: 'test'
+  ...
+# Subtest: five-line research script and benchmark commands resolve to packaged files
+ok 164 - five-line research script and benchmark commands resolve to packaged files
+  ---
+  duration_ms: 0.607673
+  type: 'test'
+  ...
+# Subtest: 15x15 board fits the available layout box across representative screen sizes
+ok 165 - 15x15 board fits the available layout box across representative screen sizes
+  ---
+  duration_ms: 0.761892
+  type: 'test'
+  ...
+# Subtest: responsive shell defines safe-area, compact-landscape and reduced-motion support
+ok 166 - responsive shell defines safe-area, compact-landscape and reduced-motion support
+  ---
+  duration_ms: 4.175162
+  type: 'test'
+  ...
+# Subtest: board gestures preserve the intended native-app feel without browser pinch zoom
+ok 167 - board gestures preserve the intended native-app feel without browser pinch zoom
+  ---
+  duration_ms: 2.142673
+  type: 'test'
+  ...
+# Subtest: bounded three-line deductions agree with 220 known valid partial boards
+ok 168 - bounded three-line deductions agree with 220 known valid partial boards
+  ---
+  duration_ms: 97.402724
+  type: 'test'
+  ...
+1..168
+# tests 168
+# suites 0
+# pass 168
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8092.158926

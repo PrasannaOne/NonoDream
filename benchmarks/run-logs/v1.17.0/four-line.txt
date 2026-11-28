@@ -1,0 +1,139 @@
+
+> nonodream@1.17.0 bench:four-line
+> node benchmarks/four-line-consistency-benchmark.js
+
+{
+  "benchmark": "four-line-consistency-v2",
+  "handReviewedPartialStateFixture": {
+    "grid": "11x11",
+    "threeLineBaseline": "stalled",
+    "forcedCells": [
+      {
+        "row": 4,
+        "col": 4,
+        "value": 1
+      },
+      {
+        "row": 0,
+        "col": 4,
+        "value": 0
+      }
+    ],
+    "removedPatterns": 6,
+    "fourLineChecks": 49996,
+    "independentlyDisprovedOppositeValues": 2,
+    "oracle": "independent row-mask exact-search oracle with initial marks",
+    "propagationCycles": 3,
+    "rowChecks": 12360,
+    "columnChecks": 37636
+  },
+  "isolatedAxisRegression": {
+    "rowOnlyPatternRemovals": 0,
+    "columnOnlyPatternRemovals": 5,
+    "columnOnlyForcedCells": 2,
+    "columnOnlyPropagationCycles": 2,
+    "rowOnlyChecks": 8883,
+    "columnOnlyChecks": 49994
+  },
+  "budgetSweep": [
+    {
+      "budget": 1,
+      "checksUsed": 0,
+      "patternRemovals": 0,
+      "forcedCells": 0
+    },
+    {
+      "budget": 100,
+      "checksUsed": 99,
+      "patternRemovals": 0,
+      "forcedCells": 0
+    },
+    {
+      "budget": 1000,
+      "checksUsed": 995,
+      "patternRemovals": 0,
+      "forcedCells": 0
+    },
+    {
+      "budget": 12000,
+      "checksUsed": 11981,
+      "patternRemovals": 0,
+      "forcedCells": 0
+    },
+    {
+      "budget": 25000,
+      "checksUsed": 24991,
+      "patternRemovals": 4,
+      "forcedCells": 2
+    },
+    {
+      "budget": 49984,
+      "checksUsed": 49974,
+      "patternRemovals": 6,
+      "forcedCells": 2
+    },
+    {
+      "budget": 50000,
+      "checksUsed": 49996,
+      "patternRemovals": 6,
+      "forcedCells": 2
+    }
+  ],
+  "generatedUniquePuzzleFixture": {
+    "grid": "15x15",
+    "productionBaselineWithoutFourLine": "stalled",
+    "productionSolverWithFourLine": "solved",
+    "fourLineChecks": 49988,
+    "removedPatterns": 8,
+    "forcedCells": [
+      {
+        "row": 4,
+        "col": 4,
+        "value": 0
+      },
+      {
+        "row": 7,
+        "col": 4,
+        "value": 0
+      },
+      {
+        "row": 8,
+        "col": 2,
+        "value": 0
+      }
+    ],
+    "independentExactOracle": {
+      "count": 1,
+      "nodes": 492954,
+      "exhausted": false,
+      "orientation": "columns"
+    }
+  },
+  "generated15x15ActivationSweep": {
+    "samples": 60,
+    "generated": 60,
+    "failures": 0,
+    "fourLineActivations": 1,
+    "maximumObservedFourLineChecks": 49988,
+    "maximumGenerationMs": 691.73,
+    "totalElapsedMs": 6065.33,
+    "note": "Generated puzzles are production-validated for uniqueness by the game generator; only the named 15x15 fixture above received independent exact-oracle verification."
+  },
+  "randomizedSoundness": {
+    "cases": 220,
+    "gridSizes": "5x5-15x15",
+    "budgets": [
+      1,
+      1000,
+      12000,
+      50000
+    ],
+    "falseContradictions": 0,
+    "wrongDeductions": 0,
+    "committedCells": 23701,
+    "fourLineActivations": 11,
+    "totalFourLineChecks": 587839
+  },
+  "elapsedMs": 7370.01,
+  "scope": "Targeted partial-board fixture plus bounded randomized known-solution checks; not a formal proof and not human-difficulty calibration."
+}

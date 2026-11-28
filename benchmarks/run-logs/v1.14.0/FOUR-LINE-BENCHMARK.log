@@ -1,0 +1,84 @@
+
+> nonodream@1.14.0 bench:four-line
+> node benchmarks/four-line-consistency-benchmark.js
+
+{
+  "benchmark": "four-line-consistency-v1",
+  "handReviewedPartialStateFixture": {
+    "grid": "11x11",
+    "threeLineBaseline": "stalled",
+    "forcedCells": [
+      {
+        "row": 4,
+        "col": 4,
+        "value": 1
+      },
+      {
+        "row": 0,
+        "col": 4,
+        "value": 0
+      }
+    ],
+    "removedPatterns": 6,
+    "fourLineChecks": 49952,
+    "independentlyDisprovedOppositeValues": 2,
+    "oracle": "independent row-mask exact-search oracle with initial marks"
+  },
+  "generatedUniquePuzzleFixture": {
+    "grid": "15x15",
+    "productionBaselineWithoutFourLine": "stalled",
+    "productionSolverWithFourLine": "solved",
+    "fourLineChecks": 48232,
+    "removedPatterns": 8,
+    "forcedCells": [
+      {
+        "row": 4,
+        "col": 4,
+        "value": 0
+      },
+      {
+        "row": 7,
+        "col": 4,
+        "value": 0
+      },
+      {
+        "row": 8,
+        "col": 2,
+        "value": 0
+      }
+    ],
+    "independentExactOracle": {
+      "count": 1,
+      "nodes": 492954,
+      "exhausted": false,
+      "orientation": "columns"
+    }
+  },
+  "generated15x15ActivationSweep": {
+    "samples": 60,
+    "generated": 60,
+    "failures": 0,
+    "fourLineActivations": 1,
+    "maximumObservedFourLineChecks": 48232,
+    "maximumGenerationMs": 945.61,
+    "totalElapsedMs": 7910.85,
+    "note": "Generated puzzles are production-validated for uniqueness by the game generator; only the named 15x15 fixture above received independent exact-oracle verification."
+  },
+  "randomizedSoundness": {
+    "cases": 220,
+    "gridSizes": "5x5-15x15",
+    "budgets": [
+      1,
+      1000,
+      12000,
+      50000
+    ],
+    "falseContradictions": 0,
+    "wrongDeductions": 0,
+    "committedCells": 23701,
+    "fourLineActivations": 11,
+    "totalFourLineChecks": 586013
+  },
+  "elapsedMs": 9560.24,
+  "scope": "Targeted partial-board fixture plus bounded randomized known-solution checks; not a formal proof and not human-difficulty calibration."
+}

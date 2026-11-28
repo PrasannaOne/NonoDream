@@ -1,0 +1,19 @@
+
+> nonodream@1.16.0 bench:calibration
+> node benchmarks/difficulty-calibration-benchmark.js
+
+NonoDream engine-relative difficulty calibration check
+Samples: 440 (40 at each of 11 sizes), failures: 0
+5x5: p10=8.036, p50=8.559, p90=10.04
+6x6: p10=8.839, p50=10.053, p90=12.384
+7x7: p10=10.175, p50=11.81, p90=14.74
+8x8: p10=11.796, p50=13.452, p90=18.568
+9x9: p10=13.954, p50=15.499, p90=29.237
+10x10: p10=15.308, p50=17.437, p90=21.426
+11x11: p10=17.381, p50=20.062, p90=30.895
+12x12: p10=17.534, p50=20.554, p90=24.233
+13x13: p10=20.935, p50=22.788, p90=33.734
+14x14: p10=22.399, p50=26.541, p90=34.874
+15x15: p10=23.173, p50=26.891, p90=35.691
+11/11 size distributions valid; percentile maps are monotonic.
+Reminder: engine-relative reference only, not human-calibrated.

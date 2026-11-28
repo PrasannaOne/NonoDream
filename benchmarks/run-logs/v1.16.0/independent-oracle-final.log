@@ -1,0 +1,29 @@
+
+> nonodream@1.16.0 bench:oracle
+> node benchmarks/independent-oracle-benchmark.js
+
+# Independent Nonogram differential benchmark
+Oracle: independent row-mask enumeration with incremental crossing-line prefix pruning; selects rows or columns by estimated line-pattern branching, and does not call production solver or uniqueness helpers.
+Compared: exact uniqueness and production logical-solver board against generated solution.
+
+| Grid | Cases | Oracle cap / case | DFS nodes | Oracle total | Oracle max | Max nodes |
+|---|---:|---:|---:|---:|---:|---:|
+| 5×5 | 20 | 2,000,000 | 944 | 6.30 ms | 1.27 ms | 144 |
+| 6×6 | 20 | 2,000,000 | 2,293 | 7.81 ms | 1.08 ms | 657 |
+| 7×7 | 20 | 2,000,000 | 3,953 | 13.83 ms | 1.12 ms | 671 |
+| 8×8 | 12 | 2,000,000 | 3,597 | 18.04 ms | 1.91 ms | 1,324 |
+| 9×9 | 12 | 2,000,000 | 17,294 | 66.62 ms | 11.44 ms | 5,208 |
+| 10×10 | 12 | 2,000,000 | 10,037 | 134.37 ms | 17.15 ms | 2,410 |
+| 11×11 | 6 | 5,000,000 | 45,386 | 133.80 ms | 33.59 ms | 35,293 |
+| 12×12 | 6 | 5,000,000 | 26,929 | 285.96 ms | 52.61 ms | 12,250 |
+| 13×13 | 6 | 5,000,000 | 36,639 | 600.53 ms | 111.48 ms | 16,055 |
+| 14×14 | 6 | 5,000,000 | 59,135 | 1347.35 ms | 241.19 ms | 30,428 |
+| 15×15 | 6 | 5,000,000 | 599,658 | 3260.43 ms | 696.87 ms | 315,063 |
+
+Cases: 126; sizes: 5×5–15×15; failures: 0
+Independent oracle time: 5875.04 ms; maximum case: 696.87 ms
+Independent oracle DFS nodes: 805,865; maximum nodes in a case: 315,063
+Chosen primary orientation: rows 59; columns 67
+Production solver time: 20.54 ms
+Total wall time: 6772.22 ms
+Scope: exact independent differential check for a deterministic bounded sample, not a proof for every puzzle or human-difficulty calibration.

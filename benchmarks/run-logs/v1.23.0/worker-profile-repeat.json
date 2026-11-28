@@ -1,0 +1,94 @@
+{
+  "benchmark": "NonoDream v1.23.0 Worker-thread runtime profile",
+  "runtime": "v22.16.0",
+  "platform": "linux/x64",
+  "cpuCount": 4,
+  "results": [
+    {
+      "size": 8,
+      "candidateCount": 3,
+      "expert": false,
+      "elapsedMs": 70.14,
+      "candidatesEvaluated": 3,
+      "solved": true,
+      "workerMemory": {
+        "heapUsedBytes": 9025432,
+        "heapTotalBytes": 12648448,
+        "rssBytes": 53219328,
+        "heapLimitBytes": 2197815296
+      },
+      "mainThreadMaxTimerDriftMs": 0.24,
+      "workerStarted": true
+    },
+    {
+      "size": 10,
+      "candidateCount": 3,
+      "expert": false,
+      "elapsedMs": 54.1,
+      "candidatesEvaluated": 3,
+      "solved": true,
+      "workerMemory": {
+        "heapUsedBytes": 8881032,
+        "heapTotalBytes": 12124160,
+        "rssBytes": 53186560,
+        "heapLimitBytes": 2197815296
+      },
+      "mainThreadMaxTimerDriftMs": 0.9,
+      "workerStarted": true
+    },
+    {
+      "size": 12,
+      "candidateCount": 3,
+      "expert": false,
+      "elapsedMs": 77.98,
+      "candidatesEvaluated": 3,
+      "solved": true,
+      "workerMemory": {
+        "heapUsedBytes": 8909384,
+        "heapTotalBytes": 13172736,
+        "rssBytes": 57843712,
+        "heapLimitBytes": 2197815296
+      },
+      "mainThreadMaxTimerDriftMs": 0.62,
+      "workerStarted": true
+    },
+    {
+      "size": 15,
+      "candidateCount": 3,
+      "expert": false,
+      "elapsedMs": 209.13,
+      "candidatesEvaluated": 3,
+      "solved": true,
+      "workerMemory": {
+        "heapUsedBytes": 11564512,
+        "heapTotalBytes": 17367040,
+        "rssBytes": 60645376,
+        "heapLimitBytes": 2197815296
+      },
+      "mainThreadMaxTimerDriftMs": 0.71,
+      "workerStarted": true
+    },
+    {
+      "size": 15,
+      "candidateCount": 5,
+      "expert": false,
+      "elapsedMs": 394.62,
+      "candidatesEvaluated": 5,
+      "solved": true,
+      "workerMemory": {
+        "heapUsedBytes": 8895088,
+        "heapTotalBytes": 17891328,
+        "rssBytes": 59949056,
+        "heapLimitBytes": 2197815296
+      },
+      "mainThreadMaxTimerDriftMs": 0.51,
+      "workerStarted": true
+    }
+  ],
+  "cancellation": {
+    "started": true,
+    "terminateMs": 2.02,
+    "exitCode": 1,
+    "lateResult": false
+  }
+}
