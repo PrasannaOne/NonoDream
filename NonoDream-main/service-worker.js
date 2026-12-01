@@ -1,4 +1,4 @@
-const CACHE_NAME = 'prasannaone-nonodream-shell-v29';
+const CACHE_NAME = 'prasannaone-nonodream-shell-v30';
 const APP_BASE = new URL('./', self.location.href);
 const APP_SHELL = [
   './',
@@ -18,6 +18,12 @@ const APP_SHELL = [
   './web-port/puzzle-diversity.js',
   './web-port/clue-diversity.js',
   './web-port/interaction.js',
+  './web-port/ui.js',
+  './web-port/board-view.js',
+  './web-port/active-timer.js',
+  './web-port/journey.js',
+  './web-port/action-stats.js',
+  './web-port/learning-view.js',
   './web-port/progress.js',
   './web-port/storage.js',
   './web-port/layout.js',

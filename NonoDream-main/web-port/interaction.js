@@ -10,7 +10,7 @@ export const CELL = Object.freeze({ UNKNOWN: 'unknown', FILLED: 'filled', CROSSE
 export const TOOL = Object.freeze({ FILL: 'fill', CROSS: 'cross', ERASE: 'erase' });
 
 const VALID_TOOLS = new Set(Object.values(TOOL));
-const MAX_UNDO_ACTIONS = 10;
+const MAX_UNDO_ACTIONS = 50;
 
 function cloneBoard(board) { return board.map(row => row.slice()); }
 
@@ -24,6 +24,7 @@ export class PuzzleBoard {
     this.cells = Array.from({ length: height }, () => Array(width).fill(CELL.UNKNOWN));
     // Native reference: a bounded 10-slot circular action buffer, with no redo API.
     this.history = [];
+    this.redoStack = [];
     this.activeStroke = null;
   }
 
@@ -65,6 +66,7 @@ export class PuzzleBoard {
     if (previous === next) return false;
     this.cells[row][col] = next;
     this.#pushHistory({ row, col, state: previous });
+    this.redoStack.length = 0;
     this.activeStroke.changed = true;
     return true;
   }
@@ -94,6 +96,7 @@ export class PuzzleBoard {
         }
       }
     }
+    this.redoStack.length = 0;
     // Native ResetTiles clears the grid and refreshes line state; it does not
     // push a reset command into UndoStack. Existing undo entries are retained.
     return changed;
@@ -103,9 +106,21 @@ export class PuzzleBoard {
     if (this.activeStroke) this.endStroke();
     const action = this.history.pop();
     if (!action) return false;
+    this.redoStack.push({ row: action.row, col: action.col, state: this.cells[action.row][action.col] });
     this.cells[action.row][action.col] = action.state;
     return true;
   }
+
+  redo() {
+    if (this.activeStroke) this.endStroke();
+    const action = this.redoStack.pop();
+    if (!action) return false;
+    this.#pushHistory({ row: action.row, col: action.col, state: this.cells[action.row][action.col] });
+    this.cells[action.row][action.col] = action.state;
+    return true;
+  }
+
+  canRedo() { return this.redoStack.length > 0; }
 
   canUndo() { return this.history.length > 0; }
   getUndoCount() { return this.history.length; }

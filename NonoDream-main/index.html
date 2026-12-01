@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/nonodream-192.png">
   <link rel="apple-touch-icon" href="icons/nonodream-192.png">
-  <title>NonoDream · PrasannaOne</title>
+  <title>NonoDream</title>
   <link rel="stylesheet" href="web-port/styles.css">
 </head>
 <body>
@@ -16,12 +16,9 @@
     <header class="topbar" aria-label="Game navigation">
       <h1 class="brand-title">NonoDream</h1>
       <div class="header-actions">
-        <a class="icon-button brand-heart" href="https://prasannaone.github.io/" aria-label="PrasannaOne home" title="PrasannaOne home">
+        <a class="icon-button brand-heart" href="https://prasannaone.github.io/" target="_blank" rel="noopener" aria-label="PrasannaOne home (opens in a new tab)" title="PrasannaOne home">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27.2 5.6 17.4C-1.1 10.9 8.3 1.2 16 8.4c7.7-7.2 17.1 2.5 10.4 9L16 27.2Z"/></svg>
         </a>
-        <button class="icon-button" id="shareButton" type="button" aria-label="Share this game" title="Share game">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.1M8.7 13.4l6.6 4.1"/></svg>
-        </button>
         <button class="icon-button" id="settingsButton" type="button" aria-label="Open settings" title="Settings" aria-haspopup="dialog" aria-controls="settingsDialog">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
         </button>
@@ -52,6 +49,9 @@
       <button class="tool-button" id="undoButton" type="button" aria-label="Undo last move" title="Undo" disabled>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg><span>Undo</span>
       </button>
+      <button class="tool-button" id="redoButton" type="button" aria-label="Redo move" title="Redo" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h2"/></svg><span>Redo</span>
+      </button>
       <button class="tool-button active" data-tool="fill" type="button" aria-label="Fill cells" title="Fill" aria-pressed="true">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg><span>Fill</span>
       </button>
@@ -63,50 +63,39 @@
 
   <dialog class="dialog settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
     <button class="dialog-close" type="button" data-close-dialog="settingsDialog" aria-label="Close settings">×</button>
-    <p class="dialog-eyebrow">MAKE YOURSELF AT HOME</p>
     <h2 id="settingsTitle">Settings</h2>
-
     <section class="settings-section" aria-labelledby="appearanceTitle">
-      <div class="section-heading"><h3 id="appearanceTitle">Appearance</h3><span>Pick a palette</span></div>
+      <div class="section-heading"><h3 id="appearanceTitle">Theme</h3></div>
       <div class="theme-grid" role="group" aria-label="Choose colour palette">
-        <button class="theme-choice active" type="button" data-theme-choice="lavender" aria-pressed="true"><span class="theme-swatch swatch-lavender"></span><span>Lavender</span><small>Light</small></button>
-        <button class="theme-choice" type="button" data-theme-choice="ocean" aria-pressed="false"><span class="theme-swatch swatch-ocean"></span><span>Ocean</span><small>Light</small></button>
-        <button class="theme-choice" type="button" data-theme-choice="rose" aria-pressed="false"><span class="theme-swatch swatch-rose"></span><span>Rose</span><small>Light</small></button>
-        <button class="theme-choice" type="button" data-theme-choice="forest" aria-pressed="false"><span class="theme-swatch swatch-forest"></span><span>Forest</span><small>Light</small></button>
-        <button class="theme-choice" type="button" data-theme-choice="midnight" aria-pressed="false"><span class="theme-swatch swatch-midnight"></span><span>Midnight</span><small>Dark</small></button>
-        <button class="theme-choice" type="button" data-theme-choice="amoled" aria-pressed="false"><span class="theme-swatch swatch-amoled"></span><span>AMOLED</span><small>Black</small></button>
+        <button class="theme-choice active" type="button" data-theme-choice="lavender" aria-pressed="true"><span class="theme-swatch swatch-lavender"></span><span>Lavender</span></button>
+        <button class="theme-choice" type="button" data-theme-choice="ocean" aria-pressed="false"><span class="theme-swatch swatch-ocean"></span><span>Ocean</span></button>
+        <button class="theme-choice" type="button" data-theme-choice="rose" aria-pressed="false"><span class="theme-swatch swatch-rose"></span><span>Rose</span></button>
+        <button class="theme-choice" type="button" data-theme-choice="forest" aria-pressed="false"><span class="theme-swatch swatch-forest"></span><span>Forest</span></button>
+        <button class="theme-choice" type="button" data-theme-choice="midnight" aria-pressed="false"><span class="theme-swatch swatch-midnight"></span><span>Midnight</span></button>
+        <button class="theme-choice" type="button" data-theme-choice="amoled" aria-pressed="false"><span class="theme-swatch swatch-amoled"></span><span>AMOLED</span></button>
       </div>
     </section>
-
     <section class="settings-section learning-section" aria-labelledby="learningTitle">
-      <div class="section-heading"><h3 id="learningTitle">Your learning journey</h3><span>Private to this device</span></div>
+      <div class="section-heading"><h3 id="learningTitle">Your progress</h3><span>Stays on this device</span></div>
       <p class="learning-overview" id="learningOverview">NonoDream is just getting to know your solving style.</p>
       <div class="learning-skill-list" id="learningSkillList" aria-live="polite"></div>
-      <p class="learning-footnote">These are cautious estimates based on the puzzle’s validated reasoning path and how much help you use. They do not directly measure which methods you personally used.</p>
-      <button class="learning-reset" id="resetLearningButton" type="button">Reset learning only</button>
-      <p class="learning-footnote">Keeps your current puzzle, completed levels, points and journey. Only the adaptive learning profile starts fresh.</p>
     </section>
-
-    <section class="settings-section reset-section" aria-labelledby="resetGameTitle">
-      <div class="section-heading"><h3 id="resetGameTitle">Start over</h3><span>Optional full reset</span></div>
-      <p class="learning-footnote">Clears the current puzzle, all level progress, points and learning. Your appearance theme stays the same.</p>
-      <button class="learning-reset learning-reset-danger" id="resetGameButton" type="button">Reset entire game</button>
-    </section>
-
-    <button class="about-link" id="aboutButton" type="button">
-      <span><strong>About this little game</strong><small>How to play, credits and privacy</small></span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-    </button>
+    <div class="settings-rows">
+      <button class="row-button" id="shareButton" type="button">Share game</button>
+      <button class="row-button" id="aboutButton" type="button">About</button>
+    </div>
+    <div class="settings-reset">
+      <button class="learning-reset" id="resetLearningButton" type="button" title="Keeps your current puzzle, completed levels, points and journey. Only the adaptive learning profile starts fresh.">Reset learning</button>
+      <button class="learning-reset learning-reset-danger" id="resetGameButton" type="button" title="Clears the current puzzle, all level progress, points and learning. Your appearance theme stays the same.">Reset game</button>
+    </div>
   </dialog>
 
   <dialog class="dialog about-dialog" id="aboutDialog" aria-labelledby="aboutTitle">
     <button class="dialog-close" type="button" data-close-dialog="aboutDialog" aria-label="Close about">×</button>
-    <p class="dialog-eyebrow">A QUIET LITTLE CHALLENGE</p>
-    <h2 id="aboutTitle">About NonoDream</h2>
-    <p>NonoDream is an adaptive Nonogram logic puzzle. Read the numbers beside each row and above each column, then fill the cells that belong. Each number tells you the length of a consecutive run.</p>
-    <p>Complete every row and column to uncover the hidden pattern. NonoDream gradually adapts grid size and logical challenge using a private learning profile stored on this device. No account, no rush, just one puzzle at a time.</p>
-    <div class="about-credit"><span class="credit-heart">♥</span><span>Made with care by <strong>PrasannaOne</strong></span></div>
-    <p class="dialog-note">An independently built puzzle game. Progress and the Bayesian learning profile stay on this device. No gameplay data is uploaded.</p>
+    <h2 id="aboutTitle">About</h2>
+    <p>Match the numbers beside each row and column: each number is a run of filled cells.</p>
+    <ul class="howto"><li><b>Fill</b> a cell you know is in the picture.</li><li><b>Cross</b> a cell you know is empty.</li><li><b>Drag</b> along a row or column to paint several at once.</li></ul>
+    <p class="dialog-note">Made with ♥ by <a href="https://prasannaone.github.io/" target="_blank" rel="noopener">PrasannaOne</a>. No account, nothing uploaded.</p>
   </dialog>
 
   <dialog class="dialog completion-dialog" id="completionDialog" aria-labelledby="completionTitle" aria-describedby="completionSummary">

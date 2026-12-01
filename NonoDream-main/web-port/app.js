@@ -12,10 +12,17 @@ import { getCellCoordinatesAtPoint, createAxisLockedStroke, getAxisLockedCell } 
 import { getKeyboardCellTarget } from './keyboard-input.js';
 import { createSafeStorage } from './storage.js';
 import { calculateBoardLayout } from './layout.js';
-import { formatElapsedTime, restoreLevelStartTime, restoreActiveElapsedMs, accrueActiveTime, shouldShowKofiPrompt } from './completion.js';
+import { formatElapsedTime, restoreLevelStartTime, restoreActiveElapsedMs, shouldShowKofiPrompt } from './completion.js';
+import { createActiveTimer } from './active-timer.js';
+import { ensureJourneySeed } from './journey.js';
+import { createActionStats } from './action-stats.js';
+import { renderLearning } from './learning-view.js';
+import { createBoardView } from './board-view.js';
+import { createTheme, openDialog, closeDialog, shareGame as shareLink } from './ui.js';
 import { createPreloadPlan, createPuzzlePreloader } from './puzzle-preloader.js';
 
 const $ = (id) => document.getElementById(id);
+const view = createBoardView({ getState: () => ({ puzzle, board, lastHint }), onCellDown: (e) => onCellDown(e), onCellClick: (r, c, e) => onCellClick(r, c, e), announce: (m) => announceStatus(m) });
 const storage = createSafeStorage(window);
 const repository = createGameRepository(storage);
 const puzzlePreloader = createPuzzlePreloader(() =>
@@ -30,30 +37,16 @@ let puzzleAnalysis = null;
 let activeMode = gameState.currentMode;
 let progress = gameState.profiles[activeMode];
 let puzzle, board, activeTool = TOOL.FILL, pointerDown = false, activePointerId = null, completed = false;
-let lastHint = null, hintedCells = new Set(), storageWarning = false, focusedCell = { row: 0, col: 0 }, activeAxisStroke = null;
-let levelStartedAtMs = Date.now(), activeElapsedMs = 0, activeTimerStartedAt = null, completedLevelNumber = null, activePuzzleSeed = null;
+let lastHint = null, hintedCells = new Set(), storageWarning = false, activeAxisStroke = null;
+let levelStartedAtMs = Date.now(), completedLevelNumber = null, activePuzzleSeed = null;
 let activeUsesLegacyGenerator = false, completedPuzzleForReplay = null;
 let previousCompletedLines = { rows: [], columns: [] };
 let preloadScheduleToken = 0, plannedAdaptiveSelection = null;
-const THEME_KEY = 'prasannaone.nonodream.theme.v1';
-const LEGACY_THEME_KEY = 'prasannaone.nonogram.theme.v1';
-const THEMES = Object.freeze({
-  lavender: '#f7f4fb', ocean: '#f0f8fc', rose: '#fff4f6',
-  forest: '#f1f7f1', midnight: '#171a27', amoled: '#000000'
-});
 
-function createActionStats() { return { actions: 0, mistakes: 0, undoActions: 0, restarts: 0, fillActions: 0, crossActions: 0, eraseActions: 0, correctFills: 0, incorrectFills: 0, correctCrosses: 0, incorrectCrosses: 0, completedRows: 0, completedColumns: 0 }; }
-function monotonicNow() { return globalThis.performance?.now?.() ?? Date.now(); }
-function resumeActiveTimer() { if (!completed && !document.hidden && activeTimerStartedAt === null) activeTimerStartedAt = monotonicNow(); }
-function pauseActiveTimer() {
-  if (activeTimerStartedAt !== null) {
-    activeElapsedMs = accrueActiveTime(activeElapsedMs, activeTimerStartedAt, monotonicNow());
-    activeTimerStartedAt = null;
-  }
-}
-function currentActiveElapsedMs() {
-  return activeTimerStartedAt === null ? activeElapsedMs : accrueActiveTime(activeElapsedMs, activeTimerStartedAt, monotonicNow());
-}
+const timer = createActiveTimer();
+function resumeActiveTimer() { if (!completed && !document.hidden) timer.resume(); }
+function pauseActiveTimer() { timer.pause(); }
+function currentActiveElapsedMs() { return timer.elapsed(); }
 function loadPlayerModel() {
   try { return normalizePlayerModel(JSON.parse(storage.getItem(PLAYER_MODEL_KEY) || 'null')); }
   catch { return normalizePlayerModel(null); }
@@ -82,22 +75,6 @@ function nextAdaptiveSize(level) {
   return decision.gridSize;
 }
 
-function createJourneySeed() {
-  // 128 bits from Web Crypto give each fresh profile its own independent puzzle journey.
-  const words = new Uint32Array(4);
-  try {
-    if (globalThis.crypto?.getRandomValues) globalThis.crypto.getRandomValues(words);
-    else throw new Error('Web Crypto unavailable');
-  } catch {
-    for (let i = 0; i < words.length; i++) words[i] = Math.floor(Math.random() * 0x100000000);
-  }
-  if (words.every(value => value === 0)) words[0] = 1;
-  return [...words].map(value => value.toString(16).padStart(8, '0')).join('');
-}
-function ensureJourneySeed(profile) {
-  return typeof profile.journeySeed === 'string' && /^[a-f0-9]{32}$/i.test(profile.journeySeed)
-    ? profile : { ...profile, journeySeed: createJourneySeed() };
-}
 function seedFor(level, mode = activeMode, legacy = false, size = 5) {
   if (legacy && mode === 'easy') return (0x51f15e + Math.imul(level, 0x9e3779b1)) >>> 0;
   return `${progress.journeySeed}:puzzle:${mode}:${level}:${size}`;
@@ -259,14 +236,13 @@ function loadLevel(level, options = {}) {
   if (plannedAdaptiveSelection?.level === level) plannedAdaptiveSelection = null;
   puzzle = made.generated; board = made.model; activePuzzleSeed = made.seed;
   activeUsesLegacyGenerator = made.legacy; puzzleAnalysis = made.analysis;
-  completed = false; lastHint = null; focusedCell = { row: 0, col: 0 };
+  completed = false; lastHint = null; view.focused = { row: 0, col: 0 };
   hintedCells = new Set();
   const canRestore = Boolean(savedPuzzle && Array.isArray(savedPuzzle.board) && savedPuzzle.seed === activePuzzleSeed &&
     savedPuzzle.width === puzzle.width && savedPuzzle.height === puzzle.height);
   actionStats = canRestore ? { ...createActionStats(), ...(savedPuzzle.actionStats || {}) } : createActionStats();
   levelStartedAtMs = restoreLevelStartTime(canRestore ? savedPuzzle : null);
-  activeElapsedMs = canRestore ? restoreActiveElapsedMs(savedPuzzle) : 0;
-  activeTimerStartedAt = null;
+  timer.reset(canRestore ? restoreActiveElapsedMs(savedPuzzle) : 0);
   if (canRestore) {
     savedPuzzle.board.forEach((row, r) => row.forEach((state, c) => { board.cells[r][c] = state; }));
     (savedPuzzle.hintedCells || []).forEach(({ row, col }) => hintedCells.add(`${row}:${col}`));
@@ -299,225 +275,48 @@ function save() {
 }
 function make(tag, cls, text) { const node = document.createElement(tag); if (cls) node.className = cls; if (text !== undefined) node.textContent = text; return node; }
 function announceStatus(message) { const region = $('liveStatus'); if (region) region.textContent = message; }
-function renderLearningProfile() {
-  const overview = $('learningOverview');
-  const list = $('learningSkillList');
-  if (!overview || !list) return;
-  const count = playerModel.completedPuzzles || 0;
-  overview.textContent = count
-    ? `${count} puzzle${count === 1 ? '' : 's'} completed. Your next puzzles are shaped by your progress.`
-    : 'NonoDream is just getting to know your solving style.';
-  list.replaceChildren();
-  const profile = getPlayerSkillProfile(playerModel);
-  for (const skill of Object.values(profile)) {
-    if (!skill.observations) continue;
-    const row = make('div', 'learning-skill-row');
-    const name = make('span', 'learning-skill-name', skill.label);
-    const state = make('span', 'learning-skill-state', `${skill.observations} exposure${skill.observations === 1 ? '' : 's'}`);
-    const track = make('div', 'learning-skill-track');
-    const fill = make('div', 'learning-skill-fill');
-    fill.style.width = `${Math.round((0.5 + (skill.readiness - 0.5) * skill.confidence) * 100)}%`;
-    track.append(fill);
-    row.append(name, state, track);
-    list.append(row);
-  }
-  if (!list.childElementCount) {
-    const note = make('span', 'learning-skill-state', 'Your reasoning profile will take shape as you play.');
-    list.append(note);
-  }
-}
+const renderLearningProfile = () => renderLearning(playerModel);
 
-function readThemePreference() {
-  try {
-    const saved = storage.getItem(THEME_KEY) ?? storage.getItem(LEGACY_THEME_KEY);
-    return Object.hasOwn(THEMES, saved) ? saved : 'lavender';
-  } catch { return 'lavender'; }
-}
-function applyTheme(theme, persistChoice = false) {
-  if (!Object.hasOwn(THEMES, theme)) theme = 'lavender';
-  document.documentElement.dataset.theme = theme;
-  const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.content = THEMES[theme];
-  document.querySelectorAll('[data-theme-choice]').forEach(button => {
-    const selected = button.dataset.themeChoice === theme;
-    button.classList.toggle('active', selected);
-    button.setAttribute('aria-pressed', String(selected));
-  });
-  if (persistChoice) { try { storage.setItem(THEME_KEY, theme); } catch (error) { console.warn('Theme preference could not be saved:', error); } }
-}
-function openDialog(dialog) {
-  if (!dialog) return;
-  if (typeof dialog.showModal === 'function') dialog.showModal();
-  else dialog.setAttribute('open', '');
-}
-function closeDialog(dialog) {
-  if (!dialog) return;
-  if (typeof dialog.close === 'function') dialog.close();
-  else dialog.removeAttribute('open');
-}
 function render() {
   $('levelNumber').textContent = puzzle.level;
   $('levelSize').textContent = `${puzzle.width} × ${puzzle.height}`;
   $('pointsBalance').textContent = progress.points;
-  const root = $('board'); root.replaceChildren(); root.style.setProperty('--n', puzzle.width);
-  const maxRowClueChars = Math.max(1, ...puzzle.clues.rows.map(clue => clue.filter(n => n !== 0).map(String).join(' ').length));
-  const maxColumnClues = Math.max(1, ...puzzle.clues.columns.map(clue => clue[0] === 0 ? 1 : clue.length));
-  root.dataset.maxRowClueChars = String(maxRowClueChars);
-  root.dataset.maxColumnClues = String(maxColumnClues);
-  const corner = make('div', 'corner'); root.append(corner);
-  const columnClues = make('div', 'column-clues'); columnClues.style.setProperty('--n', puzzle.width);
-  const rowClues = make('div', 'row-clues'); rowClues.style.setProperty('--n', puzzle.height);
-  const cells = make('div', 'cells'); cells.style.setProperty('--n', puzzle.width);
-  const doneLines = getCompletedLines(board, puzzle.solution);
-  puzzle.clues.columns.forEach((clue, c) => {
-    const done = doneLines.columns.includes(c);
-    const el = make('div', `clue column-clue${done ? ' done' : ''}`);
-    el.id = `column-clue-${c}`; el.setAttribute('role', 'group');
-    el.setAttribute('aria-label', `Column ${c + 1} clue: ${clue[0] === 0 ? 'no filled cells' : clue.join(', ')}${done ? ', complete' : ''}`);
-    clue.filter(n => n !== 0).forEach(n => el.append(make('span', '', String(n)))); columnClues.append(el);
-  });
-  puzzle.clues.rows.forEach((clue, r) => {
-    const done = doneLines.rows.includes(r);
-    const el = make('div', `clue row-clue${done ? ' done' : ''}`);
-    el.id = `row-clue-${r}`; el.setAttribute('role', 'group');
-    el.setAttribute('aria-label', `Row ${r + 1} clue: ${clue[0] === 0 ? 'no filled cells' : clue.join(', ')}${done ? ', complete' : ''}`);
-    clue.filter(n => n !== 0).forEach(n => el.append(make('span', '', String(n)))); rowClues.append(el);
-  });
-  for (let r=0;r<puzzle.height;r++) for(let c=0;c<puzzle.width;c++) {
-    const state = board.getState(r,c); const cell = make('button', `cell${state===CELL.FILLED?' filled':state===CELL.CROSSED?' crossed':''}`);
-    cell.type='button'; cell.dataset.row=r; cell.dataset.col=c;
-    cell.setAttribute('aria-label', `Row ${r+1}, column ${c+1}, ${state}`);
-    cell.setAttribute('aria-describedby', `row-clue-${r} column-clue-${c}`);
-    cell.tabIndex = r === focusedCell.row && c === focusedCell.col ? 0 : -1;
-    if(lastHint && lastHint.row===r && lastHint.col===c) cell.classList.add('hinted');
-    cell.addEventListener('pointerdown', onCellDown);
-    cell.addEventListener('keydown', event => {
-      const next = getKeyboardCellTarget(r, c, event.key, puzzle.height, puzzle.width);
-      if (!next) return;
-      event.preventDefault(); focusedCell = next;
-      const nextCell = root.querySelector(`[data-row="${next.row}"][data-col="${next.col}"]`);
-      root.querySelectorAll('.cell[tabindex="0"]').forEach(node => { node.tabIndex = -1; });
-      if (nextCell) { nextCell.tabIndex = 0; nextCell.focus(); }
-    });
-    cell.addEventListener('click', event => {
-      // Native keyboard activation produces click without a preceding pointerdown.
-      if (event.detail !== 0 || completed) return;
-      const changed = board.applyCell(r, c, activeTool);
-      recordCellMutation(r, c, changed);
-      refreshCell(r, c); refreshLineMarks(); save(); checkComplete();
-    });
-    cells.append(cell);
-  }
-  root.append(columnClues,rowClues,cells);
-  updateBoardMetrics();
+  const doneLines = view.build();
   $('undoButton').disabled = !board.canUndo();
   $('clearBoardButton').disabled = !board.snapshot().some(row => row.some(state => state !== CELL.UNKNOWN));
-  $('hintButton').disabled = !hasHintCandidate();
+  updateHintState();
   previousCompletedLines = doneLines;
   document.querySelectorAll('[data-tool]').forEach(btn => {
     const selected=btn.dataset.tool===activeTool; btn.classList.toggle('active',selected); btn.setAttribute('aria-pressed',String(selected));
   });
 }
 
-// Fit the complete clue + cell grid into the space actually available. The
-// cell tracks remain square on narrow phones, tablets, desktop and landscape.
-function updateBoardMetrics() {
-  if (!puzzle) return;
-  const wrap = $('boardWrap');
-  const root = $('board');
-  const width = wrap.clientWidth;
-  const height = wrap.clientHeight;
-  if (!width || !height) return;
-
-  const layout = calculateBoardLayout({
-    width,
-    height,
-    size: puzzle.width,
-    maxRowClueChars: Number(root.dataset.maxRowClueChars || 1),
-    maxColumnClues: Number(root.dataset.maxColumnClues || 1)
-  });
-  root.style.setProperty('--row-clue-width', `${layout.rowClueWidth}px`);
-  root.style.setProperty('--column-clue-height', `${layout.columnClueHeight}px`);
-  root.style.setProperty('--cell-size', `${layout.cellSize}px`);
-  root.style.setProperty('--clue-font-size', `${layout.clueFontSize}px`);
-}
-
-function refreshCell(row, col) {
-  const cell = $('board').querySelector(`[data-row="${row}"][data-col="${col}"]`);
-  if (!cell) return;
-  const state = board.getState(row, col);
-  cell.classList.toggle('filled', state === CELL.FILLED);
-  cell.classList.toggle('crossed', state === CELL.CROSSED);
-  cell.setAttribute('aria-label', `Row ${row+1}, column ${col+1}, ${state}`);
-}
-function restartAnimations(nodes, className) {
-  if (!nodes.length || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-  for (const node of nodes) node.classList.remove(className);
-  requestAnimationFrame(() => {
-    for (const node of nodes) node.classList.add(className);
-  });
-}
-function animateCompletedLines(newlyDone) {
-  const rows = newlyDone.rows;
-  const columns = newlyDone.columns;
-  if (!rows.length && !columns.length) return;
-
-  // Briefly wash only the cells belonging to newly completed lines. No
-  // labels, badges or floating toast: the board itself gives the feedback.
-  const cells = [];
-  for (const row of rows) {
-    for (let col = 0; col < puzzle.width; col++) {
-      const cell = $('board').querySelector(`[data-row="${row}"][data-col="${col}"]`);
-      if (cell) cells.push(cell);
-    }
-  }
-  for (const col of columns) {
-    for (let row = 0; row < puzzle.height; row++) {
-      const cell = $('board').querySelector(`[data-row="${row}"][data-col="${col}"]`);
-      if (cell) cells.push(cell);
-    }
-  }
-  announceStatus([
-    ...(rows.length ? [`${rows.length === 1 ? 'Row' : `${rows.length} rows`} complete`] : []),
-    ...(columns.length ? [`${columns.length === 1 ? 'Column' : `${columns.length} columns`} complete`] : [])
-  ].join('. '));
-  restartAnimations([...new Set(cells)], 'line-completing');
-}
-
-$('board').addEventListener('animationend', event => {
-  if (event.animationName === 'lineCellComplete') event.target.classList.remove('line-completing');
-});
-
 function refreshLineMarks() {
   const done = getCompletedLines(board, puzzle.solution);
   const newlyDone = getNewlyCompletedLines(previousCompletedLines, done);
   actionStats.completedRows += newlyDone.rows.length;
   actionStats.completedColumns += newlyDone.columns.length;
-  $('board').querySelectorAll('.row-clue').forEach((node, i) => {
-    const isDone = done.rows.includes(i);
-    node.classList.toggle('done', isDone);
-    const clue = puzzle.clues.rows[i];
-    node.setAttribute('aria-label', `Row ${i + 1} clue: ${clue[0] === 0 ? 'no filled cells' : clue.join(', ')}${isDone ? ', complete' : ''}`);
-  });
-  $('board').querySelectorAll('.column-clue').forEach((node, i) => {
-    const isDone = done.columns.includes(i);
-    node.classList.toggle('done', isDone);
-    const clue = puzzle.clues.columns[i];
-    node.setAttribute('aria-label', `Column ${i + 1} clue: ${clue[0] === 0 ? 'no filled cells' : clue.join(', ')}${isDone ? ', complete' : ''}`);
-  });
+  view.setLineMarks(done);
   $('undoButton').disabled = !board.canUndo();
   $('clearBoardButton').disabled = !board.snapshot().some(row => row.some(state => state !== CELL.UNKNOWN));
-  $('hintButton').disabled = !hasHintCandidate();
+  updateHintState();
   previousCompletedLines = done;
-  animateCompletedLines(newlyDone);
+  view.animate(newlyDone);
 }
 function paintCellAt(row, col) {
   const changed = board.paintCell(row, col);
   if (changed) {
     recordCellMutation(row, col, true);
-    refreshCell(row, col);
+    view.refreshCell(row, col);
     refreshLineMarks();
   }
+}
+function onCellClick(r, c, event) {
+  // Native keyboard activation produces click without a preceding pointerdown.
+  if (event.detail !== 0 || completed) return;
+  const changed = board.applyCell(r, c, activeTool);
+  recordCellMutation(r, c, changed);
+  view.refreshCell(r, c); refreshLineMarks(); save(); checkComplete();
 }
 function onCellDown(event) {
   if (completed || event.button !== 0 || event.isPrimary === false) return;
@@ -529,11 +328,11 @@ function onCellDown(event) {
   board.beginStroke(activeTool);
   const cell = event.target.closest?.('.cell');
   if (cell) {
-    focusedCell = { row: Number(cell.dataset.row), col: Number(cell.dataset.col) };
-    activeAxisStroke = createAxisLockedStroke(focusedCell, event.clientX, event.clientY);
+    view.focused = { row: Number(cell.dataset.row), col: Number(cell.dataset.col) };
+    activeAxisStroke = createAxisLockedStroke(view.focused, event.clientX, event.clientY);
     $('board').querySelectorAll('.cell[tabindex="0"]').forEach(node => { node.tabIndex = -1; });
     cell.tabIndex = 0;
-    paintCellAt(focusedCell.row, focusedCell.col);
+    paintCellAt(view.focused.row, view.focused.col);
   }
 }
 function onPointerMove(event) {
@@ -552,17 +351,17 @@ function finishStroke(event) {
   // Cells and clue marks were updated in place during the stroke. Avoid
   // rebuilding the whole grid on pointer-up; update only the tool states.
   $('undoButton').disabled = !board.canUndo();
-  $('hintButton').disabled = !hasHintCandidate();
+  updateHintState();
   save();
   checkComplete();
 }
 if ('ResizeObserver' in window) {
-  const boardResizeObserver = new ResizeObserver(updateBoardMetrics);
+  const boardResizeObserver = new ResizeObserver(view.updateMetrics);
   boardResizeObserver.observe($('boardWrap'));
 } else {
-  window.addEventListener('resize', updateBoardMetrics, { passive: true });
+  window.addEventListener('resize', view.updateMetrics, { passive: true });
 }
-window.addEventListener('orientationchange', () => requestAnimationFrame(updateBoardMetrics), { passive: true });
+window.addEventListener('orientationchange', () => requestAnimationFrame(view.updateMetrics), { passive: true });
 
 window.addEventListener('pointermove', onPointerMove, { passive: false });
 window.addEventListener('pointerup', finishStroke);
@@ -573,24 +372,23 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (pointerDown) finishStroke(); pauseActiveTimer(); save(); }
   else resumeActiveTimer();
 });
-window.addEventListener('pagehide', () => { if (pointerDown) finishStroke(); pauseActiveTimer(); save(); puzzlePreloader.dispose(); });
+window.addEventListener('pagehide', () => { if (pointerDown) finishStroke(); pauseActiveTimer(); save(); puzzlePreloader.invalidate(); });
 window.addEventListener('pageshow', event => { if (event.persisted) resumeActiveTimer(); });
 document.addEventListener('freeze', () => { pauseActiveTimer(); save(); });
 document.addEventListener('resume', resumeActiveTimer);
 // Persist active thinking time even when the player is not changing cells.
 // Background timers are throttled, and lifecycle pause events still exclude idle time.
-window.setInterval(() => { if (activeTimerStartedAt !== null && !document.hidden) save(); }, 15_000);
+window.setInterval(() => { if (timer.running && !document.hidden) save(); }, 15_000);
 window.addEventListener('keydown', event => {
   const target = event.target;
   const isEditable = target instanceof HTMLElement && (target.isContentEditable ||
     ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
   if (isEditable || document.querySelector('dialog[open]') || completed ||
-      !(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'z') return;
+      !(event.ctrlKey || event.metaKey) || !['z', 'y'].includes(event.key.toLowerCase())) return;
   event.preventDefault();
-  if (board.undo()) {
-    actionStats.undoActions++;
-    save(); render();
-    $('board').querySelector(`[data-row="${focusedCell.row}"][data-col="${focusedCell.col}"]`)?.focus();
+  const redo = event.key.toLowerCase() === 'y' || event.shiftKey;
+  if (redo ? redoMove() : undoMove()) {
+    view.focusCurrent();
   }
 });
 function checkComplete() {
@@ -600,7 +398,7 @@ function checkComplete() {
   const finishedLevel = puzzle.level;
   completedLevelNumber = finishedLevel;
   completedPuzzleForReplay = { level: finishedLevel, seed: activePuzzleSeed, width: puzzle.width, height: puzzle.height, attempts: puzzle.attempts, fingerprint: puzzle.fingerprint, legacy: activeUsesLegacyGenerator };
-  const elapsedMs = activeElapsedMs;
+  const elapsedMs = timer.elapsed();
   const pointsBefore = progress.points;
   const firstTimeCompletingLevel = finishedLevel > progress.completedThrough &&
     !progress.completedLevels.includes(finishedLevel);
@@ -647,13 +445,40 @@ function checkComplete() {
   }));
   presentSummary();
 }
+function updateHintState() {
+  const cost = getHintCost(puzzle.width), btn = $('hintButton');
+  btn.dataset.cost = cost; btn.title = `Hint · ${cost} points`;
+  btn.setAttribute('aria-label', `Use a hint for ${cost} points`);
+  btn.disabled = completed || !hasHintCandidate() || progress.points < cost;
+  $('redoButton').disabled = completed || !board.canRedo();
+}
+function refreshAll() {
+  const rows = actionStats.completedRows, cols = actionStats.completedColumns;
+  for (let r = 0; r < puzzle.height; r++) for (let c = 0; c < puzzle.width; c++) view.refreshCell(r, c);
+  lastHint = null; $('board').querySelectorAll('.hinted').forEach(n => n.classList.remove('hinted'));
+  refreshLineMarks();
+  actionStats.completedRows = rows; actionStats.completedColumns = cols; // undo/redo is not solving evidence
+}
+function stepHistory(forward) {
+  if (!(forward ? board.redo() : board.undo())) return false;
+  // Purchased hints are permanent: a history step must never erase one.
+  for (const key of hintedCells) { const [r, c] = key.split(':').map(Number); board.cells[r][c] = CELL.FILLED; }
+  if (!forward) actionStats.undoActions++;
+  save(); refreshAll(); return true;
+}
+function undoMove() { return stepHistory(false); }
+function redoMove() { return stepHistory(true); }
 function hasHintCandidate() { return puzzle.solution.some((row,r)=>row.some((v,c)=>v && board.getState(r,c)!==CELL.FILLED)); }
-applyTheme(readThemePreference());
+const theme = createTheme(storage);
+const applyTheme = theme.apply;
+applyTheme(theme.read());
 document.querySelectorAll('[data-theme-choice]').forEach(button => {
   button.addEventListener('click', () => applyTheme(button.dataset.themeChoice, true));
 });
 $('settingsButton').addEventListener('click', () => openDialog($('settingsDialog')));
 $('settingsButton').addEventListener('click', renderLearningProfile);
+$('settingsButton').addEventListener('click', pauseActiveTimer);
+['settingsDialog', 'aboutDialog'].forEach(id => $(id).addEventListener('close', () => { if (!document.querySelector('dialog[open]')) resumeActiveTimer(); }));
 $('resetLearningButton')?.addEventListener('click', () => {
   if (!window.confirm('Reset only NonoDream’s learning profile? Your current board, completed levels, points and journey will stay. The next puzzles will start adapting from a fresh learner profile.')) return;
   playerModel = { ...createInitialPlayerModel(), lastGridSize: puzzle?.width ?? playerModel.lastGridSize };
@@ -694,28 +519,12 @@ document.querySelectorAll('[data-close-dialog]').forEach(button => {
 document.querySelectorAll('dialog').forEach(dialog => {
   dialog.addEventListener('click', event => {
     if (event.target !== dialog || dialog.id === 'completionDialog') return;
+    const r = dialog.getBoundingClientRect();
+    if (event.clientX >= r.left && event.clientX <= r.right && event.clientY >= r.top && event.clientY <= r.bottom) return;
     closeDialog(dialog);
   });
 });
-async function shareGame() {
-  const shareData = {
-    title: 'NonoDream · PrasannaOne',
-    text: 'A little logic, one square at a time. Play NonoDream.',
-    url: window.location.href
-  };
-  if (typeof navigator.share === 'function') {
-    try { await navigator.share(shareData); return; }
-    catch (error) { if (error?.name === 'AbortError') return; }
-  }
-  try {
-    if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
-    await navigator.clipboard.writeText(shareData.url);
-    announceStatus('Game link copied.');
-  } catch {
-    window.prompt('Copy this link to share the game:', shareData.url);
-  }
-}
-$('shareButton').addEventListener('click', shareGame);
+$('shareButton').addEventListener('click', () => shareLink(announceStatus));
 
 // Optional challenge feedback gives the local adaptive controller a direct
 // human signal. It never blocks Next, changes Bayesian mastery, or leaves the device.
@@ -772,12 +581,20 @@ $('replayLevelButton').addEventListener('click', () => {
   }
 });
 
-document.querySelectorAll('[data-tool]').forEach(btn=>btn.addEventListener('click',()=>{activeTool=btn.dataset.tool;render();}));
-$('undoButton').addEventListener('click',()=>{if(board.undo()){actionStats.undoActions++;save();render();}});
+document.querySelectorAll('[data-tool]').forEach(btn => btn.addEventListener('click', () => {
+  activeTool = btn.dataset.tool;
+  document.querySelectorAll('[data-tool]').forEach(b => {
+    const on = b.dataset.tool === activeTool; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on));
+  });
+}));
+$('undoButton').addEventListener('click', undoMove);
+$('redoButton').addEventListener('click', redoMove);
 $('clearBoardButton').addEventListener('click',()=>{
   if (completed) return;
   if (pointerDown) finishStroke();
+  if (!window.confirm('Restart this level? Revealed hints are kept.')) return;
   if (!board.reset()) return;
+  board.history.length = 0;
   actionStats.restarts++;
   // Restart player marks, but keep cells already revealed by purchased hints.
   for (const key of hintedCells) {
@@ -798,7 +615,9 @@ $('hintButton').addEventListener('click',()=>{
     const beforeHintLines = previousCompletedLines;
     progress = purchase.progress; lastHint = revealed; hintedCells.add(`${revealed.row}:${revealed.col}`); save(); render();
     previousCompletedLines = beforeHintLines;
+    const rowsDone = actionStats.completedRows, colsDone = actionStats.completedColumns;
     refreshLineMarks();
+    actionStats.completedRows = rowsDone; actionStats.completedColumns = colsDone;
     announceStatus('Hint revealed.'); checkComplete();
   }
 });

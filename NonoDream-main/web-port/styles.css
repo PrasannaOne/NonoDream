@@ -259,7 +259,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent-strong);
 .learning-reset:active { color: var(--accent-ink); }
 .learning-reset-danger { color: #b34747; }
 .learning-reset-danger:active { color: #8f2424; }
-.reset-section { border-top: 1px solid var(--line); padding-top: 14px; }
+.reset-section { border-top: 1px solid var(--border); padding-top: 14px; }
 .about-link { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 2px 2px; border: 0; border-top: 1px solid var(--border); background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
 .about-link span { display: grid; gap: 4px; }
 .about-link strong { font-size: 12px; font-weight: 720; }
@@ -473,3 +473,55 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent-strong);
 @media (prefers-reduced-motion: reduce) {
   .app-shell, .board-wrap, .board { scroll-behavior: auto; }
 }
+
+
+/* ---- v1.24 sleek pass: flat, quiet, scales from watch-size to desktop ---- */
+:root { --radius: 16px; }
+.icon-button, .clear-board-button, .hint-button, .points-line, .tool-button {
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important;
+}
+.icon-button { background: transparent; border-color: transparent; }
+.brand-heart svg { width: 22px; height: 22px; filter: none; }
+.brand-title { font-weight: 300; letter-spacing: -.05em; }
+.clear-board-button, .hint-button { background: transparent; border-color: var(--border); }
+.points-line { background: transparent; border-color: var(--border); }
+.hint-button { position: relative; }
+.hint-button::after {
+  content: attr(data-cost); position: absolute; right: -3px; bottom: -3px; min-width: 20px; height: 18px; padding: 0 5px;
+  display: grid; place-items: center; border-radius: 9px; background: var(--accent-strong); color: var(--surface);
+  font-size: 10px; font-weight: 700; line-height: 1;
+}
+.hint-button:disabled::after { opacity: .6; }
+.cell.g-r { border-right-color: color-mix(in srgb, var(--grid-strong) 55%, var(--ink)); border-right-width: calc(var(--grid-stroke) * 1.5); }
+.cell.g-b { border-bottom-color: color-mix(in srgb, var(--grid-strong) 55%, var(--ink)); border-bottom-width: calc(var(--grid-stroke) * 1.5); }
+.cell.filled { background: var(--accent-strong); }
+.tool-button { border-radius: 22px; background: var(--surface-soft); border-color: transparent; gap: 2px; align-content: center; }
+.tool-button.active { background: var(--accent); color: var(--accent-ink); }
+.tool-button span { position: static; width: auto; height: auto; margin: 0; clip: auto; overflow: visible; font-size: 11px; font-weight: 600; letter-spacing: .02em; }
+.tool-button svg { width: 34%; height: 34%; }
+@media (orientation: portrait) {
+  .toolbar { min-height: calc(clamp(84px, 13vh, 112px) + env(safe-area-inset-bottom)); flex-basis: calc(clamp(84px, 13vh, 112px) + env(safe-area-inset-bottom)); gap: 14px; }
+  .tool-button { width: min(100%, 120px); max-width: 120px; aspect-ratio: auto; height: clamp(56px, 8.5vh, 72px); }
+}
+@media (orientation: landscape) and (max-height: 560px) { .tool-button span { display: none; } .tool-button svg { width: 50%; height: 50%; } }
+.dialog { padding: 22px 20px 18px; border-radius: 22px; background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.dialog h2 { font-size: 21px; margin: 0 0 16px; }
+.theme-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.theme-choice { min-height: 46px; padding: 8px 9px; grid-template-columns: 20px minmax(0, 1fr); border-radius: 14px; gap: 0 7px; }
+.theme-swatch { width: 20px; height: 20px; grid-row: auto; }
+.theme-choice > span:nth-child(2) { font-size: 11px; }
+.settings-rows { display: grid; border-top: 1px solid var(--border); }
+.row-button { padding: 14px 2px; border: 0; border-bottom: 1px solid var(--border); background: transparent; color: var(--ink); font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
+.settings-reset { display: flex; justify-content: space-between; gap: 12px; padding-top: 6px; }
+.about-dialog a { color: var(--accent-ink); }
+.completion-dialog h2 { font-size: clamp(24px, 6vw, 30px); margin-bottom: 16px; font-weight: 560; }
+.completion-action { min-height: 54px; font-size: 17px; }
+.completion-stat { font-size: 16px; }
+
+.howto { margin: 0 0 12px; padding-left: 18px; color: var(--muted-strong); font-size: 13px; line-height: 1.7; }
+.howto b { color: var(--ink); }
+
+#redoButton { background: var(--surface-soft); }
+.tool-button:disabled { opacity: .4; }
+@media (orientation: portrait) { .toolbar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } }
+@media (orientation: landscape) and (max-height: 560px) { .toolbar { grid-template-rows: repeat(4, minmax(0, 1fr)); } }

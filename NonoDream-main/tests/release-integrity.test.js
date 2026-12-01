@@ -7,7 +7,7 @@ const root = resolve(new URL('..', import.meta.url).pathname);
 
 test('offline app shell includes the new adaptive generator module', async () => {
   const serviceWorker = await readFile(resolve(root, 'service-worker.js'), 'utf8');
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v29/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
   assert.match(serviceWorker, /\.\/web-port\/adaptive-generator\.js/);
   assert.match(serviceWorker, /\.\/web-port\/puzzle-diversity\.js/);
   assert.match(serviceWorker, /\.\/web-port\/clue-diversity\.js/);
@@ -60,7 +60,7 @@ test('every offline app-shell asset exists in the packaged project', async () =>
 test('settings explain the local adaptive profile and expose separate learning-only and full-game resets', async () => {
   const html = await readFile(resolve(root, 'index.html'), 'utf8');
   const app = await readFile(resolve(root, 'web-port/app.js'), 'utf8');
-  assert.match(html, /Your learning journey/);
+  assert.match(html, /Your progress/);
   assert.match(html, /resetLearningButton/);
   assert.match(html, /resetGameButton/);
   assert.match(app, /getGenerationMastery/);
@@ -75,7 +75,7 @@ test('settings explain the local adaptive profile and expose separate learning-o
   assert.match(app, /difficultyFeedback: playerModel\.recentDifficultyFeedback/);
   assert.match(app, /Your board, levels and points were kept/);
   assert.match(app, /A fresh NonoDream journey is ready/);
-  assert.equal((app.match(/puzzlePreloader\.invalidate\(\)/g) || []).length, 4);
+  assert.equal((app.match(/puzzlePreloader\.invalidate\(\)/g) || []).length, 5);
   const learningReset = app.slice(app.indexOf("$('resetLearningButton')"), app.indexOf("$('resetGameButton')"));
   const fullReset = app.slice(app.indexOf("$('resetGameButton')"), app.indexOf("$('aboutButton')"));
   assert.doesNotMatch(learningReset, /loadLevel\(1\)/);
@@ -177,7 +177,7 @@ test('active-time and interaction telemetry are wired into gameplay and persiste
   assert.match(model, /PLAYER_MODEL_SCHEMA = 12/);
   assert.match(model, /correctCrosses/);
   assert.match(model, /correctFills/);
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v29/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
 });
 
 test('v1.4 historical release documentation remains complete', async () => {
@@ -304,7 +304,7 @@ test('v1.10 full-range verification and performance artifacts are packaged', asy
   assert.match(architecture, /126 deterministic (?:cases|generated puzzles)/);
   assert.match(checkmap, /72 adversarial low-budget solver checks/);
   assert.match(handoff, /Current version:\*\* 1\.23\.0/);
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v29/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
   assert.match(oracleTest, /extends exact differential checks through 15x15/);
   assert.match(intelligenceTest, /adversarial low-budget solver profiles/);
   assert.match(oracleBenchmark, /5,000,000/);
@@ -364,7 +364,7 @@ test('v1.13 three-line reasoning, bounded Worker budget and schema migration are
   assert.match(model, /PLAYER_MODEL_SCHEMA = 12/);
   assert.match(model, /'three-line-consistency'/);
   assert.match(app, /maxThreeLineChecks: 0/);
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v29/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
   assert.match(benchmark, /cases: 220/);
   assert.match(report, /220\/220/);
   assert.match(notes, /does not prove solver soundness/);
@@ -412,7 +412,7 @@ test('v1.15 four-line axis diagnostics, column-only proof and budget assurance a
   assert.match(benchmark, /four-line-consistency-v2/);
   assert.match(report, /v1\.15\.0/);
   assert.match(checkmap, /v1\.15\.0 four-line solver assurance/);
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v29/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
   assert.match(packageData.scripts['bench:all'], /bench:four-line/);
 });
 
@@ -449,7 +449,7 @@ test('historical v1.16 five-line fixture, adaptive gate, foreground safety and r
   assert.match(handoff, /v1\.16\.0/);
   assert.match(packageData.scripts['bench:all'], /bench:five-line/);
   assert.ok(packageData.scripts.check.includes("'*.mjs'"));
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v29/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
 });
 
 test('five-line research script and benchmark commands resolve to packaged files', async () => {
@@ -478,7 +478,7 @@ test('v1.17 complementary five-line axis fixture, Worker batch diagnostics and r
   const checkmap = await readFile(resolve(root, 'docs/NONODREAM-CHECKMAP.md'), 'utf8');
   const serviceWorker = await readFile(resolve(root, 'service-worker.js'), 'utf8');
   assert.equal(packageData.version, '1.23.0');
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v29/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
   assert.match(fixture, /fiveLineUnique8x8Row/);
   assert.match(tests, /five-row consistency forces the transposed fixture cells/);
   assert.match(tests, /row-primary five-line proof can solve the transposed fixture/);
@@ -546,7 +546,7 @@ test('v1.18 shared hybrid-domain propagation and complete release documentation 
   assert.match(releaseReport, /179\/179 passed/);
   assert.match(releaseNotes, /row and column candidate domains/i);
   assert.match(handoff, /Current version:\*\* 1\.23\.0/);
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v29/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
 });
 
 
@@ -584,7 +584,7 @@ test('v1.19 grouped-band consistency is wired, evidence-gated and packaged for o
   assert.match(analyser, /groupedBandConsistencyCount/);
   assert.match(model, /'grouped-band-consistency'/);
   assert.match(app, /maxGroupedLineChecks: 0/);
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v29/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
   assert.match(serviceWorker, /\.\/web-port\/line-group-scheduler\.js/);
   assert.match(tests, /11x11 grouped consistency couples 5\+3\+3 bands/);
   assert.match(tests, /15x15 grouped consistency couples 5\+5\+5 bands/);
@@ -632,7 +632,7 @@ test('v1.21 reasoning-trace attribution fixes and deterministic audit are packag
   const releaseNotes = await readFile(resolve(root, 'docs/RELEASE-NOTES-V1.21.0.md'), 'utf8');
   assert.equal(packageData.version, '1.23.0');
   assert.equal(packageData.scripts['bench:trace-audit'], 'node benchmarks/reasoning-trace-audit-v1.21.0.js');
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v29/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
   assert.match(engine, /proofDepth: nestedProofPatternsRejected > 0 \? 2 : 1/);
   assert.match(engine, /nestedLinePatternProbes: nestedLinePatternProbes - nestedProbesAtDomainStart/);
   assert.match(analyser, /human-logic-trace-v14-actual-proof-depth-and-event-work/);
@@ -652,7 +652,7 @@ test('v1.22 generator trace-selection audit remains packaged in the v1.23 runtim
   assert.equal(packageData.version, '1.23.0');
   assert.equal(packageData.scripts['bench:trace-ranking'], 'node benchmarks/generator-trace-ranking-audit-v1.22.0.js');
   assert.match(packageData.scripts['bench:all'], /bench:trace-ranking/);
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v29/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
   assert.match(benchmark, /330/);
   assert.match(report, /14\/20 \(70%\)/);
   assert.match(report, /selected candidate was identical under the legacy and corrected scoring in all 30 batches/);
@@ -670,9 +670,9 @@ test('v1.23 Worker runtime profiling and stale-preload cancellation are packaged
   const preloader = await read('web-port/puzzle-preloader.js');
   const serviceWorker = await read('service-worker.js');
   assert.match(version, /Product version:\*\* 1\.23\.0/);
-  assert.match(version, /shell-v29/);
+  assert.match(version, /shell-v30/);
   assert.match(workerProfile, /node-worker-adapter/);
   assert.match(adapter, /puzzle-worker\.js/);
   assert.match(preloader, /Terminate it immediately/);
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v29/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
 });

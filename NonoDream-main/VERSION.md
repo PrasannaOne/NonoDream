@@ -5,7 +5,7 @@
 - **Package:** `nonodream`
 - **Progress storage key:** `prasannaone.nonodream.progress.v6` (unchanged)
 - **Player-model schema:** 12 (unchanged)
-- **Service-worker shell:** `prasannaone-nonodream-shell-v29`
+- **Service-worker shell:** `prasannaone-nonodream-shell-v30`
 - **Version date:** 2026-11-26
 - **Supported puzzle sizes:** square grids 5×5 through 15×15
 - **Complete archive:** `NonoDream-v1.23.0-Development.zip`

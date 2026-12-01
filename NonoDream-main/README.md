@@ -55,11 +55,6 @@ NonoDream supports square boards from **5×5 through 15×15**. New players begin
 - **Adjusts with care:** after a difficult stretch, the logical challenge can be eased before the board itself is reduced.
 - **Listens to feedback:** after a puzzle, players can optionally choose **Too easy**, **About right** or **Too hard**.
 
-### The learning model
-
-A Bayesian player model updates its estimates as a player completes puzzles. It tracks broad performance evidence and technique-specific readiness estimates, allowing the game to make more informed choices over time.
-
-Those technique estimates are deliberately cautious: they are inferred from the puzzle's validated reasoning path together with accuracy and assistance evidence. They do **not** claim to observe a player's thoughts or prove which technique the player consciously used.
 
 ## Logic before luck
 
@@ -111,7 +106,7 @@ This release does not add a solver technique or change candidate ranking, progre
 
 ## Verification and engineering notes
 
-The project includes automated regression tests, known-solution reasoning checks, independent uniqueness checks and targeted fixtures for advanced solver stages. These provide finite engineering evidence, not a formal proof that every possible puzzle or execution path is correct.
+The independent oracle check covers 126 deterministic generated puzzles across every supported size (5×5 to 15×15). The project also includes automated regression tests, known-solution reasoning checks, independent uniqueness checks and targeted fixtures for advanced solver stages. These provide finite engineering evidence, not a formal proof that every possible puzzle or execution path is correct.
 
 Human difficulty calibration remains a separate question: engine traces and candidate percentiles are not substitutes for real-player testing. The repository includes a playtest protocol, but no completed human-calibration study is claimed here.
 
