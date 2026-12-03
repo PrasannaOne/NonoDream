@@ -3,11 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f7f4fb">
-  <meta name="description" content="An adaptive Nonogram journey that learns from how you solve, by PrasannaOne.">
+  <meta name="theme-color" content="#28146f">
+  <meta name="description" content="A puzzle that learns.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NonoDream">
+  <meta property="og:description" content="A puzzle that learns.">
+  <meta property="og:url" content="https://prasannaone.github.io/NonoDream/">
+  <meta property="og:image" content="https://prasannaone.github.io/NonoDream/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NonoDream, a dreamy purple Nonogram puzzle experience">
+  <meta property="og:image:type" content="image/png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NonoDream">
+  <meta name="twitter:description" content="A puzzle that learns.">
+  <meta name="twitter:image" content="https://prasannaone.github.io/NonoDream/og-image.png">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/nonodream-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/nonodream-192.png">
-  <link rel="apple-touch-icon" href="icons/nonodream-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/nonodream-180.png">
+  <link rel="preload" as="image" href="og-image.png">
   <title>NonoDream</title>
   <link rel="stylesheet" href="web-port/styles.css">
 </head>
@@ -73,6 +88,16 @@
         <button class="theme-choice" type="button" data-theme-choice="amoled" aria-pressed="false"><span class="theme-swatch swatch-amoled"></span><span>AMOLED</span></button>
       </div>
     </section>
+    <section class="settings-section difficulty-feedback-settings" aria-labelledby="difficultyFeedbackTitle">
+      <div class="section-heading"><h3 id="difficultyFeedbackTitle">Challenge feedback</h3><span>Optional</span></div>
+      <p class="learning-overview">Help tune the next puzzles whenever you feel like it.</p>
+      <div class="difficulty-feedback-options" role="group" aria-label="Rate the last completed puzzle's difficulty">
+        <button type="button" data-difficulty-rating="too-easy" aria-pressed="false" disabled>Too easy</button>
+        <button type="button" data-difficulty-rating="about-right" aria-pressed="false" disabled>Just right</button>
+        <button type="button" data-difficulty-rating="too-hard" aria-pressed="false" disabled>Too hard</button>
+      </div>
+      <p class="difficulty-feedback-status" id="difficultyFeedbackStatus" aria-live="polite">Only when you choose. NonoDream learns from play automatically.</p>
+    </section>
     <section class="settings-section learning-section" aria-labelledby="learningTitle">
       <div class="section-heading"><h3 id="learningTitle">Your progress</h3><span>Stays on this device</span></div>
       <p class="learning-overview" id="learningOverview">NonoDream is just getting to know your solving style.</p>
@@ -99,6 +124,7 @@
       <span>Explore the GitHub repository</span>
       <svg class="external-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
     </a>
+    <a class="repository-link support-link" href="https://ko-fi.com/prasannaone" target="_blank" rel="noopener noreferrer" aria-label="Support NonoDream on Ko-fi"><span>♡</span><span>Support NonoDream</span></a>
     <p class="dialog-note">No account, no ads, and no gameplay uploaded.</p>
   </dialog>
 
@@ -109,27 +135,9 @@
       <p class="completion-stat">Time taken: <strong id="completionTime">00m 00s</strong></p>
       <p class="completion-stat">Points earned: <strong id="completionPoints">0</strong></p>
     </div>
-    <section class="difficulty-feedback" aria-labelledby="difficultyFeedbackTitle">
-      <h3 id="difficultyFeedbackTitle">How did that feel?</h3>
-      <div class="difficulty-feedback-options" role="group" aria-label="Rate this puzzle's difficulty">
-        <button type="button" data-difficulty-rating="too-easy" aria-pressed="false">Too easy</button>
-        <button type="button" data-difficulty-rating="about-right" aria-pressed="false">About right</button>
-        <button type="button" data-difficulty-rating="too-hard" aria-pressed="false">Too hard</button>
-      </div>
-      <p class="difficulty-feedback-status" id="difficultyFeedbackStatus" aria-live="polite">Optional. Your rating helps tune future puzzles.</p>
-    </section>
     <div class="completion-actions">
       <button class="completion-action completion-next" id="nextLevelButton" type="button" autofocus>Next</button>
       <button class="completion-action completion-replay" id="replayLevelButton" type="button">Replay</button>
-      <a class="completion-action completion-kofi" id="completionKofi" hidden href="https://ko-fi.com/prasannaone" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee on Ko-fi">
-        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <path d="M5 10.5h19v10a6 6 0 0 1-6 6h-7a6 6 0 0 1-6-6v-10Z" fill="currentColor"/>
-          <path d="M24 13h2.2a3.8 3.8 0 0 1 0 7.6H24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M14.5 19.5 10.8 16a2.3 2.3 0 0 1 3.2-3.3l.5.5.5-.5a2.3 2.3 0 0 1 3.2 3.3l-3.7 3.5Z" fill="currentColor"/>
-          <path d="M8 29h17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-        </svg>
-        <span>Buy me a coffee</span>
-      </a>
     </div>
   </dialog>
 

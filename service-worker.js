@@ -1,11 +1,14 @@
-const CACHE_NAME = 'prasannaone-nonodream-shell-v34';
+const CACHE_NAME = 'prasannaone-nonodream-shell-v36';
 const APP_BASE = new URL('./', self.location.href);
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './og-image.png',
   './icons/nonodream-192.png',
   './icons/nonodream-512.png',
+  './icons/nonodream-180.png',
+  './icons/nonodream-32.png',
   './web-port/styles.css',
   './web-port/app.js',
   './web-port/bayesian-player-model.js',

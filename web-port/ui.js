@@ -38,7 +38,7 @@ export function closeDialog(dialog) {
 }
 
 export async function shareGame(announce) {
-  const shareData = { title: 'NonoDream', text: 'A little logic, one square at a time. Play NonoDream.', url: window.location.href };
+  const shareData = { title: 'NonoDream', text: 'A puzzle that learns. Play NonoDream.', url: window.location.href };
   if (typeof navigator.share === 'function') {
     try { await navigator.share(shareData); return; }
     catch (error) { if (error?.name === 'AbortError') return; }

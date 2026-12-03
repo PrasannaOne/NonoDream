@@ -1,14 +1,22 @@
+## v1.24.3 release summary
+
+- Removed the per-puzzle difficulty question from completion. Optional feedback is available in Settings for the most recently completed puzzle.
+- Removed recurring Ko-fi completion prompts; a discreet Support link remains in About.
+- Replaced the earlier placeholder icon with the purple NonoDream nonogram-grid identity across PWA, browser-tab and Apple touch assets.
+- Rebuilt the 1200×630 Open Graph/Twitter share preview using the matching branded artwork and displayed it in the README.
+- Updated the offline shell to v36; progress key v6 and player-model schema 12 remain unchanged.
+
 # NonoDream version marker
 
-- **Product version:** 1.24.2
-- **Release name:** Minimal Action Dock
+- **Product version:** 1.24.3
+- **Release name:** Quiet Completion & Share Identity
 - **Package:** `nonodream`
 - **Progress storage key:** `prasannaone.nonodream.progress.v6` (unchanged)
 - **Player-model schema:** 12 (unchanged)
-- **Service-worker shell:** `prasannaone-nonodream-shell-v34`
+- **Service-worker shell:** `prasannaone-nonodream-shell-v36`
 - **Version date:** 2026-12-03
 - **Supported puzzle sizes:** square grids 5×5 through 15×15
-- **Complete archive:** `NonoDream-v1.24.2-Development.zip`
+- **Complete archive:** `NonoDream-v1.24.3-Development.zip`
 - **Archive SHA-256:** recorded in the sidecar `.sha256` file
 
 ## v1.24.2 patch addendum · Reference Control Polish

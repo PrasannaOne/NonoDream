@@ -1,10 +1,17 @@
+## v1.24.3 UX changes
+
+- Completion no longer asks for difficulty feedback after every puzzle. Optional feedback is in Settings and applies to the most recently completed puzzle.
+- Recurring Ko-fi prompts removed; a discreet Support link remains in About.
+- New NonoDream-specific puzzle-mark app icon and 1200×630 share preview metadata.
+- Offline shell v35.
+
 # NonoDream · next development handoff
 
-**Current version:** 1.24.2  
-**Release:** Minimal Action Dock  
+**Current version:** 1.24.3  
+**Release:** Quiet Completion & Share Identity  
 **Progress key:** `prasannaone.nonodream.progress.v6`  
 **Player-model schema:** 12  
-**Service-worker shell:** `prasannaone-nonodream-shell-v33`
+**Service-worker shell:** `prasannaone-nonodream-shell-v35`
 
 ## v1.24.2 completed work
 

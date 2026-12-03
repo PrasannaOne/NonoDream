@@ -12,7 +12,7 @@ import { getCellCoordinatesAtPoint, createAxisLockedStroke, getAxisLockedCell } 
 import { getKeyboardCellTarget } from './keyboard-input.js';
 import { createSafeStorage } from './storage.js';
 import { calculateBoardLayout } from './layout.js';
-import { formatElapsedTime, restoreLevelStartTime, restoreActiveElapsedMs, shouldShowKofiPrompt } from './completion.js';
+import { formatElapsedTime, restoreLevelStartTime, restoreActiveElapsedMs } from './completion.js';
 import { createActiveTimer } from './active-timer.js';
 import { ensureJourneySeed } from './journey.js';
 import { createActionStats } from './action-stats.js';
@@ -39,7 +39,7 @@ let progress = gameState.profiles[activeMode];
 let puzzle, board, activeTool = TOOL.FILL, pointerDown = false, activePointerId = null, completed = false;
 let lastHint = null, hintedCells = new Set(), storageWarning = false, activeAxisStroke = null;
 let levelStartedAtMs = Date.now(), completedLevelNumber = null, activePuzzleSeed = null;
-let activeUsesLegacyGenerator = false, completedPuzzleForReplay = null;
+let activeUsesLegacyGenerator = false, completedPuzzleForReplay = null, lastCompletedForFeedback = null;
 let previousCompletedLines = { rows: [], columns: [] };
 let preloadScheduleToken = 0, plannedAdaptiveSelection = null;
 
@@ -413,10 +413,14 @@ function checkComplete() {
   $('completionTitle').textContent = `Level ${finishedLevel} accomplished!`;
   $('completionTime').textContent = formatElapsedTime(elapsedMs);
   $('completionPoints').textContent = String(pointsEarned);
-  const priorRating = playerModel.recentDifficultyFeedback.find(item =>
-    item.level === finishedLevel && item.fingerprint === puzzle.fingerprint)?.rating || null;
-  renderDifficultyFeedback(priorRating);
-  $('completionKofi').hidden = !(firstTimeCompletingLevel && shouldShowKofiPrompt(finishedLevel, progress.journeySeed));
+  lastCompletedForFeedback = {
+    level: finishedLevel,
+    fingerprint: puzzle.fingerprint,
+    gridSize: puzzle.width,
+    difficultyScore: puzzleAnalysis?.score ?? null
+  };
+  renderDifficultyFeedback(playerModel.recentDifficultyFeedback.find(item =>
+    item.level === finishedLevel && item.fingerprint === puzzle.fingerprint)?.rating || null);
   announceStatus(`Level ${finishedLevel} complete. Time ${formatElapsedTime(elapsedMs)}. ${pointsEarned} points earned.`);
   $('clearBoardButton').disabled = true;
   $('hintButton').disabled = true;
@@ -443,6 +447,7 @@ document.querySelectorAll('[data-theme-choice]').forEach(button => {
 });
 $('settingsButton').addEventListener('click', () => openDialog($('settingsDialog')));
 $('settingsButton').addEventListener('click', renderLearningProfile);
+$('settingsButton').addEventListener('click', () => renderDifficultyFeedback(playerModel.recentDifficultyFeedback.at(-1)?.rating || null));
 $('settingsButton').addEventListener('click', pauseActiveTimer);
 ['settingsDialog', 'aboutDialog'].forEach(id => $(id).addEventListener('close', () => { if (!document.querySelector('dialog[open]')) resumeActiveTimer(); }));
 $('resetLearningButton')?.addEventListener('click', () => {
@@ -497,20 +502,20 @@ $('shareButton').addEventListener('click', () => shareLink(announceStatus));
 function renderDifficultyFeedback(selectedRating = null) {
   document.querySelectorAll('[data-difficulty-rating]').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.difficultyRating === selectedRating));
+    button.disabled = !lastCompletedForFeedback;
   });
-  $('difficultyFeedbackStatus').textContent = selectedRating
-    ? 'Thanks. Future puzzles will use this feedback.'
-    : 'Optional. Your rating helps tune future puzzles.';
+  $('difficultyFeedbackStatus').textContent = !lastCompletedForFeedback
+    ? 'Complete a puzzle first. Feedback stays optional.'
+    : selectedRating
+      ? 'Thanks. Future puzzles will use this feedback.'
+      : 'Only when you choose. NonoDream learns from play automatically.';
 }
 document.querySelectorAll('[data-difficulty-rating]').forEach(button => {
   button.addEventListener('click', () => {
-    if (!completed || !completedPuzzleForReplay || !puzzle?.fingerprint) return;
+    if (!lastCompletedForFeedback) return;
     const rating = button.dataset.difficultyRating;
     playerModel = recordDifficultyFeedback(playerModel, rating, {
-      level: completedLevelNumber,
-      fingerprint: puzzle.fingerprint,
-      gridSize: puzzle.width,
-      difficultyScore: puzzleAnalysis?.score ?? null
+      ...lastCompletedForFeedback
     });
     savePlayerModel();
     renderDifficultyFeedback(rating);

@@ -9,7 +9,7 @@
 **[Play NonoDream](https://prasannaone.github.io/NonoDream/)** · **[Source repository](https://github.com/PrasannaOne/NonoDream)**
 
 <p>
-  <img src="https://img.shields.io/badge/Release-v1.24.2-8b72d6?style=flat-square" alt="Version 1.24.2" />
+  <img src="https://img.shields.io/badge/Release-v1.24.3-8b72d6?style=flat-square" alt="Version 1.24.3" />
   <img src="https://img.shields.io/badge/Boards-5x5_to_15x15-0ea5e9?style=flat-square" alt="5 by 5 to 15 by 15 boards" />
   <img src="https://img.shields.io/badge/Platform-Mobile_%26_Desktop-16a085?style=flat-square" alt="Mobile and desktop" />
   <img src="https://img.shields.io/badge/Offline--first-PWA-64748b?style=flat-square" alt="Offline first Progressive Web App" />
@@ -21,6 +21,10 @@
 
 *An adaptive Nonogram that learns from how you solve.*
 
+<img src="og-image.png" alt="NonoDream social share preview card" width="100%" />
+
+<sub>App icon and share preview artwork</sub>
+
 </div>
 
 ---
@@ -31,7 +35,7 @@ NonoDream is a browser-based **Nonogram logic puzzle** built around one idea: th
 
 Read the clues beside each row and above each column. Fill the cells that belong, cross the cells that do not, and reveal the completed pattern. The puzzles are conventional abstract logic grids, not photographs or imported artwork.
 
-There is no account to create and no questionnaire asking you to rate your own ability. Start playing, and NonoDream gradually builds a private picture of your solving style.
+There is no account to create and no difficulty question interrupting each puzzle. Start playing, and NonoDream gradually builds a private picture of your solving style. Optional challenge feedback is tucked into Settings for players who want to give it.
 
 ## Play
 
@@ -39,8 +43,6 @@ There is no account to create and no questionnaire asking you to rate your own a
 |---|---|
 | **Fill** | Mark a cell as filled |
 | **Cross** | Mark a cell as empty |
-| **Undo** | Reverse your last move |
-| **Redo** | Restore a move you just undid |
 | **Hint** | Ask for help when you need it |
 | **Complete** | Solve the row and column clues to finish the puzzle |
 
@@ -91,15 +93,15 @@ Generation is prepared ahead in a dedicated Worker where possible. The active ga
 
 For the most reliable offline experience, open the game once while online so the app shell and resources can be cached. Offline availability can depend on which resources have already been requested and cached.
 
-## Current release · v1.24.2
+## Current release · v1.24.3
 
-**Minimal Action Dock** · 3 December 2026
+**Quiet Completion & Share Identity** · 3 December 2026
 
-This release simplifies the gameplay dock to two essential controls: Fill and Cross. Undo and Redo have been removed from the interface, keyboard shortcuts, board model and learning signals. The board no longer stores move-history stacks. The v1.24.1 header layout, v1.24.0 clue spacing and grid-divider fixes are retained.
+This release removes the difficulty question from every completion screen. Players can still leave optional challenge feedback from Settings, whenever they choose. NonoDream continues learning from gameplay automatically. Recurring Ko-fi prompts are gone; a quiet Support link remains in About.
 
-The puzzle engine, adaptive progression, progress key and player-model schema are unchanged. Existing saves remain readable; obsolete undo counters are discarded during normalisation. The offline shell cache advances to v33 so installed copies receive the updated interface.
+The app now has a dedicated purple nonogram app icon and a matching 1200×630 social preview card, shown above, with Open Graph and Twitter metadata. The same artwork is packaged for PWA installation, browser tabs and Apple touch icons. The two-control Fill/Cross dock, original Nonogram-inspired visual language, puzzle engine, adaptive progression, progress key and player-model schema are retained. The offline shell cache advances to v35.
 
-[Read the v1.24.2 release notes](docs/RELEASE-NOTES-V1.24.2.md) · [Previous v1.24.1 release notes](docs/RELEASE-NOTES-V1.24.1.md) · [Version marker](VERSION.md)
+[Read the v1.24.3 release notes](docs/RELEASE-NOTES-V1.24.3.md) · [Previous v1.24.1 release notes](docs/RELEASE-NOTES-V1.24.1.md) · [Version marker](VERSION.md)
 
 ## Verification and engineering notes
 
@@ -132,7 +134,9 @@ npm run bench:worker-profile
 
 | Path | Purpose |
 |---|---|
-| `index.html` | App shell and game interface |
+| `index.html` | App shell, game interface and social metadata |
+| `icons/` | PWA, browser-tab and Apple touch icons |
+| `og-image.png` | 1200×630 social share preview card |
 | `web-port/app.js` | Game lifecycle, input and interface behaviour |
 | `web-port/puzzle-engine.js` | Core Nonogram puzzle and solving logic |
 | `web-port/bayesian-player-model.js` | Local Bayesian learning model |
@@ -154,7 +158,7 @@ npm run bench:worker-profile
 - [Human playtest protocol](docs/HUMAN-PLAYTEST-PROTOCOL.md): proposed privacy-preserving approach to real-player calibration.
 - [Version marker](VERSION.md): release version, storage schema and service-worker shell.
 - [Changelog](CHANGELOG.md): historical release changes.
-- [v1.24.2 release notes](docs/RELEASE-NOTES-V1.24.2.md): two-control action dock and removal of move-history logic.
+- [v1.24.3 release notes](docs/RELEASE-NOTES-V1.24.3.md): two-control action dock and removal of move-history logic.
 - [v1.24.1 release notes](docs/RELEASE-NOTES-V1.24.1.md): Nonogram-style visual harmony and four-control action dock.
 - [v1.24.0 release notes](docs/RELEASE-NOTES-V1.24.0.md): mobile board clarity and responsive touch-control changes.
 - [v1.23.0 Worker profile](benchmarks/NODE-WORKER-RUNTIME-PROFILE-V1.23.0.md): methodology, measurements and limitations.

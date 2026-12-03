@@ -1,3 +1,11 @@
+## 1.24.3 · Quiet Completion & Share Identity · 2026-12-03
+
+- Removed difficulty-rating prompts from every completion screen; optional feedback is now tucked into Settings and only applies to the most recently completed puzzle.
+- Removed recurring Ko-fi completion prompts. Added a quiet Support link in About.
+- Introduced a distinct NonoDream 5×5 puzzle-mark app icon.
+- Added minimal Open Graph and Twitter large-image metadata with a 1200×630 share card.
+- Bumped the offline app-shell cache from v34 to v35.
+
 ## 1.24.2 patch · Reference Control Polish · 2026-12-03
 
 - Matched the restart icon and button treatment to the original Nonogram UI.
