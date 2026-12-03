@@ -69,7 +69,6 @@ export function normalizePlayerModel(input) {
         hints: Number.isSafeInteger(item.hints) && item.hints >= 0 ? Math.min(item.hints, 1_000_000) : 0,
         mistakes: Number.isSafeInteger(item.mistakes) && item.mistakes >= 0 ? Math.min(item.mistakes, 1_000_000) : 0,
         actions: Number.isSafeInteger(item.actions) && item.actions >= 0 ? Math.min(item.actions, 1_000_000) : 0,
-        undoActions: Number.isSafeInteger(item.undoActions) && item.undoActions >= 0 ? Math.min(item.undoActions, 1_000_000) : 0,
         fillActions: Number.isSafeInteger(item.fillActions) && item.fillActions >= 0 ? Math.min(item.fillActions, 1_000_000) : 0,
         crossActions: Number.isSafeInteger(item.crossActions) && item.crossActions >= 0 ? Math.min(item.crossActions, 1_000_000) : 0,
         correctFills: Number.isSafeInteger(item.correctFills) && item.correctFills >= 0 ? Math.min(item.correctFills, 1_000_000) : 0,
@@ -186,7 +185,6 @@ export function calculateOutcomeEvidence(outcome = {}) {
   const hints = Number.isFinite(outcome.hints) ? Math.max(0, outcome.hints) : 0;
   const mistakes = Number.isFinite(outcome.mistakes) ? Math.max(0, outcome.mistakes) : 0;
   const actions = Number.isFinite(outcome.actions) ? Math.max(0, outcome.actions) : 0;
-  const undoActions = Number.isFinite(outcome.undoActions) ? Math.max(0, outcome.undoActions) : 0;
   const fillActions = Number.isFinite(outcome.fillActions) ? Math.max(0, outcome.fillActions) : 0;
   const crossActions = Number.isFinite(outcome.crossActions) ? Math.max(0, outcome.crossActions) : 0;
   const correctFills = Number.isFinite(outcome.correctFills) ? Math.max(0, outcome.correctFills) : 0;
@@ -198,25 +196,19 @@ export function calculateOutcomeEvidence(outcome = {}) {
   const restarts = Number.isFinite(outcome.restarts) ? Math.max(0, outcome.restarts) : 0;
   const area = gridSize * gridSize;
 
-  // Compare assistance by board-area density, mistakes by action rate and
-  // undo use by action rate. This avoids treating a 15x15 puzzle as harder
-  // merely because it naturally contains more cells than a 5x5 puzzle.
+  // Compare assistance by board-area density and mistakes by action rate.
   const hintPressure = Math.min(0.55, hints * 0.16 * (25 / area));
   const mistakeRate = actions > 0 ? mistakes / actions : 0;
   const mistakePressure = Math.min(0.55, mistakeRate * 0.75);
-  const undoRate = actions > 0 ? undoActions / actions : 0;
-  const undoPressure = Math.min(0.10, undoRate * 0.10);
   const restartPressure = Math.min(0.25, restarts * 0.08);
-  const evidence = clamp(1 - hintPressure - mistakePressure - undoPressure - restartPressure, 0.1, 1);
+  const evidence = clamp(1 - hintPressure - mistakePressure - restartPressure, 0.1, 1);
 
   return Object.freeze({
     evidence: Number(evidence.toFixed(4)),
     hintPressure: Number(hintPressure.toFixed(4)),
     mistakePressure: Number(mistakePressure.toFixed(4)),
-    undoPressure: Number(undoPressure.toFixed(4)),
     restartPressure: Number(restartPressure.toFixed(4)),
     mistakeRate: Number(mistakeRate.toFixed(4)),
-    undoRate: Number(undoRate.toFixed(4)),
     fillActions, crossActions,
     correctFills, incorrectFills, correctCrosses, incorrectCrosses,
     fillAccuracy: fillActions > 0 ? Number((correctFills / fillActions).toFixed(4)) : null,
@@ -241,7 +233,6 @@ export function recordPuzzleOutcome(model, outcome = {}) {
   const hints = Number.isFinite(outcome.hints) ? Math.max(0, Math.floor(outcome.hints)) : 0;
   const mistakes = Number.isFinite(outcome.mistakes) ? Math.max(0, Math.floor(outcome.mistakes)) : 0;
   const actions = Number.isFinite(outcome.actions) ? Math.max(0, Math.floor(outcome.actions)) : 0;
-  const undoActions = Number.isFinite(outcome.undoActions) ? Math.max(0, Math.floor(outcome.undoActions)) : 0;
   const fillActions = Number.isFinite(outcome.fillActions) ? Math.max(0, Math.floor(outcome.fillActions)) : 0;
   const crossActions = Number.isFinite(outcome.crossActions) ? Math.max(0, Math.floor(outcome.crossActions)) : 0;
   const correctFills = Number.isFinite(outcome.correctFills) ? Math.max(0, Math.floor(outcome.correctFills)) : 0;
@@ -289,7 +280,6 @@ export function recordPuzzleOutcome(model, outcome = {}) {
       hints,
       mistakes,
       actions,
-      undoActions,
       fillActions, crossActions, correctFills, incorrectFills, correctCrosses, incorrectCrosses,
       completedRows, completedColumns,
       restarts,

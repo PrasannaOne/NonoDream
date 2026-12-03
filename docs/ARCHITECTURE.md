@@ -1,10 +1,10 @@
-# NonoDream architecture · v1.24.1 · Visual Harmony & Action Dock
+# NonoDream architecture · v1.24.2 · Minimal Action Dock
 
 ## Product behaviour
 
 NonoDream is one adaptive, offline-first Nonogram journey. A new journey starts immediately on a neutral 7×7 board. There is no onboarding, self-classification or starting-size choice; observed play drives adaptation from the first completed puzzle. Supported square grids run through 15×15. It does not offer manual Easy / Normal / Hard selection. Bayesian mastery, technique readiness, recent outcomes, foreground pace, explicit challenge ratings and a preferred-grid signal guide adaptive progression. Strong accurate fast players can skip several grid sizes; careful accurate players advance steadily.
 
-The player sees only the conventional Nonogram interface: a grid plus row and column number clues. The project does not need photo imports, artwork, object recognition or semantic picture analysis. The final filled-cell grid is the puzzle solution, as in a standard Nonogram.
+The player sees only the conventional Nonogram interface: a grid plus row and column number clues. The action dock contains Fill and Cross only; there are no undo/redo controls, keyboard shortcuts or board move-history stacks. The project does not need photo imports, artwork, object recognition or semantic picture analysis. The final filled-cell grid is the puzzle solution, as in a standard Nonogram.
 
 ## Generation and validation
 

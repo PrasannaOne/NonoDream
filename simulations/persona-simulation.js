@@ -50,7 +50,6 @@ for (const persona of personas) {
       incorrectFills,
       correctCrosses: crossActions - incorrectCrosses,
       incorrectCrosses,
-      undoActions: persona.undoActions ?? Math.max(0, Math.round(persona.mistakes * 0.25)),
       restarts: persona.restarts,
       elapsedMs: Math.round((size * size) * persona.msPerCell),
       techniqueExposure: persona.techniques,

@@ -11,7 +11,6 @@ function cleanOutcome(model, gridSize, elapsedMs) {
     hints: 0,
     mistakes: 0,
     actions: gridSize * gridSize,
-    undoActions: 0,
     fillActions: Math.ceil(gridSize * gridSize / 2),
     crossActions: Math.floor(gridSize * gridSize / 2),
     correctFills: Math.ceil(gridSize * gridSize / 2),
@@ -62,7 +61,7 @@ test('fast but inaccurate play does not unlock the fast lane', () => {
   let model = createInitialPlayerModel();
   model = recordPuzzleOutcome(model, {
     completed: true, gridSize: 5, elapsedMs: 10_000, hints: 2,
-    mistakes: 8, actions: 25, undoActions: 3, restarts: 1
+    mistakes: 8, actions: 25, restarts: 1
   });
   const decision = selectAdaptiveGridSize(model, { previousSize: 5 });
   assert.ok(decision.gridSize <= 6);
@@ -72,7 +71,7 @@ test('multi-size fast lane requires measured fill and cross accuracy, not speed 
   let model = createInitialPlayerModel();
   model = recordPuzzleOutcome(model, {
     completed: true, gridSize: 5, elapsedMs: 25_000,
-    hints: 0, mistakes: 1, actions: 25, undoActions: 0, restarts: 0,
+    hints: 0, mistakes: 1, actions: 25, restarts: 0,
     fillActions: 20, crossActions: 5,
     correctFills: 8, incorrectFills: 12,
     correctCrosses: 3, incorrectCrosses: 2,
@@ -92,7 +91,7 @@ test('legacy fast outcomes without fill/cross accuracy remain on steady progress
   let model = createInitialPlayerModel();
   model = recordPuzzleOutcome(model, {
     completed: true, gridSize: 5, elapsedMs: 25_000,
-    hints: 0, mistakes: 0, actions: 25, undoActions: 0, restarts: 0
+    hints: 0, mistakes: 0, actions: 25, restarts: 0
   });
   const profile = getProgressionProfile(model);
   const decision = selectAdaptiveGridSize(model, { previousSize: 5 });
@@ -147,8 +146,7 @@ test('repeated difficult outcomes hold grid size instead of bouncing players bac
   for (const gridSize of [5, 6]) {
     model = recordPuzzleOutcome(model, {
       completed: true, gridSize, elapsedMs: 240_000, hints: 3,
-      mistakes: 8, actions: gridSize * gridSize + 8,
-      undoActions: 3, restarts: 1,
+      mistakes: 8, actions: gridSize * gridSize + 8, restarts: 1,
       fillActions: 12, crossActions: 10,
       correctFills: 8, incorrectFills: 4,
       correctCrosses: 7, incorrectCrosses: 3,
@@ -167,7 +165,7 @@ test('a struggling player graduates one grid size after three completed boards a
   for (let index = 0; index < 3; index++) {
     model = recordPuzzleOutcome(model, {
       completed: true, gridSize: 6, elapsedMs: 240_000, hints: 5,
-      mistakes: 16, actions: 44, undoActions: 0, restarts: 0,
+      mistakes: 16, actions: 44, restarts: 0,
       fillActions: 22, crossActions: 22,
       correctFills: 14, incorrectFills: 8,
       correctCrosses: 14, incorrectCrosses: 8,

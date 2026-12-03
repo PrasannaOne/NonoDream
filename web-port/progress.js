@@ -69,7 +69,7 @@ function normalizePuzzleSnapshot(snapshot, highestUnlockedLevel) {
   const fingerprint = typeof snapshot.fingerprint === 'string' && /^[a-f0-9]{16}$/i.test(snapshot.fingerprint)
     ? snapshot.fingerprint.toLowerCase() : null;
   const rawStats = snapshot.actionStats && typeof snapshot.actionStats === 'object' ? snapshot.actionStats : {};
-  const actionStats = Object.fromEntries(['actions', 'mistakes', 'undoActions', 'restarts', 'fillActions', 'crossActions', 'eraseActions', 'correctFills', 'incorrectFills', 'correctCrosses', 'incorrectCrosses', 'completedRows', 'completedColumns'].map(key => [
+  const actionStats = Object.fromEntries(['actions', 'mistakes', 'restarts', 'fillActions', 'crossActions', 'eraseActions', 'correctFills', 'incorrectFills', 'correctCrosses', 'incorrectCrosses', 'completedRows', 'completedColumns'].map(key => [
     key, Number.isSafeInteger(rawStats[key]) && rawStats[key] >= 0 ? Math.min(rawStats[key], 1_000_000) : 0
   ]));
   return { level, seed: typeof seed === 'number' ? seed >>> 0 : seed, width, height, board: board.map(row => row.slice()), hintedCells, startedAtMs, activeElapsedMs, attempts, fingerprint, legacy: typeof snapshot.legacy === 'boolean' ? snapshot.legacy : null, actionStats };

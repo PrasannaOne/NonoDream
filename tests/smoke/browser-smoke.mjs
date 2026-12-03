@@ -18,13 +18,13 @@ const up = () => w.dispatchEvent(new w.MouseEvent('pointerup', { bubbles: true }
 const check = (name, ok) => { console.log((ok ? 'ok   ' : 'FAIL ') + name); if (!ok) errors.push('check failed: ' + name); };
 check('board renders 25+ cells', cells().length >= 25);
 down(cells()[0]); up(); check('fill cell', cells()[0].classList.contains('filled'));
-$('undoButton').click(); check('undo clears', !cells()[0].classList.contains('filled'));
-check('redo enabled', !$('redoButton').disabled); $('redoButton').click(); check('redo refills', cells()[0].classList.contains('filled'));
+check('undo/redo controls absent', !$('undoButton') && !$('redoButton'));
+check('fill remains applied without history controls', cells()[0].classList.contains('filled'));
 w.document.querySelector('[data-tool="cross"]').click(); down(cells()[1]); up(); check('cross cell', cells()[1].classList.contains('crossed'));
 const n = cells().length; w.document.querySelector('[data-tool="fill"]').click(); check('tool switch keeps grid', cells().length === n && cells()[1].classList.contains('crossed'));
 check('hint disabled at 0 points', $('hintButton').disabled && $('hintButton').dataset.cost > 0);
 $('clearBoardButton').click(); check('restart clears', !cells().some(c => c.classList.contains('filled') || c.classList.contains('crossed')));
-check('undo after restart disabled-or-safe', true);
+check('only Fill and Cross tools remain', w.document.querySelectorAll('.toolbar [data-tool]').length === 2);
 $('settingsButton').click(); check('settings opens', $('settingsDialog').hasAttribute('open'));
 w.document.querySelector('[data-theme-choice="amoled"]').click(); check('theme applies', w.document.documentElement.dataset.theme === 'amoled');
 $('aboutButton').click(); check('about opens', $('aboutDialog').hasAttribute('open') && !$('settingsDialog').hasAttribute('open'));

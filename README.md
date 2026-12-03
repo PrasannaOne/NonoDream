@@ -9,7 +9,7 @@
 **[Play NonoDream](https://prasannaone.github.io/NonoDream/)** · **[Source repository](https://github.com/PrasannaOne/NonoDream)**
 
 <p>
-  <img src="https://img.shields.io/badge/Release-v1.24.1-8b72d6?style=flat-square" alt="Version 1.24.1" />
+  <img src="https://img.shields.io/badge/Release-v1.24.2-8b72d6?style=flat-square" alt="Version 1.24.2" />
   <img src="https://img.shields.io/badge/Boards-5x5_to_15x15-0ea5e9?style=flat-square" alt="5 by 5 to 15 by 15 boards" />
   <img src="https://img.shields.io/badge/Platform-Mobile_%26_Desktop-16a085?style=flat-square" alt="Mobile and desktop" />
   <img src="https://img.shields.io/badge/Offline--first-PWA-64748b?style=flat-square" alt="Offline first Progressive Web App" />
@@ -50,7 +50,7 @@ The interface is designed for touch screens as well as desktop browsers. Open th
 
 NonoDream supports square boards from **5×5 through 15×15**. New players begin directly at 7×7. From there, the game responds to observed play rather than asking players to choose an ability level.
 
-- **Learns from play:** active solving time, fills and crosses, accuracy, hint use, undo and restart behaviour, completed lines and other gameplay evidence contribute to the local player model.
+- **Learns from play:** active solving time, fills and crosses, accuracy, hint use, restart behaviour, completed lines and other gameplay evidence contribute to the local player model.
 - **Adapts the challenge:** fast, accurate solving can lead to larger boards; careful play can progress steadily. Taking longer is not treated as a penalty.
 - **Separates size from difficulty:** a familiar 15×15 can be easier than a demanding 10×10. Grid size is not used as a shortcut for deciding how challenging a puzzle should be.
 - **Adjusts with care:** after a difficult stretch, the logical challenge can be eased before the board itself is reduced.
@@ -87,19 +87,19 @@ Generation is prepared ahead in a dedicated Worker where possible. The active ga
 - **Local progress:** completed levels, points and the learning profile stay in the browser on that device.
 - **No gameplay upload:** NonoDream has no player accounts, cloud gameplay telemetry or gameplay-data upload.
 - **Personal appearance:** choose from Lavender, Ocean, Rose, Forest, Midnight and AMOLED themes.
-- **Simple game screen:** the board stays central, with Undo, Redo, Fill and Cross controls close at hand, plus Restart and Hint.
+- **Simple game screen:** the board stays central, with Fill and Cross controls close at hand, plus Restart and Hint.
 
 For the most reliable offline experience, open the game once while online so the app shell and resources can be cached. Offline availability can depend on which resources have already been requested and cached.
 
-## Current release · v1.24.1
+## Current release · v1.24.2
 
-**Visual Harmony & Action Dock** · 2 December 2026
+**Minimal Action Dock** · 3 December 2026
 
-This release brings NonoDream's main screen back in line with the clean visual language of the original Nonogram project: restrained circular icon controls, balanced spacing, and Share in the header. Undo, Redo, Fill and Cross remain four separate controls; Redo is never removed and becomes active after a move is undone. The v1.24.0 clue spacing and grid-divider fixes are retained.
+This release simplifies the gameplay dock to two essential controls: Fill and Cross. Undo and Redo have been removed from the interface, keyboard shortcuts, board model and learning signals. The board no longer stores move-history stacks. The v1.24.1 header layout, v1.24.0 clue spacing and grid-divider fixes are retained.
 
-The puzzle engine, adaptive progression, local save format, progress key and player-model schema are unchanged. The offline shell cache advances to v32 so installed copies receive the updated interface.
+The puzzle engine, adaptive progression, progress key and player-model schema are unchanged. Existing saves remain readable; obsolete undo counters are discarded during normalisation. The offline shell cache advances to v33 so installed copies receive the updated interface.
 
-[Read the v1.24.1 release notes](docs/RELEASE-NOTES-V1.24.1.md) · [Previous v1.24.0 release notes](docs/RELEASE-NOTES-V1.24.0.md) · [Version marker](VERSION.md)
+[Read the v1.24.2 release notes](docs/RELEASE-NOTES-V1.24.2.md) · [Previous v1.24.1 release notes](docs/RELEASE-NOTES-V1.24.1.md) · [Version marker](VERSION.md)
 
 ## Verification and engineering notes
 
@@ -154,6 +154,7 @@ npm run bench:worker-profile
 - [Human playtest protocol](docs/HUMAN-PLAYTEST-PROTOCOL.md): proposed privacy-preserving approach to real-player calibration.
 - [Version marker](VERSION.md): release version, storage schema and service-worker shell.
 - [Changelog](CHANGELOG.md): historical release changes.
+- [v1.24.2 release notes](docs/RELEASE-NOTES-V1.24.2.md): two-control action dock and removal of move-history logic.
 - [v1.24.1 release notes](docs/RELEASE-NOTES-V1.24.1.md): Nonogram-style visual harmony and four-control action dock.
 - [v1.24.0 release notes](docs/RELEASE-NOTES-V1.24.0.md): mobile board clarity and responsive touch-control changes.
 - [v1.23.0 Worker profile](benchmarks/NODE-WORKER-RUNTIME-PROFILE-V1.23.0.md): methodology, measurements and limitations.

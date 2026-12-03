@@ -12,8 +12,7 @@ function complete(model, size, { elapsedMs = null, hints = 0, mistakes = 0, acti
   const incorrectFills = Math.min(fillActions, Math.floor(mistakes / 2));
   const incorrectCrosses = Math.min(crossActions, Math.ceil(mistakes / 2));
   return recordPuzzleOutcome(model, {
-    completed: true, gridSize: size, elapsedMs, hints, mistakes, actions,
-    undoActions: 0, restarts: 0,
+    completed: true, gridSize: size, elapsedMs, hints, mistakes, actions, restarts: 0,
     fillActions, crossActions,
     correctFills: fillActions - incorrectFills, incorrectFills,
     correctCrosses: crossActions - incorrectCrosses, incorrectCrosses,
@@ -76,7 +75,7 @@ function runFastLowAccuracy() {
   let model = createInitialPlayerModel();
   model = recordPuzzleOutcome(model, {
     completed: true, gridSize: 5, elapsedMs: 25_000,
-    hints: 0, mistakes: 1, actions: 25, undoActions: 0, restarts: 0,
+    hints: 0, mistakes: 1, actions: 25, restarts: 0,
     fillActions: 20, crossActions: 5,
     correctFills: 8, incorrectFills: 12,
     correctCrosses: 3, incorrectCrosses: 2,
@@ -93,7 +92,7 @@ function runLegacyFastWithoutAccuracy() {
   let model = createInitialPlayerModel();
   model = recordPuzzleOutcome(model, {
     completed: true, gridSize: 5, elapsedMs: 25_000,
-    hints: 0, mistakes: 0, actions: 25, undoActions: 0, restarts: 0
+    hints: 0, mistakes: 0, actions: 25, restarts: 0
   });
   const decision = selectAdaptiveGridSize(model, { previousSize: 5 });
   assert.equal(decision.gridSize, 6, 'legacy timing without fill/cross accuracy must remain on steady progression');

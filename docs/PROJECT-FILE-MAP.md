@@ -1,12 +1,13 @@
-# NonoDream v1.24.1 project file map
+# NonoDream v1.24.2 project file map
 
 This guide describes the complete versioned archive. The single development ZIP contains the runnable PWA, engine modules, test suite, synthetic simulations, benchmark tools, historical reports and all handoff documentation.
 
-## v1.24.1 visual harmony and action-dock polish
+## v1.24.2 minimal action dock
 
-- `index.html`: Share action in the header; persistent Undo, Redo, Fill and Cross controls; styled Settings/About sheets.
-- `web-port/styles.css`: Nonogram-style circular icon dock, balanced four-control portrait layout and four-button landscape stack; accessible text labels remain visually hidden, not removed.
-- `tests/interface-polish.test.js`: checks control presence, redo wiring and layout CSS.
+- `index.html`: Share action in the header; only Fill and Cross controls; styled Settings/About sheets.
+- `web-port/interaction.js`: cell-state and drag-stroke model without move-history stacks or undo/redo methods.
+- `web-port/styles.css`: balanced two-control portrait layout and two-button landscape stack.
+- `tests/interface-polish.test.js` and `tests/no-move-history.test.js`: assert the minimal dock and absence of undo/redo implementation.
 
 ## v1.24.0 mobile interface polish
 

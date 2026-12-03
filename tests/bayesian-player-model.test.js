@@ -70,14 +70,19 @@ test('malformed player models are normalised safely', () => {
 
 test('completion evidence is normalised for grid area and action volume', () => {
   const small = calculateOutcomeEvidence({
-    gridSize: 5, hints: 1, mistakes: 2, actions: 20, undoActions: 2, restarts: 1
+    gridSize: 5, hints: 1, mistakes: 2, actions: 20, restarts: 1
   });
   const large = calculateOutcomeEvidence({
-    gridSize: 15, hints: 9, mistakes: 18, actions: 180, undoActions: 18, restarts: 1
+    gridSize: 15, hints: 9, mistakes: 18, actions: 180, restarts: 1
   });
   assert.equal(small.evidence, large.evidence);
   assert.equal(small.mistakeRate, large.mistakeRate);
-  assert.equal(small.undoRate, large.undoRate);
+  assert.equal('undoRate' in small, false);
+  assert.equal('undoPressure' in small, false);
+  const legacy = calculateOutcomeEvidence({ gridSize: 7, hints: 0, mistakes: 0, actions: 49, undoActions: 40, restarts: 0 });
+  const current = calculateOutcomeEvidence({ gridSize: 7, hints: 0, mistakes: 0, actions: 49, restarts: 0 });
+  assert.equal(legacy.evidence, current.evidence);
+  assert.equal('undoActions' in normalizePlayerModel({ recentOutcomes: [{ undoActions: 4 }] }).recentOutcomes[0], false);
 });
 
 test('elapsed time is retained for future calibration but does not penalise slower players', () => {

@@ -1,10 +1,22 @@
 # NonoDream · next development handoff
 
-**Current version:** 1.24.1  
-**Release:** Visual Harmony & Action Dock  
+**Current version:** 1.24.2  
+**Release:** Minimal Action Dock  
 **Progress key:** `prasannaone.nonodream.progress.v6`  
 **Player-model schema:** 12  
-**Service-worker shell:** `prasannaone-nonodream-shell-v32`
+**Service-worker shell:** `prasannaone-nonodream-shell-v33`
+
+## v1.24.2 completed work
+
+- The gameplay toolbar contains only Fill and Cross.
+- Undo/Redo controls, keyboard shortcuts, app handlers, board methods and board move-history stacks were removed.
+- Old progress saves remain readable; legacy undo counters are ignored/discarded.
+- Service-worker shell advances v32→v33. Progress key v6 and player-model schema 12 remain unchanged.
+
+## v1.24.2 verification snapshot
+
+- Regression tests verify no undo/redo methods, stacks, buttons or shortcuts remain in the active game.
+- Full test and syntax-check results are recorded with the v1.24.2 archive.
 
 ## v1.24.1 completed work
 

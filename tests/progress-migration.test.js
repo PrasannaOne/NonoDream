@@ -13,14 +13,15 @@ test('progress accepts 15x15 snapshots and retains action counters', () => {
       height: 15,
       board: Array.from({ length: 15 }, () => Array(15).fill('unknown')),
       activeElapsedMs: 12_500,
-      actionStats: { actions: 24, mistakes: 2, undoActions: 3, restarts: 1, fillActions: 10, crossActions: 12, correctFills: 9, incorrectFills: 1, correctCrosses: 12, completedRows: 4, completedColumns: 5 }
+      actionStats: { actions: 24, mistakes: 2,  restarts: 1, fillActions: 10, crossActions: 12, correctFills: 9, incorrectFills: 1, correctCrosses: 12, completedRows: 4, completedColumns: 5 }
     }
   });
   assert.equal(MAX_GRID_SIZE, 15);
   assert.equal(state.currentPuzzle.width, 15);
   assert.equal(state.currentPuzzle.activeElapsedMs, 12_500);
+  assert.equal('undoActions' in state.currentPuzzle.actionStats, false);
   assert.deepEqual(state.currentPuzzle.actionStats, {
-    actions: 24, mistakes: 2, undoActions: 3, restarts: 1,
+    actions: 24, mistakes: 2, restarts: 1,
     fillActions: 10, crossActions: 12, eraseActions: 0,
     correctFills: 9, incorrectFills: 1, correctCrosses: 12, incorrectCrosses: 0,
     completedRows: 4, completedColumns: 5

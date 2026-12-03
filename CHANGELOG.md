@@ -1,3 +1,17 @@
+## 1.24.2 patch · Reference Control Polish · 2026-12-03
+
+- Matched the restart icon and button treatment to the original Nonogram UI.
+- Removed the numeric hint-cost badge while retaining hint purchase logic and accessible cost feedback.
+- Bumped offline shell cache v33 → v34.
+
+## 1.24.2 · Minimal Action Dock · 2026-12-03
+
+- Removed Undo and Redo buttons, handlers, keyboard shortcuts and the underlying board move-history stacks. The action dock now contains only Fill and Cross.
+- Rebalanced portrait and compact-landscape layouts for the two remaining controls.
+- Kept old saves compatible while discarding obsolete undo counters from active progress and learning records.
+- Preserved puzzle generation, solver behaviour, progression, points, progress key v6 and player-model schema 12.
+- Advanced the offline service-worker shell from v32 to v33.
+
 # Changelog
 
 ## 1.24.0 · Mobile Board Clarity & Touch Controls · 2026-12-01

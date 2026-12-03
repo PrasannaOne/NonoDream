@@ -22,7 +22,7 @@ test('observed gameplay takes over naturally after the first completion', () => 
   const model = recordPuzzleOutcome(createInitialPlayerModel(), {
     completed: true, gridSize: 7, elapsedMs: 210_000, hints: 0, mistakes: 0, actions: 49,
     fillActions: 20, crossActions: 29, correctFills: 20, incorrectFills: 0,
-    correctCrosses: 29, incorrectCrosses: 0, undoActions: 0, restarts: 0,
+    correctCrosses: 29, incorrectCrosses: 0, restarts: 0,
     completedRows: 7, completedColumns: 7
   });
   assert.equal(model.recentOutcomes.length, 1);

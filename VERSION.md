@@ -1,15 +1,31 @@
 # NonoDream version marker
 
-- **Product version:** 1.24.1
-- **Release name:** Visual Harmony & Action Dock
+- **Product version:** 1.24.2
+- **Release name:** Minimal Action Dock
 - **Package:** `nonodream`
 - **Progress storage key:** `prasannaone.nonodream.progress.v6` (unchanged)
 - **Player-model schema:** 12 (unchanged)
-- **Service-worker shell:** `prasannaone-nonodream-shell-v32`
-- **Version date:** 2026-12-02
+- **Service-worker shell:** `prasannaone-nonodream-shell-v34`
+- **Version date:** 2026-12-03
 - **Supported puzzle sizes:** square grids 5×5 through 15×15
-- **Complete archive:** `NonoDream-v1.24.1-Development.zip`
+- **Complete archive:** `NonoDream-v1.24.2-Development.zip`
 - **Archive SHA-256:** recorded in the sidecar `.sha256` file
+
+## v1.24.2 patch addendum · Reference Control Polish
+
+- Matched the restart control glyph to the original Nonogram reference: a single restrained restart arrow rather than the oversized dual-arrow refresh mark.
+- Removed the numeric hint-cost badge from the hint button. Hint pricing remains enforced internally and is announced accessibly when needed; no floating number is shown on the game screen.
+- Restored the original Nonogram button surface treatment for restart and hint controls.
+- Advanced the offline app-shell cache from v33 to v34 so installed copies receive the corrected controls.
+- No puzzle engine, generator, adaptive learning, progress storage, or save schema changes.
+
+## v1.24.2 release summary
+
+- Removed Undo and Redo controls, shortcuts, event handlers, board methods and the 50-action move-history buffer. Fill and Cross are the only tile tools.
+- Simplified portrait action layout to two controls and compact landscape to two vertically stacked controls.
+- Preserved restart, hints, drag painting, puzzle generation, solving, progression and the existing progress/player-model schema versions.
+- Existing saves remain readable; obsolete undo counters are ignored and discarded during normalisation.
+- Advanced the offline app-shell cache from v32 to v33.
 
 ## v1.24.1 release summary
 

@@ -282,7 +282,6 @@ function render() {
   $('levelSize').textContent = `${puzzle.width} × ${puzzle.height}`;
   $('pointsBalance').textContent = progress.points;
   const doneLines = view.build();
-  $('undoButton').disabled = !board.canUndo();
   $('clearBoardButton').disabled = !board.snapshot().some(row => row.some(state => state !== CELL.UNKNOWN));
   updateHintState();
   previousCompletedLines = doneLines;
@@ -297,7 +296,6 @@ function refreshLineMarks() {
   actionStats.completedRows += newlyDone.rows.length;
   actionStats.completedColumns += newlyDone.columns.length;
   view.setLineMarks(done);
-  $('undoButton').disabled = !board.canUndo();
   $('clearBoardButton').disabled = !board.snapshot().some(row => row.some(state => state !== CELL.UNKNOWN));
   updateHintState();
   previousCompletedLines = done;
@@ -350,7 +348,6 @@ function finishStroke(event) {
   board.endStroke();
   // Cells and clue marks were updated in place during the stroke. Avoid
   // rebuilding the whole grid on pointer-up; update only the tool states.
-  $('undoButton').disabled = !board.canUndo();
   updateHintState();
   save();
   checkComplete();
@@ -379,18 +376,6 @@ document.addEventListener('resume', resumeActiveTimer);
 // Persist active thinking time even when the player is not changing cells.
 // Background timers are throttled, and lifecycle pause events still exclude idle time.
 window.setInterval(() => { if (timer.running && !document.hidden) save(); }, 15_000);
-window.addEventListener('keydown', event => {
-  const target = event.target;
-  const isEditable = target instanceof HTMLElement && (target.isContentEditable ||
-    ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
-  if (isEditable || document.querySelector('dialog[open]') || completed ||
-      !(event.ctrlKey || event.metaKey) || !['z', 'y'].includes(event.key.toLowerCase())) return;
-  event.preventDefault();
-  const redo = event.key.toLowerCase() === 'y' || event.shiftKey;
-  if (redo ? redoMove() : undoMove()) {
-    view.focusCurrent();
-  }
-});
 function checkComplete() {
   if (completed || !isBoardComplete(board, puzzle.solution)) return;
   pauseActiveTimer();
@@ -410,7 +395,6 @@ function checkComplete() {
       hints: hintedCells.size,
       mistakes: actionStats.mistakes,
       actions: actionStats.actions,
-      undoActions: actionStats.undoActions,
       fillActions: actionStats.fillActions, crossActions: actionStats.crossActions,
       correctFills: actionStats.correctFills, incorrectFills: actionStats.incorrectFills,
       correctCrosses: actionStats.correctCrosses, incorrectCrosses: actionStats.incorrectCrosses,
@@ -435,7 +419,6 @@ function checkComplete() {
   $('completionKofi').hidden = !(firstTimeCompletingLevel && shouldShowKofiPrompt(finishedLevel, progress.journeySeed));
   announceStatus(`Level ${finishedLevel} complete. Time ${formatElapsedTime(elapsedMs)}. ${pointsEarned} points earned.`);
   $('clearBoardButton').disabled = true;
-  $('undoButton').disabled = true;
   $('hintButton').disabled = true;
   // Let the board's brief line flash paint before presenting the level summary.
   const presentSummary = () => requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -447,27 +430,10 @@ function checkComplete() {
 }
 function updateHintState() {
   const cost = getHintCost(puzzle.width), btn = $('hintButton');
-  btn.dataset.cost = cost; btn.title = `Hint · ${cost} points`;
-  btn.setAttribute('aria-label', `Use a hint for ${cost} points`);
+  btn.title = 'Hint';
+  btn.setAttribute('aria-label', 'Use a hint');
   btn.disabled = completed || !hasHintCandidate() || progress.points < cost;
-  $('redoButton').disabled = completed || !board.canRedo();
 }
-function refreshAll() {
-  const rows = actionStats.completedRows, cols = actionStats.completedColumns;
-  for (let r = 0; r < puzzle.height; r++) for (let c = 0; c < puzzle.width; c++) view.refreshCell(r, c);
-  lastHint = null; $('board').querySelectorAll('.hinted').forEach(n => n.classList.remove('hinted'));
-  refreshLineMarks();
-  actionStats.completedRows = rows; actionStats.completedColumns = cols; // undo/redo is not solving evidence
-}
-function stepHistory(forward) {
-  if (!(forward ? board.redo() : board.undo())) return false;
-  // Purchased hints are permanent: a history step must never erase one.
-  for (const key of hintedCells) { const [r, c] = key.split(':').map(Number); board.cells[r][c] = CELL.FILLED; }
-  if (!forward) actionStats.undoActions++;
-  save(); refreshAll(); return true;
-}
-function undoMove() { return stepHistory(false); }
-function redoMove() { return stepHistory(true); }
 function hasHintCandidate() { return puzzle.solution.some((row,r)=>row.some((v,c)=>v && board.getState(r,c)!==CELL.FILLED)); }
 const theme = createTheme(storage);
 const applyTheme = theme.apply;
@@ -587,14 +553,11 @@ document.querySelectorAll('[data-tool]').forEach(btn => btn.addEventListener('cl
     const on = b.dataset.tool === activeTool; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on));
   });
 }));
-$('undoButton').addEventListener('click', undoMove);
-$('redoButton').addEventListener('click', redoMove);
 $('clearBoardButton').addEventListener('click',()=>{
   if (completed) return;
   if (pointerDown) finishStroke();
   if (!window.confirm('Restart this level? Revealed hints are kept.')) return;
   if (!board.reset()) return;
-  board.history.length = 0;
   actionStats.restarts++;
   // Restart player marks, but keep cells already revealed by purchased hints.
   for (const key of hintedCells) {

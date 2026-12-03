@@ -1,4 +1,4 @@
-const CACHE_NAME = 'prasannaone-nonodream-shell-v32';
+const CACHE_NAME = 'prasannaone-nonodream-shell-v34';
 const APP_BASE = new URL('./', self.location.href);
 const APP_SHELL = [
   './',
