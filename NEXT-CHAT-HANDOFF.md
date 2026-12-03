@@ -1,10 +1,42 @@
 # NonoDream · next development handoff
 
-**Current version:** 1.23.0  
-**Release:** Worker Runtime Profiling & Stale-Job Cancellation  
+**Current version:** 1.24.1  
+**Release:** Visual Harmony & Action Dock  
 **Progress key:** `prasannaone.nonodream.progress.v6`  
 **Player-model schema:** 12  
-**Service-worker shell:** `prasannaone-nonodream-shell-v29`
+**Service-worker shell:** `prasannaone-nonodream-shell-v32`
+
+## v1.24.1 completed work
+
+- The original Nonogram interface is the visual reference: a restrained header with heart, Share and Settings; a central board; and an icon-led circular action dock.
+- The action dock contains four distinct controls: Undo, Redo, Fill and Cross. Redo remains in the DOM and is disabled only when the board history has no redo state.
+- Labels remain accessible to assistive technology; icons are the visible treatment. Four columns are used in portrait and four stacked targets in compact landscape.
+- Settings and About sheets use a quieter three-column theme picker and expose the repository link.
+- v1.24.0 clue spacing, lighter grid strokes and correct 5-cell divider placement are preserved. No engine, generator, progression or save-schema changes.
+- Service-worker shell advances v31→v32.
+
+## v1.24.1 verification snapshot
+
+- Redo remains present in `index.html`, bound to `redoMove()`, and covered by `tests/undo-redo.test.js`.
+- UI regression test covers the four controls, header Share placement and responsive action-dock layout.
+- Headless Chromium launch/screenshot timed out even on a simple data URL in this runner; no rendered-browser QA is claimed. Physical Android QA remains outstanding.
+
+## v1.24.0 completed work
+
+- Corrected major grid separators so they appear only at actual internal 5-cell band boundaries. The 7×7 screen no longer receives a false divider after its fifth row/column.
+- Improved the separation and contrast of row/column clue runs for phone readability.
+- Reduced grid-line weight and refined the bottom action dock's button sizing, icon sizing, labels and disabled-state contrast.
+- Gave Restart a distinct circular refresh glyph and clearer tooltip.
+- Added layout regression tests for 5×5, 7×7, 10×10 and 15×15 boards.
+- No puzzle-engine, generator, adaptive-progression, progress-key, player-model or save-format changes. Progress key v6 and model schema 12 remain unchanged. Service-worker shell advances v30→v31.
+
+## v1.24.0 verification snapshot
+
+- Fresh archive extraction passed `unzip -t`; all 463 internal SHA-256 manifest entries verified.
+- Automated regression suite: 204/204 passed from the extracted archive.
+- JavaScript and `.mjs` syntax checks passed.
+- Headless Chromium did not complete local navigation in this runner; no browser screenshot or physical Android QA is claimed.
+- Responsive layout tests cover 320–720 px viewports, but real-device visual confirmation remains outstanding.
 
 ## v1.23.0 completed work
 

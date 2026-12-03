@@ -7,7 +7,7 @@ const root = resolve(new URL('..', import.meta.url).pathname);
 
 test('offline app shell includes the new adaptive generator module', async () => {
   const serviceWorker = await readFile(resolve(root, 'service-worker.js'), 'utf8');
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v32/);
   assert.match(serviceWorker, /\.\/web-port\/adaptive-generator\.js/);
   assert.match(serviceWorker, /\.\/web-port\/puzzle-diversity\.js/);
   assert.match(serviceWorker, /\.\/web-port\/clue-diversity\.js/);
@@ -101,7 +101,7 @@ test('historical v1.3 product contract and current release metadata remain compl
   const fileMap = await readFile(resolve(root, 'docs/PROJECT-FILE-MAP.md'), 'utf8');
   const clueCode = await readFile(resolve(root, 'web-port/clue-diversity.js'), 'utf8');
   assert.equal(packageData.name, 'nonodream');
-  assert.equal(packageData.version, '1.23.0');
+  assert.equal(packageData.version, '1.24.1');
   const modelCode = await readFile(resolve(root, 'web-port/bayesian-player-model.js'), 'utf8');
   const controllerCode = await readFile(resolve(root, 'web-port/adaptive-controller.js'), 'utf8');
   const appCode = await readFile(resolve(root, 'web-port/app.js'), 'utf8');
@@ -124,11 +124,11 @@ test('historical v1.3 product contract and current release metadata remain compl
   assert.match(benchmarkScript, /Array.from\(\{ length: 11 \}/);
   assert.match(diversityDoc, /eight rotations and reflections/);
   assert.match(diversityCode, /isVisualNearDuplicate/);
-  assert.match(versionFile, /Product version:\*\* 1\.23\.0/);
+  assert.match(versionFile, /Product version:\*\* 1\.24\.1/);
   const changelog = await readFile(resolve(root, 'CHANGELOG.md'), 'utf8');
   assert.match(changelog, /v1\.5\.0/);
   assert.match(currentNotes, /two of the latest three/);
-  assert.match(handoff, /Current version:\*\* 1\.23\.0/);
+  assert.match(handoff, /Current version:\*\* 1\.24\.1/);
   assert.match(fileMap, /web-port\//);
   assert.match(packageData.scripts['bench:all'], /bench:feedback/);
   assert.match(packageData.scripts['bench:all'], /bench:paired/);
@@ -177,7 +177,7 @@ test('active-time and interaction telemetry are wired into gameplay and persiste
   assert.match(model, /PLAYER_MODEL_SCHEMA = 12/);
   assert.match(model, /correctCrosses/);
   assert.match(model, /correctFills/);
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v32/);
 });
 
 test('v1.4 historical release documentation remains complete', async () => {
@@ -187,12 +187,12 @@ test('v1.4 historical release documentation remains complete', async () => {
   const releaseNotes = await readFile(resolve(root, 'docs/RELEASE-NOTES-V1.4.0.md'), 'utf8');
   const handoff = await readFile(resolve(root, 'NEXT-CHAT-HANDOFF.md'), 'utf8');
   const report = await readFile(resolve(root, 'benchmarks/RAW-RUN-V1.4.0-2026-11-22.md'), 'utf8');
-  assert.equal(packageData.version, '1.23.0');
-  assert.match(version, /Product version:\*\* 1\.23\.0/);
-  assert.match(readme, /Current release · v1\.23\.0/);
+  assert.equal(packageData.version, '1.24.1');
+  assert.match(version, /Product version:\*\* 1\.24\.1/);
+  assert.match(readme, /Current release · v1\.24\.1/);
   assert.match(releaseNotes, /Foreground-only timing/);
   assert.match(releaseNotes, /fill\/cross accuracy/);
-  assert.match(handoff, /Current version:\*\* 1\.23\.0/);
+  assert.match(handoff, /Current version:\*\* 1\.24\.1/);
   assert.match(report, /NonoDream full-grid adaptive generation benchmark/);
   assert.match(report, /6\/6 fixtures passed/);
 });
@@ -221,10 +221,10 @@ test('v1.5 release metadata and fast-lane progression benchmark are packaged', a
   const report = await readFile(resolve(root, 'benchmarks/PROGRESSION-V1.5.0.md'), 'utf8');
   const script = await readFile(resolve(root, 'benchmarks/progression-benchmark.js'), 'utf8');
   const controller = await readFile(resolve(root, 'web-port/adaptive-controller.js'), 'utf8');
-  assert.equal(packageData.version, '1.23.0');
-  assert.match(version, /Product version:\*\* 1\.23\.0/);
-  assert.match(readme, /Current release · v1\.23\.0/);
-  assert.match(handoff, /Current version:\*\* 1\.23\.0/);
+  assert.equal(packageData.version, '1.24.1');
+  assert.match(version, /Product version:\*\* 1\.24\.1/);
+  assert.match(readme, /Current release · v1\.24\.1/);
+  assert.match(handoff, /Current version:\*\* 1\.24\.1/);
   assert.match(report, /5×5 → 8×8 → 12×12 → 15×15/);
   assert.match(report, /10×10 specialist/);
   assert.match(script, /Fast but inaccurate/);
@@ -245,10 +245,10 @@ test('v1.6 cold-start placement and engine-relative difficulty calibration are p
   const calibrationCode = await readFile(resolve(root, 'web-port/difficulty-calibration.js'), 'utf8');
   const calibrationReport = await readFile(resolve(root, 'benchmarks/DIFFICULTY-CALIBRATION-V1.6.0.md'), 'utf8');
   const model = await readFile(resolve(root, 'web-port/bayesian-player-model.js'), 'utf8');
-  assert.equal(packageData.version, '1.23.0');
-  assert.match(version, /Product version:\*\* 1\.23\.0/);
-  assert.match(readme, /Current release · v1\.23\.0/);
-  assert.match(handoff, /Current version:\*\* 1\.23\.0/);
+  assert.equal(packageData.version, '1.24.1');
+  assert.match(version, /Product version:\*\* 1\.24\.1/);
+  assert.match(readme, /Current release · v1\.24\.1/);
+  assert.match(handoff, /Current version:\*\* 1\.24\.1/);
   assert.equal(calibration.version, '1.21.0');
   assert.equal(calibration.totalSamples, 440);
   assert.equal(calibration.totalFailures, 0);
@@ -271,8 +271,8 @@ test('v1.8 independent oracle release artifacts and honest scope are packaged', 
   const oracle = await readFile(resolve(root, 'benchmarks/independent-row-mask-oracle.js'), 'utf8');
   const benchmark = await readFile(resolve(root, 'benchmarks/independent-oracle-benchmark.js'), 'utf8');
   const audit = await readFile(resolve(root, 'docs/TECHNICAL-AUDIT-V1.7.0.md'), 'utf8');
-  assert.equal(packageData.version, '1.23.0');
-  assert.match(version, /Product version:\*\* 1\.23\.0/);
+  assert.equal(packageData.version, '1.24.1');
+  assert.match(version, /Product version:\*\* 1\.24\.1/);
   assert.match(readme, /126 deterministic generated puzzles across every supported size/);
   assert.match(packageData.scripts['bench:all'], /bench:oracle/);
   assert.match(benchmark, /Cases: \$\{cases\}/);
@@ -295,16 +295,16 @@ test('v1.10 full-range verification and performance artifacts are packaged', asy
   const stressBenchmark = await readFile(resolve(root, 'benchmarks/performance-stress-benchmark.js'), 'utf8');
   const releaseNotes = await readFile(resolve(root, 'docs/RELEASE-NOTES-V1.10.0.md'), 'utf8');
   const playtestProtocol = await readFile(resolve(root, 'docs/HUMAN-PLAYTEST-PROTOCOL.md'), 'utf8');
-  assert.equal(packageData.version, '1.23.0');
-  assert.match(version, /Product version:\*\* 1\.23\.0/);
+  assert.equal(packageData.version, '1.24.1');
+  assert.match(version, /Product version:\*\* 1\.24\.1/);
   assert.match(version, /126 deterministic generated puzzles/);
   assert.match(version, /5,000,000-node cap at 11×11/);
-  assert.match(readme, /Current release · v1\.23\.0/);
+  assert.match(readme, /Current release · v1\.24\.1/);
   assert.match(architecture, /v1\.11\.0/);
   assert.match(architecture, /126 deterministic (?:cases|generated puzzles)/);
   assert.match(checkmap, /72 adversarial low-budget solver checks/);
-  assert.match(handoff, /Current version:\*\* 1\.23\.0/);
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
+  assert.match(handoff, /Current version:\*\* 1\.24\.1/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v32/);
   assert.match(oracleTest, /extends exact differential checks through 15x15/);
   assert.match(intelligenceTest, /adversarial low-budget solver profiles/);
   assert.match(oracleBenchmark, /5,000,000/);
@@ -330,9 +330,9 @@ test('v1.11 randomized proof-soundness assurance is packaged and accurately scop
   const benchmark = await readFile(resolve(root, 'benchmarks/proof-soundness-property-benchmark.js'), 'utf8');
   const releaseNotes = await readFile(resolve(root, 'docs/RELEASE-NOTES-V1.11.0.md'), 'utf8');
   const testFile = await readFile(resolve(root, 'tests/puzzle-intelligence.test.js'), 'utf8');
-  assert.equal(packageData.version, '1.23.0');
-  assert.match(version, /Product version:\*\* 1\.23\.0/);
-  assert.match(readme, /Current release · v1\.23\.0/);
+  assert.equal(packageData.version, '1.24.1');
+  assert.match(version, /Product version:\*\* 1\.24\.1/);
+  assert.match(readme, /Current release · v1\.24\.1/);
   assert.match(architecture, /v1\.11\.0 proof-soundness verification/);
   assert.match(checkmap, /300 total/);
   assert.match(handoff, /300 known-valid partial boards/);
@@ -356,7 +356,7 @@ test('v1.13 three-line reasoning, bounded Worker budget and schema migration are
   const benchmark = await readFile(resolve(root, 'benchmarks/three-line-consistency-benchmark.js'), 'utf8');
   const report = await readFile(resolve(root, 'benchmarks/RELEASE-BENCHMARKS-V1.13.0.md'), 'utf8');
   const notes = await readFile(resolve(root, 'docs/RELEASE-NOTES-V1.13.0.md'), 'utf8');
-  assert.equal(packageData.version, '1.23.0');
+  assert.equal(packageData.version, '1.24.1');
   assert.match(engine, /'three-line-consistency'/);
   assert.match(engine, /maxThreeLineChecks/);
   assert.match(engine, /Do not begin a triple that cannot be exhaustively completed/);
@@ -364,7 +364,7 @@ test('v1.13 three-line reasoning, bounded Worker budget and schema migration are
   assert.match(model, /PLAYER_MODEL_SCHEMA = 12/);
   assert.match(model, /'three-line-consistency'/);
   assert.match(app, /maxThreeLineChecks: 0/);
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v32/);
   assert.match(benchmark, /cases: 220/);
   assert.match(report, /220\/220/);
   assert.match(notes, /does not prove solver soundness/);
@@ -379,7 +379,7 @@ test('v1.14 four-line reasoning, Bayesian gate and foreground safety are package
   const model = await readFile(resolve(root, 'web-port/bayesian-player-model.js'), 'utf8');
   const app = await readFile(resolve(root, 'web-port/app.js'), 'utf8');
   const benchmark = await readFile(resolve(root, 'benchmarks/four-line-consistency-benchmark.js'), 'utf8');
-  assert.equal(packageData.version, '1.23.0');
+  assert.equal(packageData.version, '1.24.1');
   assert.match(engine, /'four-line-consistency'/);
   assert.match(engine, /maxFourLineChecks/);
   assert.match(engine, /an interrupted group is never used to prune any domain/);
@@ -400,7 +400,7 @@ test('v1.15 four-line axis diagnostics, column-only proof and budget assurance a
   const report = await readFile(resolve(root, 'benchmarks/RELEASE-BENCHMARKS-V1.15.0.md'), 'utf8');
   const checkmap = await readFile(resolve(root, 'docs/NONODREAM-CHECKMAP.md'), 'utf8');
   const serviceWorker = await readFile(resolve(root, 'service-worker.js'), 'utf8');
-  assert.equal(packageData.version, '1.23.0');
+  assert.equal(packageData.version, '1.24.1');
   assert.match(engine, /fourLineAxisFilter/);
   assert.match(engine, /fourLineRowChecks/);
   assert.match(engine, /fourLineColumnChecks/);
@@ -412,7 +412,7 @@ test('v1.15 four-line axis diagnostics, column-only proof and budget assurance a
   assert.match(benchmark, /four-line-consistency-v2/);
   assert.match(report, /v1\.15\.0/);
   assert.match(checkmap, /v1\.15\.0 four-line solver assurance/);
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v32/);
   assert.match(packageData.scripts['bench:all'], /bench:four-line/);
 });
 
@@ -429,7 +429,7 @@ test('historical v1.16 five-line fixture, adaptive gate, foreground safety and r
   const report = await readFile(resolve(root, 'benchmarks/RELEASE-BENCHMARKS-V1.16.0.md'), 'utf8');
   const handoff = await readFile(resolve(root, 'NEXT-CHAT-HANDOFF.md'), 'utf8');
   const serviceWorker = await readFile(resolve(root, 'service-worker.js'), 'utf8');
-  assert.equal(packageData.version, '1.23.0');
+  assert.equal(packageData.version, '1.24.1');
   assert.match(engine, /'five-line-consistency'/);
   assert.match(engine, /maxFiveLineChecks/);
   assert.match(engine, /fiveLineBudgetExhausted/);
@@ -449,7 +449,7 @@ test('historical v1.16 five-line fixture, adaptive gate, foreground safety and r
   assert.match(handoff, /v1\.16\.0/);
   assert.match(packageData.scripts['bench:all'], /bench:five-line/);
   assert.ok(packageData.scripts.check.includes("'*.mjs'"));
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v32/);
 });
 
 test('five-line research script and benchmark commands resolve to packaged files', async () => {
@@ -477,8 +477,8 @@ test('v1.17 complementary five-line axis fixture, Worker batch diagnostics and r
   const handoff = await readFile(resolve(root, 'NEXT-CHAT-HANDOFF.md'), 'utf8');
   const checkmap = await readFile(resolve(root, 'docs/NONODREAM-CHECKMAP.md'), 'utf8');
   const serviceWorker = await readFile(resolve(root, 'service-worker.js'), 'utf8');
-  assert.equal(packageData.version, '1.23.0');
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
+  assert.equal(packageData.version, '1.24.1');
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v32/);
   assert.match(fixture, /fiveLineUnique8x8Row/);
   assert.match(tests, /five-row consistency forces the transposed fixture cells/);
   assert.match(tests, /row-primary five-line proof can solve the transposed fixture/);
@@ -520,7 +520,7 @@ test('v1.18 shared hybrid-domain propagation and complete release documentation 
   const handoff = await readFile(resolve(root, 'NEXT-CHAT-HANDOFF.md'), 'utf8');
   const serviceWorker = await readFile(resolve(root, 'service-worker.js'), 'utf8');
 
-  assert.equal(packageData.version, '1.23.0');
+  assert.equal(packageData.version, '1.24.1');
   assert.equal(packageData.scripts['bench:hybrid'], 'node benchmarks/hybrid-domain-propagation-benchmark.js');
   assert.match(packageData.scripts['bench:all'], /bench:hybrid/);
   assert.match(engine, /getSharedLineDomains/);
@@ -534,19 +534,19 @@ test('v1.18 shared hybrid-domain propagation and complete release documentation 
   assert.match(hybridBenchmark, /const sizes = \[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15\]/);
   assert.match(fiveLineTests, /stored v1\.17 four-line-stall state/);
   assert.match(fiveLineBenchmark, /oppositeValuesRejected/);
-  assert.match(readme, /Current release · v1\.23\.0/);
+  assert.match(readme, /Current release · v1\.24\.1/);
   assert.match(readme, /shared hybrid-domain propagation/i);
   assert.match(architecture, /Shared hybrid-domain propagation · v1\.18\.0/);
   assert.match(decisions, /D-057: Share monotonic candidate domains/);
   assert.match(checkmap, /v1\.18\.0 shared hybrid-domain propagation/);
   assert.match(fileMap, /v1\.18\.0 shared hybrid-domain propagation additions/);
-  assert.match(version, /Product version:\*\* 1\.23\.0/);
+  assert.match(version, /Product version:\*\* 1\.24\.1/);
   assert.match(changelog, /1\.18\.0 · Shared Hybrid-Domain Propagation/);
   assert.match(releaseReport, /Shared hybrid-domain soundness and propagation/);
   assert.match(releaseReport, /179\/179 passed/);
   assert.match(releaseNotes, /row and column candidate domains/i);
-  assert.match(handoff, /Current version:\*\* 1\.23\.0/);
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
+  assert.match(handoff, /Current version:\*\* 1\.24\.1/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v32/);
 });
 
 
@@ -569,7 +569,7 @@ test('v1.19 grouped-band consistency is wired, evidence-gated and packaged for o
   const report = await readFile(resolve(root, 'benchmarks/RELEASE-BENCHMARKS-V1.19.0.md'), 'utf8');
   const handoff = await readFile(resolve(root, 'NEXT-CHAT-HANDOFF.md'), 'utf8');
 
-  assert.equal(packageData.version, '1.23.0');
+  assert.equal(packageData.version, '1.24.1');
   assert.equal(packageData.scripts['bench:grouped-band'], 'node benchmarks/grouped-band-consistency-benchmark.js');
   assert.match(packageData.scripts['bench:all'], /bench:grouped-band/);
   assert.match(engine, /'grouped-band-consistency'/);
@@ -584,18 +584,18 @@ test('v1.19 grouped-band consistency is wired, evidence-gated and packaged for o
   assert.match(analyser, /groupedBandConsistencyCount/);
   assert.match(model, /'grouped-band-consistency'/);
   assert.match(app, /maxGroupedLineChecks: 0/);
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v32/);
   assert.match(serviceWorker, /\.\/web-port\/line-group-scheduler\.js/);
   assert.match(tests, /11x11 grouped consistency couples 5\+3\+3 bands/);
   assert.match(tests, /15x15 grouped consistency couples 5\+5\+5 bands/);
   assert.match(benchmark, /220 seeded known-solution partial boards/);
-  assert.match(readme, /Current release · v1\.23\.0/);
+  assert.match(readme, /Current release · v1\.24\.1/);
   assert.match(architecture, /Grouped-band consistency · v1\.19\.0/);
   assert.match(checkmap, /v1\.19\.0 grouped-band consistency/);
-  assert.match(version, /Product version:\*\* 1\.23\.0/);
+  assert.match(version, /Product version:\*\* 1\.24\.1/);
   assert.match(changelog, /1\.19\.0 · Grouped-Band Consistency/);
   assert.match(report, /zero false contradictions and zero incorrect commitments/);
-  assert.match(handoff, /Current version:\*\* 1\.23\.0/);
+  assert.match(handoff, /Current version:\*\* 1\.24\.1/);
 });
 
 test('v1.20 adversarial hybrid assurance benchmark and regression are packaged', async () => {
@@ -608,17 +608,17 @@ test('v1.20 adversarial hybrid assurance benchmark and regression are packaged',
   const changelog = await readFile(resolve(root, 'CHANGELOG.md'), 'utf8');
   const readme = await readFile(resolve(root, 'README.md'), 'utf8');
   const handoff = await readFile(resolve(root, 'NEXT-CHAT-HANDOFF.md'), 'utf8');
-  assert.equal(packageData.version, '1.23.0');
+  assert.equal(packageData.version, '1.24.1');
   assert.equal(packageData.scripts['bench:hybrid-stress'], 'node benchmarks/hybrid-adversarial-stress-v1.20.0.js');
   assert.match(benchmark, /const BUDGET = 50000/);
   assert.match(benchmark, /false contradictions: 0/);
   assert.match(regression, /11x11–15x15 structures/);
   assert.match(report, /42,396/);
   assert.match(releaseNotes, /190\/190 automated tests/);
-  assert.match(version, /Product version:\*\* 1\.23\.0/);
+  assert.match(version, /Product version:\*\* 1\.24\.1/);
   assert.match(changelog, /1\.20\.0 · Hybrid Adversarial Assurance/);
-  assert.match(readme, /Current release · v1\.23\.0/);
-  assert.match(handoff, /Current version:\*\* 1\.23\.0/);
+  assert.match(readme, /Current release · v1\.24\.1/);
+  assert.match(handoff, /Current version:\*\* 1\.24\.1/);
 });
 
 
@@ -630,9 +630,9 @@ test('v1.21 reasoning-trace attribution fixes and deterministic audit are packag
   const audit = await readFile(resolve(root, 'benchmarks/reasoning-trace-audit-v1.21.0.js'), 'utf8');
   const report = await readFile(resolve(root, 'benchmarks/REASONING-TRACE-AUDIT-V1.21.0.md'), 'utf8');
   const releaseNotes = await readFile(resolve(root, 'docs/RELEASE-NOTES-V1.21.0.md'), 'utf8');
-  assert.equal(packageData.version, '1.23.0');
+  assert.equal(packageData.version, '1.24.1');
   assert.equal(packageData.scripts['bench:trace-audit'], 'node benchmarks/reasoning-trace-audit-v1.21.0.js');
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v32/);
   assert.match(engine, /proofDepth: nestedProofPatternsRejected > 0 \? 2 : 1/);
   assert.match(engine, /nestedLinePatternProbes: nestedLinePatternProbes - nestedProbesAtDomainStart/);
   assert.match(analyser, /human-logic-trace-v14-actual-proof-depth-and-event-work/);
@@ -642,26 +642,26 @@ test('v1.21 reasoning-trace attribution fixes and deterministic audit are packag
 });
 
 
-test('v1.22 generator trace-selection audit remains packaged in the v1.23 runtime shell', async () => {
+test('v1.22 generator trace-selection audit remains packaged in the v1.24 runtime shell', async () => {
   const packageData = JSON.parse(await readFile(resolve(root, 'package.json'), 'utf8'));
   const serviceWorker = await readFile(resolve(root, 'service-worker.js'), 'utf8');
   const benchmark = await readFile(resolve(root, 'benchmarks/generator-trace-ranking-audit-v1.22.0.js'), 'utf8');
   const report = await readFile(resolve(root, 'benchmarks/GENERATOR-TRACE-SELECTION-V1.22.0.md'), 'utf8');
   const testFile = await readFile(resolve(root, 'tests/generator-trace-ranking.test.js'), 'utf8');
   const version = await readFile(resolve(root, 'VERSION.md'), 'utf8');
-  assert.equal(packageData.version, '1.23.0');
+  assert.equal(packageData.version, '1.24.1');
   assert.equal(packageData.scripts['bench:trace-ranking'], 'node benchmarks/generator-trace-ranking-audit-v1.22.0.js');
   assert.match(packageData.scripts['bench:all'], /bench:trace-ranking/);
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v32/);
   assert.match(benchmark, /330/);
   assert.match(report, /14\/20 \(70%\)/);
   assert.match(report, /selected candidate was identical under the legacy and corrected scoring in all 30 batches/);
   assert.match(testFile, /legacy nested-event scoring overstates/);
-  assert.match(version, /Product version:\*\* 1\.23\.0/);
+  assert.match(version, /Product version:\*\* 1\.24\.1/);
 });
 
 
-test('v1.23 Worker runtime profiling and stale-preload cancellation are packaged', async () => {
+test('v1.23 Worker runtime profiling remains packaged in v1.24', async () => {
   const root = new URL('../', import.meta.url);
   const read = async path => await (await import('node:fs/promises')).readFile(new URL(path, root), 'utf8');
   const version = await read('VERSION.md');
@@ -669,10 +669,28 @@ test('v1.23 Worker runtime profiling and stale-preload cancellation are packaged
   const adapter = await read('benchmarks/worker/node-worker-adapter.mjs');
   const preloader = await read('web-port/puzzle-preloader.js');
   const serviceWorker = await read('service-worker.js');
-  assert.match(version, /Product version:\*\* 1\.23\.0/);
-  assert.match(version, /shell-v30/);
+  assert.match(version, /Product version:\*\* 1\.24\.1/);
+  assert.match(version, /shell-v32/);
   assert.match(workerProfile, /node-worker-adapter/);
   assert.match(adapter, /puzzle-worker\.js/);
   assert.match(preloader, /Terminate it immediately/);
-  assert.match(serviceWorker, /prasannaone-nonodream-shell-v30/);
+  assert.match(serviceWorker, /prasannaone-nonodream-shell-v32/);
+});
+
+test('v1.24 mobile interface guardrails and release metadata are packaged', async () => {
+  const layout = await readFile(resolve(root, 'web-port/layout.js'), 'utf8');
+  const boardView = await readFile(resolve(root, 'web-port/board-view.js'), 'utf8');
+  const styles = await readFile(resolve(root, 'web-port/styles.css'), 'utf8');
+  const html = await readFile(resolve(root, 'index.html'), 'utf8');
+  const releaseNotes = await readFile(resolve(root, 'docs/RELEASE-NOTES-V1.24.0.md'), 'utf8');
+
+  assert.match(layout, /export function getMajorGridDividerIndices/);
+  assert.match(layout, /if \(size < 10\) return \[\]/);
+  assert.match(boardView, /getMajorGridDividerIndices\(puzzle\.width\)/);
+  assert.match(boardView, /verticalDividers\.has\(c\)/);
+  assert.match(boardView, /horizontalDividers\.has\(r\)/);
+  assert.match(styles, /--grid-stroke: clamp\(1\.25px/);
+  assert.match(styles, /\.row-clue\s*\{[\s\S]*?gap: \.52em/);
+  assert.match(html, /title="Restart puzzle"/);
+  assert.match(releaseNotes, /7×7 board stays visually continuous/);
 });

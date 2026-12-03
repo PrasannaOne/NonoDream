@@ -1,6 +1,21 @@
-# NonoDream v1.22.0 project file map
+# NonoDream v1.24.1 project file map
 
 This guide describes the complete versioned archive. The single development ZIP contains the runnable PWA, engine modules, test suite, synthetic simulations, benchmark tools, historical reports and all handoff documentation.
+
+## v1.24.1 visual harmony and action-dock polish
+
+- `index.html`: Share action in the header; persistent Undo, Redo, Fill and Cross controls; styled Settings/About sheets.
+- `web-port/styles.css`: Nonogram-style circular icon dock, balanced four-control portrait layout and four-button landscape stack; accessible text labels remain visually hidden, not removed.
+- `tests/interface-polish.test.js`: checks control presence, redo wiring and layout CSS.
+
+## v1.24.0 mobile interface polish
+
+- `web-port/layout.js`: calculates responsive board geometry and returns true internal 5-cell divider positions.
+- `web-port/board-view.js`: applies major dividers only to actual 5-cell band boundaries, avoiding the stray divider on 7×7 boards.
+- `web-port/styles.css`: clue spacing, grid stroke weight and portrait/landscape action-dock refinements.
+- `index.html`: distinct restart icon and clearer restart tooltip.
+- `tests/layout.test.js`: covers 5×5, 7×7, 10×10 and 15×15 divider positions plus responsive layout bounds.
+- `benchmarks/FRESH-ARCHIVE-RETEST-V1.24.0.md`: clean extraction, 463-file manifest, 204-test and syntax-check results.
 
 ## v1.22.0 generator trace-selection audit additions
 
@@ -317,7 +332,7 @@ Node's built-in test runner covers adaptive generation, Worker identity, Bayesia
 
 - `benchmarks/FRESH-ARCHIVE-RETEST-V1.17.0.md`: final clean-extraction verification report.
 
-## v1.23.0 Worker profiling
+## v1.23.0 Worker profiling (retained in v1.24)
 
 - `benchmarks/node-worker-runtime-profile-v1.23.0.mjs` runs the production puzzle Worker in a Node Worker thread and records latency, worker-isolate heap, main-thread timer drift and cancellation.
 - `benchmarks/worker/node-worker-adapter.mjs` bridges Node `worker_threads` messages to the production Worker entrypoint.

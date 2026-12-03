@@ -9,7 +9,7 @@
 **[Play NonoDream](https://prasannaone.github.io/NonoDream/)** · **[Source repository](https://github.com/PrasannaOne/NonoDream)**
 
 <p>
-  <img src="https://img.shields.io/badge/Release-v1.23.0-8b72d6?style=flat-square" alt="Version 1.23.0" />
+  <img src="https://img.shields.io/badge/Release-v1.24.1-8b72d6?style=flat-square" alt="Version 1.24.1" />
   <img src="https://img.shields.io/badge/Boards-5x5_to_15x15-0ea5e9?style=flat-square" alt="5 by 5 to 15 by 15 boards" />
   <img src="https://img.shields.io/badge/Platform-Mobile_%26_Desktop-16a085?style=flat-square" alt="Mobile and desktop" />
   <img src="https://img.shields.io/badge/Offline--first-PWA-64748b?style=flat-square" alt="Offline first Progressive Web App" />
@@ -40,6 +40,7 @@ There is no account to create and no questionnaire asking you to rate your own a
 | **Fill** | Mark a cell as filled |
 | **Cross** | Mark a cell as empty |
 | **Undo** | Reverse your last move |
+| **Redo** | Restore a move you just undid |
 | **Hint** | Ask for help when you need it |
 | **Complete** | Solve the row and column clues to finish the puzzle |
 
@@ -86,23 +87,19 @@ Generation is prepared ahead in a dedicated Worker where possible. The active ga
 - **Local progress:** completed levels, points and the learning profile stay in the browser on that device.
 - **No gameplay upload:** NonoDream has no player accounts, cloud gameplay telemetry or gameplay-data upload.
 - **Personal appearance:** choose from Lavender, Ocean, Rose, Forest, Midnight and AMOLED themes.
-- **Simple game screen:** the board stays central, with Fill, Cross, Undo and Hint controls close at hand.
+- **Simple game screen:** the board stays central, with Undo, Redo, Fill and Cross controls close at hand, plus Restart and Hint.
 
 For the most reliable offline experience, open the game once while online so the app shell and resources can be cached. Offline availability can depend on which resources have already been requested and cached.
 
-## Current release · v1.23.0
+## Current release · v1.24.1
 
-**Worker Runtime Profiling & Stale-Job Cancellation** · 26 November 2026
+**Visual Harmony & Action Dock** · 2 December 2026
 
-The latest release adds a reproducible Node Worker-thread profile that runs the production puzzle Worker through a thin adapter. The profile records generation latency, worker-isolate heap use, process RSS observations and main-thread timer drift.
+This release brings NonoDream's main screen back in line with the clean visual language of the original Nonogram project: restrained circular icon controls, balanced spacing, and Share in the header. Undo, Redo, Fill and Cross remain four separate controls; Redo is never removed and becomes active after a move is undone. The v1.24.0 clue spacing and grid-divider fixes are retained.
 
-It also fixes stale-preload handling: when a requested plan becomes invalid, the active background Worker is terminated instead of being left to consume CPU. A fresh Worker is created when the next request needs one.
+The puzzle engine, adaptive progression, local save format, progress key and player-model schema are unchanged. The offline shell cache advances to v32 so installed copies receive the updated interface.
 
-This release does not add a solver technique or change candidate ranking, progress storage or the player-model schema.
-
-**Measurement boundary:** these are Node Worker-thread observations, not browser Worker benchmarks or physical Android performance results. They are not device-independent performance guarantees.
-
-[Read the v1.23.0 Worker runtime profile](benchmarks/NODE-WORKER-RUNTIME-PROFILE-V1.23.0.md) · [Version marker](VERSION.md) · [Full change history](CHANGELOG.md)
+[Read the v1.24.1 release notes](docs/RELEASE-NOTES-V1.24.1.md) · [Previous v1.24.0 release notes](docs/RELEASE-NOTES-V1.24.0.md) · [Version marker](VERSION.md)
 
 ## Verification and engineering notes
 
@@ -157,6 +154,8 @@ npm run bench:worker-profile
 - [Human playtest protocol](docs/HUMAN-PLAYTEST-PROTOCOL.md): proposed privacy-preserving approach to real-player calibration.
 - [Version marker](VERSION.md): release version, storage schema and service-worker shell.
 - [Changelog](CHANGELOG.md): historical release changes.
+- [v1.24.1 release notes](docs/RELEASE-NOTES-V1.24.1.md): Nonogram-style visual harmony and four-control action dock.
+- [v1.24.0 release notes](docs/RELEASE-NOTES-V1.24.0.md): mobile board clarity and responsive touch-control changes.
 - [v1.23.0 Worker profile](benchmarks/NODE-WORKER-RUNTIME-PROFILE-V1.23.0.md): methodology, measurements and limitations.
 
 ## Privacy, credits and rights

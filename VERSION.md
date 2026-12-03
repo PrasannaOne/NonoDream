@@ -1,15 +1,34 @@
 # NonoDream version marker
 
-- **Product version:** 1.23.0
-- **Release name:** Worker Runtime Profiling & Stale-Job Cancellation
+- **Product version:** 1.24.1
+- **Release name:** Visual Harmony & Action Dock
 - **Package:** `nonodream`
 - **Progress storage key:** `prasannaone.nonodream.progress.v6` (unchanged)
 - **Player-model schema:** 12 (unchanged)
-- **Service-worker shell:** `prasannaone-nonodream-shell-v30`
-- **Version date:** 2026-11-26
+- **Service-worker shell:** `prasannaone-nonodream-shell-v32`
+- **Version date:** 2026-12-02
 - **Supported puzzle sizes:** square grids 5×5 through 15×15
-- **Complete archive:** `NonoDream-v1.23.0-Development.zip`
+- **Complete archive:** `NonoDream-v1.24.1-Development.zip`
 - **Archive SHA-256:** recorded in the sidecar `.sha256` file
+
+## v1.24.1 release summary
+
+- Restored the original Nonogram visual language for the main action dock: four balanced circular icon controls for Undo, Redo, Fill and Cross. Accessible labels and keyboard actions remain available.
+- Kept Redo present at all times. It is visually muted only while there is no undone move to restore, and becomes available when Undo creates a redo state.
+- Moved Share into the header beside the heart link and Settings, matching the original Nonogram navigation pattern.
+- Refined Settings and About sheets with quieter headings, a three-column theme picker, and a direct repository link.
+- Preserved the v1.24.0 clue spacing, lighter grid strokes and real 5-cell divider logic. No puzzle engine, generator, adaptive progression, save format, progress key or player-model schema changed.
+- Advanced the offline app-shell cache from v31 to v32 so installed copies load the updated interface.
+
+## v1.24.0 release summary
+
+- Improved mobile Nonogram clue legibility with stronger clue contrast and larger visual separation between adjacent run values.
+- Fixed major grid separators: they are now drawn only at actual internal 5-cell band boundaries. A 7×7 board no longer receives an arbitrary divider after cell five; 10×10 and 15×15 keep their intentional 5-cell grouping.
+- Reduced cell-grid stroke weight for a less heavy board while keeping the major band boundary distinct.
+- Refined the bottom action dock with consistent button geometry, icon sizing, labels and disabled-state contrast across portrait and landscape layouts.
+- Replaced the restart button's undo-like glyph with a clear circular refresh symbol.
+- Added focused regression coverage for major-divider locations and layout bounds. The puzzle engine, candidate ranking, progression, progress storage key v6, player-model schema 12 and save format are unchanged.
+- Advanced the offline shell from v30 to v31 because the updated board renderer and stylesheet are cached application assets.
 
 ## v1.23.0 release summary
 

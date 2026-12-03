@@ -1,4 +1,4 @@
-# NonoDream architecture · v1.23.0 · Worker Runtime Profiling & Stale-Job Cancellation
+# NonoDream architecture · v1.24.1 · Visual Harmony & Action Dock
 
 ## Product behaviour
 
@@ -271,7 +271,7 @@ A separate adversarial test executes 72 low-budget solver configurations on know
 
 `benchmarks/performance-stress-benchmark.js` measures an experienced-profile 15×15 adaptive batch with three candidates. It uses the generator default 500-attempt bound, reports latency distribution and Node heap-used / post-GC retained-heap / external-memory / RSS deltas, runs eight samples in the integrated suite and supports a separate 20-sample run via `SAMPLES=20 npm run bench:stress`. Because this runs on Node rather than a representative browser and Android device, it cannot establish mobile performance, browser memory peaks or device compatibility.
 
-The current service-worker shell is `prasannaone-nonodream-shell-v26`; progress key v6 and player-model schema 12 are unchanged in v1.18.0. The hybrid-domain propagation change adds no posterior or save migration; existing local evidence is retained.
+Historical v1.18.0 used service-worker shell `prasannaone-nonodream-shell-v26`; the current shell is v31, with progress key v6 and player-model schema 12 retained. The hybrid-domain propagation change adds no posterior or save migration; existing local evidence is retained.
 
 
 ## v1.11.0 proof-soundness verification
@@ -288,3 +288,8 @@ Line-pattern proof depth describes the deepest nested proof layer actually used 
 ## v1.23 Worker lifecycle
 
 The adaptive preloader terminates its dedicated Worker whenever a pending plan is invalidated. This prevents obsolete generation from continuing to consume CPU after replay, profile reset or difficulty-feedback changes. The next request creates a fresh Worker lazily. Node Worker-thread profiling is recorded in `benchmarks/NODE-WORKER-RUNTIME-PROFILE-V1.23.0.md`; it is not a substitute for browser or physical Android measurements.
+
+
+## v1.24 interface integrity
+
+The board view places major 5-cell separators only at true internal band boundaries; 5×5 and 7×7 boards remain continuous, while 10×10 and 15×15 retain their 5-cell bands. Clue runs are spaced for small-screen legibility. The bottom action dock uses consistent touch targets and visible labels. These are presentation changes only: the Nonogram solver, puzzle generation, adaptive controller, progress key v6 and player-model schema 12 are unchanged.

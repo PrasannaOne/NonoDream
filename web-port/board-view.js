@@ -1,5 +1,5 @@
 import { CELL, getCompletedLines } from './interaction.js';
-import { calculateBoardLayout } from './layout.js';
+import { calculateBoardLayout, getMajorGridDividerIndices } from './layout.js';
 import { getKeyboardCellTarget } from './keyboard-input.js';
 
 const $ = (id) => document.getElementById(id);
@@ -21,6 +21,8 @@ export function createBoardView({ getState, onCellDown, onCellClick, announce })
     const rowClues = make('div', 'row-clues'); rowClues.style.setProperty('--n', puzzle.height);
     const cells = make('div', 'cells'); cells.style.setProperty('--n', puzzle.width);
     const doneLines = getCompletedLines(board, puzzle.solution);
+    const verticalDividers = new Set(getMajorGridDividerIndices(puzzle.width));
+    const horizontalDividers = new Set(getMajorGridDividerIndices(puzzle.height));
     puzzle.clues.columns.forEach((clue, c) => {
       const done = doneLines.columns.includes(c);
       const el = make('div', `clue column-clue${done ? ' done' : ''}`);
@@ -37,8 +39,8 @@ export function createBoardView({ getState, onCellDown, onCellClick, announce })
     });
     for (let r=0;r<puzzle.height;r++) for(let c=0;c<puzzle.width;c++) {
       const state = board.getState(r,c); const cell = make('button', `cell${state===CELL.FILLED?' filled':state===CELL.CROSSED?' crossed':''}`);
-      if ((c + 1) % 5 === 0 && c < puzzle.width - 1) cell.classList.add('g-r');
-      if ((r + 1) % 5 === 0 && r < puzzle.height - 1) cell.classList.add('g-b');
+      if (verticalDividers.has(c)) cell.classList.add('g-r');
+      if (horizontalDividers.has(r)) cell.classList.add('g-b');
       cell.type='button'; cell.dataset.row=r; cell.dataset.col=c;
       cell.setAttribute('aria-label', `Row ${r+1}, column ${c+1}, ${state}`);
       cell.setAttribute('aria-describedby', `row-clue-${r} column-clue-${c}`);

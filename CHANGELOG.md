@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.24.0 · Mobile Board Clarity & Touch Controls · 2026-12-01
+
+- Fixed 5-cell grouping lines so 5×5 and 7×7 boards do not show a misleading divider through the middle; 10×10 and 15×15 retain their intentional 5-cell bands.
+- Increased the separation and contrast of row and column clue runs so sequences such as `3 2` and `1 1 1 1` remain readable on compact screens.
+- Reduced the default grid stroke weight and refined the bottom action controls for more consistent tap targets, labels and disabled states.
+- Changed the restart glyph to a distinct circular refresh mark and clarified its tooltip.
+- Added regression tests for 5-, 7-, 10- and 15-cell divider positions; the fresh archive passed 204/204 tests and syntax checks.
+- Advanced the offline service-worker shell from v30 to v31. Progress key v6 and player-model schema 12 are unchanged.
+
 ## 1.23.0 · Worker Runtime Profiling & Stale-Job Cancellation · 2026-11-26
 
 - Added a Node Worker-thread benchmark that imports the production puzzle Worker and measures generation latency, worker-isolate heap, process RSS observation and main-thread timer drift.
@@ -111,6 +120,14 @@
 - Human difficulty calibration and physical Android/browser profiling remain unverified.
 
 # NonoDream changelog
+
+## 1.24.1 · Visual Harmony & Action Dock · 2026-12-02
+
+- Restored the original Nonogram-style circular, icon-led action dock with four equal controls: Undo, Redo, Fill and Cross. Redo stays visible and only appears muted when no redo action is available.
+- Moved Share into the header next to the heart and Settings controls.
+- Refined Settings and About sheets while preserving NonoDream learning controls and existing game behaviour.
+- Preserved v1.24.0 clue/grid clarity improvements; advanced the offline shell to v32.
+
 
 ## 1.12.0 · Evidence-Triggered Expert Candidate Selection · 2026-11-22
 

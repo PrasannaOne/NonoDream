@@ -770,3 +770,16 @@ Research references to revisit:
 - [x] Regression verifies stale worker messages cannot satisfy a newer plan.
 - [ ] Browser Worker and physical Android measurements remain outstanding.
 - [x] Final v1.23.0 ZIP extracted cleanly; 453 internal manifest entries verified; 199/199 tests and syntax checks passed.
+
+
+## v1.24.0 mobile interface clarity
+
+- [x] Remove the misleading fifth-cell separator from 5×5 and 7×7 boards; keep true 5-cell bands on 10×10 and 15×15 boards.
+- [x] Increase row/column clue separation and contrast for compact phone screens.
+- [x] Reduce the ordinary grid stroke while preserving a stronger band boundary.
+- [x] Refine the portrait action dock and keep the compact landscape control rail.
+- [x] Make the Restart symbol visually distinct from Undo.
+- [x] Add regression tests for divider positions and responsive layout bounds.
+- [x] Preserve puzzle generation, solver logic, adaptive progression, progress key v6, player-model schema 12 and save compatibility.
+- [x] Advance the offline shell v30→v31.
+- [~] Visual rendering in a browser and physical Android device QA remain to be completed outside this runner.

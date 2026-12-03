@@ -475,53 +475,165 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent-strong);
 }
 
 
-/* ---- v1.24 sleek pass: flat, quiet, scales from watch-size to desktop ---- */
-:root { --radius: 16px; }
-.icon-button, .clear-board-button, .hint-button, .points-line, .tool-button {
-  backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important;
+/* NonoDream v1.24.1 · visual harmony with the original Nonogram interface */
+.howto { margin: 0 0 12px; padding-left: 18px; color: var(--muted-strong); font-size: 13px; line-height: 1.7; }
+.howto b { color: var(--ink); }
+
+/* Keep the v1.24.0 board-clarity work intact. */
+.board { --grid-stroke: clamp(1.25px, .42vw, 1.9px); }
+.clue { color: var(--ink); font-weight: 600; }
+.column-clue { gap: .28em; padding-bottom: 4px; }
+.row-clue { gap: .52em; padding-right: 8px; }
+.cell.g-r { border-right-width: calc(var(--grid-stroke) * 1.65); }
+.cell.g-b { border-bottom-width: calc(var(--grid-stroke) * 1.65); }
+
+/* Quiet, crisp header controls. The Share action now sits beside the heart
+   and Settings, matching the original Nonogram navigation pattern. */
+.icon-button {
+  border-color: color-mix(in srgb, var(--border) 72%, transparent);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  box-shadow: 0 4px 12px rgba(50,55,80,.055), inset 0 1px 0 rgba(255,255,255,.42);
+  backdrop-filter: blur(10px) saturate(1.15);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
 }
-.icon-button { background: transparent; border-color: transparent; }
-.brand-heart svg { width: 22px; height: 22px; filter: none; }
-.brand-title { font-weight: 300; letter-spacing: -.05em; }
-.clear-board-button, .hint-button { background: transparent; border-color: var(--border); }
-.points-line { background: transparent; border-color: var(--border); }
+.icon-button svg { width: 24px; height: 24px; }
+.brand-heart { color: var(--heart); }
+.brand-heart svg { width: 23px; height: 23px; fill: var(--heart); stroke: var(--heart); stroke-width: .65; filter: none; }
+.brand-title { font-weight: 300; letter-spacing: -.055em; }
+.clear-board-button, .hint-button {
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  box-shadow: 0 4px 12px rgba(50,55,80,.045), inset 0 1px 0 rgba(255,255,255,.36);
+  backdrop-filter: blur(10px) saturate(1.12);
+  -webkit-backdrop-filter: blur(10px) saturate(1.12);
+}
+.points-line {
+  background: color-mix(in srgb, var(--surface) 52%, transparent);
+  border-color: var(--border);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32);
+  backdrop-filter: blur(8px) saturate(1.08);
+  -webkit-backdrop-filter: blur(8px) saturate(1.08);
+}
 .hint-button { position: relative; }
 .hint-button::after {
   content: attr(data-cost); position: absolute; right: -3px; bottom: -3px; min-width: 20px; height: 18px; padding: 0 5px;
-  display: grid; place-items: center; border-radius: 9px; background: var(--accent-strong); color: var(--surface);
+  display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--surface) 70%, transparent);
+  border-radius: 9px; background: var(--accent-strong); color: var(--surface);
   font-size: 10px; font-weight: 700; line-height: 1;
 }
 .hint-button:disabled::after { opacity: .6; }
-.cell.g-r { border-right-color: color-mix(in srgb, var(--grid-strong) 55%, var(--ink)); border-right-width: calc(var(--grid-stroke) * 1.5); }
-.cell.g-b { border-bottom-color: color-mix(in srgb, var(--grid-strong) 55%, var(--ink)); border-bottom-width: calc(var(--grid-stroke) * 1.5); }
-.cell.filled { background: var(--accent-strong); }
-.tool-button { border-radius: 22px; background: var(--surface-soft); border-color: transparent; gap: 2px; align-content: center; }
-.tool-button.active { background: var(--accent); color: var(--accent-ink); }
-.tool-button span { position: static; width: auto; height: auto; margin: 0; clip: auto; overflow: visible; font-size: 11px; font-weight: 600; letter-spacing: .02em; }
-.tool-button svg { width: 34%; height: 34%; }
-@media (orientation: portrait) {
-  .toolbar { min-height: calc(clamp(84px, 13vh, 112px) + env(safe-area-inset-bottom)); flex-basis: calc(clamp(84px, 13vh, 112px) + env(safe-area-inset-bottom)); gap: 14px; }
-  .tool-button { width: min(100%, 120px); max-width: 120px; aspect-ratio: auto; height: clamp(56px, 8.5vh, 72px); }
+
+/* Four equal touch targets: Undo, Redo, Fill and Cross. Labels remain in the
+   accessibility tree; the icon-only dock follows Nonogram's quieter design. */
+.toolbar {
+  width: 100%; min-height: calc(clamp(104px, 14vh, 156px) + env(safe-area-inset-bottom));
+  flex: 0 0 calc(clamp(104px, 14vh, 156px) + env(safe-area-inset-bottom));
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 3vw, 22px); align-items: center; justify-items: center;
+  padding: 8px 0 max(8px, env(safe-area-inset-bottom)); border-top: 0;
 }
-@media (orientation: landscape) and (max-height: 560px) { .tool-button span { display: none; } .tool-button svg { width: 50%; height: 50%; } }
-.dialog { padding: 22px 20px 18px; border-radius: 22px; background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
-.dialog h2 { font-size: 21px; margin: 0 0 16px; }
+.tool-button {
+  width: min(clamp(56px, 11vh, 98px), 100%); max-width: 98px; aspect-ratio: 1;
+  min-width: 0; height: auto; display: grid; place-items: center; align-content: center;
+  grid-template-rows: 1fr; gap: 0; padding: 0;
+  border: 1px solid var(--glass-border); border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 82%, transparent); color: var(--muted-strong);
+  cursor: pointer; touch-action: manipulation;
+  box-shadow: 0 6px 16px rgba(50,55,80,.065), inset 0 1px 0 rgba(255,255,255,.58);
+  backdrop-filter: blur(10px) saturate(1.12);
+  -webkit-backdrop-filter: blur(10px) saturate(1.12);
+  transition: background-color .15s ease, color .15s ease, transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .16s ease, border-color .15s ease;
+}
+.tool-button span {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+.tool-button svg {
+  width: clamp(24px, 4.5vh, 36px); height: clamp(24px, 4.5vh, 36px);
+  fill: none; stroke: currentColor; stroke-width: 1.9;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.tool-button.active {
+  border-color: color-mix(in srgb, var(--accent-strong) 42%, var(--glass-border));
+  background: color-mix(in srgb, var(--accent) 48%, var(--surface));
+  color: var(--accent-ink);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent-strong) 13%, transparent), inset 0 1px 0 rgba(255,255,255,.62);
+}
+.tool-button:active:not(:disabled) { transform: scale(.92); box-shadow: inset 0 2px 7px rgba(40,45,65,.12); }
+.tool-button:disabled {
+  opacity: .62; cursor: default; background: color-mix(in srgb, var(--surface-soft) 78%, var(--surface));
+  border-color: color-mix(in srgb, var(--border) 82%, transparent); box-shadow: none;
+}
+#undoButton:not(:disabled), #redoButton:not(:disabled) { color: var(--muted-strong); }
+[data-tool="fill"] svg { fill: currentColor; stroke: none; }
+[data-tool="cross"] svg { stroke-width: 2.35; }
+
+/* Compact, calm settings sheets. */
+.dialog { padding: 22px 20px 18px; border-radius: 24px; background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.dialog h2 { margin: 2px 0 16px; font-size: 21px; letter-spacing: -.45px; font-weight: 650; }
+.dialog-eyebrow { margin: 0; color: var(--accent-ink) !important; font-size: 9px !important; font-weight: 800; letter-spacing: 1.2px; }
 .theme-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .theme-choice { min-height: 46px; padding: 8px 9px; grid-template-columns: 20px minmax(0, 1fr); border-radius: 14px; gap: 0 7px; }
 .theme-swatch { width: 20px; height: 20px; grid-row: auto; }
-.theme-choice > span:nth-child(2) { font-size: 11px; }
+.theme-choice > span:nth-child(2) { min-width: 0; font-size: 11px; }
 .settings-rows { display: grid; border-top: 1px solid var(--border); }
-.row-button { padding: 14px 2px; border: 0; border-bottom: 1px solid var(--border); background: transparent; color: var(--ink); font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
-.settings-reset { display: flex; justify-content: space-between; gap: 12px; padding-top: 6px; }
-.about-dialog a { color: var(--accent-ink); }
+.row-button { min-height: 46px; padding: 13px 2px; border: 0; border-bottom: 1px solid var(--border); background: transparent; color: var(--ink); font-size: 13px; font-weight: 650; text-align: left; cursor: pointer; }
+.settings-reset { display: flex; justify-content: space-between; gap: 12px; padding-top: 8px; }
+.about-dialog h2 { margin-bottom: 10px; }
+.about-dialog p { margin: 0 0 12px; }
+.about-credit { display: flex; align-items: center; gap: 9px; margin: 18px 0 12px; color: var(--muted-strong); font-size: 12px; }
+.credit-heart { color: #dc8fa6; font-size: 19px; line-height: 1; }
+.repository-link { min-height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-soft); color: var(--accent-ink); text-decoration: none; font-size: 12px; font-weight: 700; }
+.repository-link svg { width: 19px; height: 19px; flex: 0 0 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.repository-link .external-arrow { width: 16px; height: 16px; margin-left: auto; }
 .completion-dialog h2 { font-size: clamp(24px, 6vw, 30px); margin-bottom: 16px; font-weight: 560; }
 .completion-action { min-height: 54px; font-size: 17px; }
 .completion-stat { font-size: 16px; }
 
-.howto { margin: 0 0 12px; padding-left: 18px; color: var(--muted-strong); font-size: 13px; line-height: 1.7; }
-.howto b { color: var(--ink); }
-
-#redoButton { background: var(--surface-soft); }
-.tool-button:disabled { opacity: .4; }
-@media (orientation: portrait) { .toolbar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } }
-@media (orientation: landscape) and (max-height: 560px) { .toolbar { grid-template-rows: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 420px) {
+  .app-shell { padding-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right)); }
+  .topbar { gap: 5px; }
+  .header-actions { gap: clamp(4px, 1.8vw, 8px); }
+  .icon-button { width: clamp(38px, 11.5vw, 46px); height: clamp(38px, 11.5vw, 46px); }
+  .brand-title { font-size: clamp(23px, 7vw, 32px); }
+  .level-row { gap: 5px; }
+  .points-line { padding-inline: 11px; }
+  .row-clue { padding-right: 6px; gap: .48em; }
+  .toolbar { gap: 7px; min-height: calc(98px + env(safe-area-inset-bottom)); flex-basis: calc(98px + env(safe-area-inset-bottom)); }
+  .tool-button { width: min(clamp(54px, 10.5vh, 82px), 100%); }
+  .tool-button svg { width: 25px; height: 25px; }
+}
+@media (max-width: 360px) {
+  .app-shell { padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); }
+  .header-actions { gap: 3px; }
+  .level-row { grid-template-columns: 40px minmax(0,1fr) 40px; }
+  .clear-board-button, .hint-button { width: 40px; height: 40px; }
+  .toolbar { gap: 5px; }
+  .tool-button { width: min(clamp(50px, 10vh, 72px), 100%); }
+}
+@media (max-height: 650px) and (orientation: portrait) {
+  .toolbar { min-height: calc(92px + env(safe-area-inset-bottom)); flex-basis: calc(92px + env(safe-area-inset-bottom)); }
+  .tool-button { width: min(clamp(52px, 10vh, 74px), 100%); }
+  .tool-button svg { width: 23px; height: 23px; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .toolbar {
+    grid-column: 2; grid-row: 1 / span 2; width: 70px; min-height: 0; height: 100%; flex: none;
+    grid-template-columns: 1fr; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 3px 0;
+  }
+  .tool-button { width: min(52px, 13vh); height: auto; aspect-ratio: 1; max-width: 52px; }
+  .tool-button svg { width: 54%; height: 54%; }
+}
+@media (orientation: landscape) and (max-height: 390px) {
+  .toolbar { width: 58px; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 2px; }
+  .tool-button { width: min(44px, 12vh); max-width: 44px; }
+  .tool-button svg { width: 22px; height: 22px; }
+}
+@media (hover: none), (pointer: coarse) {
+  .icon-button, .clear-board-button, .hint-button, .points-line, .tool-button {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon-button, .clear-board-button, .hint-button, .tool-button { transition: none !important; }
+}

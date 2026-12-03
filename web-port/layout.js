@@ -11,7 +11,7 @@ export function calculateBoardLayout({ width, height, size, maxRowClueChars = 1,
 
   const clueFontSize = Math.max(8, Math.min(14, width * 0.034, height * 0.03));
   const rowClueWidth = Math.ceil(Math.max(27,
-    maxRowClueChars * clueFontSize * 0.61 + 12));
+    maxRowClueChars * clueFontSize * 0.61 + 16));
   const columnClueHeight = Math.ceil(Math.max(34,
     maxColumnClues * clueFontSize * 1.2 + 10));
   const cellSize = Math.max(1, Math.floor(Math.min(
@@ -28,4 +28,20 @@ export function calculateBoardLayout({ width, height, size, maxRowClueChars = 1,
     boardWidth: rowClueWidth + size * cellSize,
     boardHeight: columnClueHeight + size * cellSize
   };
+}
+
+
+/** Return zero-based cell indices before true 5-cell band boundaries.
+ * Small boards (5x5 and 7x7) stay visually continuous.
+ */
+export function getMajorGridDividerIndices(size) {
+  if (!Number.isInteger(size) || size < 1 || size > 15) {
+    throw new RangeError('Grid size must be an integer from 1 to 15.');
+  }
+  if (size < 10) return [];
+  const indices = [];
+  for (let boundary = 5; boundary < size; boundary += 5) {
+    indices.push(boundary - 1);
+  }
+  return indices;
 }
