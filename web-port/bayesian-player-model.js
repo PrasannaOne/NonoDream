@@ -292,11 +292,6 @@ export function recordPuzzleOutcome(model, outcome = {}) {
   };
 }
 
-export function serializePlayerModel(model) {
-  return JSON.stringify(normalizePlayerModel(model));
-}
-
-
 /**
  * Record an optional human rating of a completed puzzle. A rating is local,
  * pseudonymous and keyed to that puzzle so replaying it cannot inflate the

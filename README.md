@@ -9,7 +9,7 @@
 **[Play NonoDream](https://prasannaone.github.io/NonoDream/)** · **[Source repository](https://github.com/PrasannaOne/NonoDream)**
 
 <p>
-  <img src="https://img.shields.io/badge/Release-v1.24.3-8b72d6?style=flat-square" alt="Version 1.24.3" />
+  <img src="https://img.shields.io/badge/Release-v1.25.0-8b72d6?style=flat-square" alt="Version 1.25.0" />
   <img src="https://img.shields.io/badge/Boards-5x5_to_15x15-0ea5e9?style=flat-square" alt="5 by 5 to 15 by 15 boards" />
   <img src="https://img.shields.io/badge/Platform-Mobile_%26_Desktop-16a085?style=flat-square" alt="Mobile and desktop" />
   <img src="https://img.shields.io/badge/Offline--first-PWA-64748b?style=flat-square" alt="Offline first Progressive Web App" />
@@ -46,7 +46,7 @@ There is no account to create and no difficulty question interrupting each puzzl
 | **Hint** | Ask for help when you need it |
 | **Complete** | Solve the row and column clues to finish the puzzle |
 
-The interface is designed for touch screens as well as desktop browsers. Open the game and start with the controls on the board.
+The interface supports touch screens, mouse and drag input, and keyboard cell navigation in desktop browsers. On a computer, focus a cell, use the arrow keys to move, then press Enter or Space to mark it.
 
 ## A journey that adapts to you
 
@@ -93,19 +93,21 @@ Generation is prepared ahead in a dedicated Worker where possible. The active ga
 
 For the most reliable offline experience, open the game once while online so the app shell and resources can be cached. Offline availability can depend on which resources have already been requested and cached.
 
-## Current release · v1.24.3
+## Current release · v1.25.0
 
-**Quiet Completion & Share Identity** · 3 December 2026
+**Polished Input, Palette Contrast & Leaner Runtime** · 4 December 2026
 
-This release removes the difficulty question from every completion screen. Players can still leave optional challenge feedback from Settings, whenever they choose. NonoDream continues learning from gameplay automatically. Recurring Ko-fi prompts are gone; a quiet Support link remains in About.
+The board now delegates pointer, click, keyboard and animation events at one stable root instead of attaching three listeners to every cell. Cell updates use cached node references, reducing work and listener count on larger boards. The Fill/Cross dock, compact Settings and desktop layout from v1.24.4 are retained.
 
-The app now has a dedicated purple nonogram app icon and a matching 1200×630 social preview card, shown above, with Open Graph and Twitter metadata. The same artwork is packaged for PWA installation, browser tabs and Apple touch icons. The two-control Fill/Cross dock, original Nonogram-inspired visual language, puzzle engine, adaptive progression, progress key and player-model schema are retained. The offline shell cache advances to v35.
+All six palettes now meet at least 3:1 contrast for grid boundaries against cells, while primary text meets 4.5:1 against the theme background. The app uses native system font stacks without external font downloads. Theme swatches and browser theme-colour metadata are aligned.
 
-[Read the v1.24.3 release notes](docs/RELEASE-NOTES-V1.24.3.md) · [Previous v1.24.1 release notes](docs/RELEASE-NOTES-V1.24.1.md) · [Version marker](VERSION.md)
+The old multi-mode workspace wrapper was removed from active runtime state. A one-time migration reads older save keys, preserves the selected profile, active board, points, time and action counters, then writes a flat v7 journey. Old source records remain as rollback-safe migration inputs until a full reset. Unused engine/model helpers and stale CSS selectors were removed. The offline shell cache advances to v38.
+
+[Read the v1.25.0 release notes](docs/RELEASE-NOTES-V1.25.0.md) · [Previous v1.24.4 release notes](docs/RELEASE-NOTES-V1.24.4.md) · [Version marker](VERSION.md)
 
 ## Verification and engineering notes
 
-The independent oracle check covers 126 deterministic generated puzzles across every supported size (5×5 to 15×15). The project also includes automated regression tests, known-solution reasoning checks, independent uniqueness checks and targeted fixtures for advanced solver stages. These provide finite engineering evidence, not a formal proof that every possible puzzle or execution path is correct.
+The independent oracle check covers 126 deterministic generated puzzles across every supported size (5×5 to 15×15), with zero failures in the current v1.25.0 run. A separate known-solution property check covered 300 valid partial boards with zero contradictions or incorrect commitments (239 solved and 61 safely stalled). The v1.25.0 build passes **220 automated tests** and project-wide JavaScript syntax checks. These finite checks are engineering evidence, not a formal proof; rendered-browser and physical-device review remains outstanding. See the [deep quality audit](docs/QUALITY-AUDIT-V1.25.0.md) for scope and limits.
 
 Human difficulty calibration remains a separate question: engine traces and candidate percentiles are not substitutes for real-player testing. The repository includes a playtest protocol, but no completed human-calibration study is claimed here.
 
@@ -158,7 +160,10 @@ npm run bench:worker-profile
 - [Human playtest protocol](docs/HUMAN-PLAYTEST-PROTOCOL.md): proposed privacy-preserving approach to real-player calibration.
 - [Version marker](VERSION.md): release version, storage schema and service-worker shell.
 - [Changelog](CHANGELOG.md): historical release changes.
-- [v1.24.3 release notes](docs/RELEASE-NOTES-V1.24.3.md): two-control action dock and removal of move-history logic.
+- [v1.25.0 release notes](docs/RELEASE-NOTES-V1.25.0.md): delegated board input, accessible palettes, save migration and runtime cleanup.
+- [v1.25.0 deep quality audit](docs/QUALITY-AUDIT-V1.25.0.md): source cleanup, theme contrast, migration safeguards and reproducible verification results.
+- [v1.24.4 release notes](docs/RELEASE-NOTES-V1.24.4.md): compact settings, calmer grid dividers and responsive play.
+- [v1.24.3 release notes](docs/RELEASE-NOTES-V1.24.3.md): app icon, social preview and quiet completion.
 - [v1.24.1 release notes](docs/RELEASE-NOTES-V1.24.1.md): Nonogram-style visual harmony and four-control action dock.
 - [v1.24.0 release notes](docs/RELEASE-NOTES-V1.24.0.md): mobile board clarity and responsive touch-control changes.
 - [v1.23.0 Worker profile](benchmarks/NODE-WORKER-RUNTIME-PROFILE-V1.23.0.md): methodology, measurements and limitations.

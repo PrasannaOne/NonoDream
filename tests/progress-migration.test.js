@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeProgress, MAX_GRID_SIZE, getHintCost, createGameRepository, GAME_STATE_KEY, completeLevel, RECENT_VISUAL_PATTERN_LIMIT, RECENT_CLUE_PATTERN_LIMIT } from '../web-port/progress.js';
+import { normalizeProgress, MAX_GRID_SIZE, getHintCost, createProgressRepository, PROGRESS_KEY, completeLevel, RECENT_VISUAL_PATTERN_LIMIT, RECENT_CLUE_PATTERN_LIMIT } from '../web-port/progress.js';
 
 test('progress accepts 15x15 snapshots and retains action counters', () => {
   const state = normalizeProgress({
@@ -32,7 +32,7 @@ test('progress accepts 15x15 snapshots and retains action counters', () => {
 
 test('full game reset clears canonical and legacy progress but preserves the separate theme preference', () => {
   const values = new Map([
-    [GAME_STATE_KEY, JSON.stringify({ schemaVersion: 1, currentMode: 'easy', profiles: {} })],
+    ['prasannaone.nonodream.game.v2', JSON.stringify({ schemaVersion: 1, currentMode: 'easy', profiles: {} })],
     ['prasannaone.nonogram.game.v1', JSON.stringify({ currentLevel: 22, points: 300 })],
     ['prasannaone.nonodream.progress.v5', JSON.stringify({ currentLevel: 22, points: 300 })],
     ['prasannaone.nonodream.theme.v1', 'midnight']
@@ -42,16 +42,16 @@ test('full game reset clears canonical and legacy progress but preserves the sep
     setItem(key, value) { values.set(key, value); },
     removeItem(key) { values.delete(key); }
   };
-  const repository = createGameRepository(storage);
+  const repository = createProgressRepository(storage);
   const fresh = repository.reset();
-  assert.equal(fresh.profiles.easy.currentLevel, 1);
-  assert.equal(fresh.profiles.easy.completedThrough, 0);
-  assert.equal(fresh.profiles.easy.points, 0);
+  assert.equal(fresh.currentLevel, 1);
+  assert.equal(fresh.completedThrough, 0);
+  assert.equal(fresh.points, 0);
   assert.equal(values.has('prasannaone.nonogram.game.v1'), false);
   assert.equal(values.has('prasannaone.nonodream.progress.v5'), false);
   assert.equal(values.has('prasannaone.nonodream.progress.v6'), false);
   assert.equal(values.get('prasannaone.nonodream.theme.v1'), 'midnight');
-  assert.equal(JSON.parse(values.get(GAME_STATE_KEY)).profiles.easy.currentLevel, 1);
+  assert.equal(JSON.parse(values.get(PROGRESS_KEY)).currentLevel, 1);
 });
 
 import { createVisualSignature } from '../web-port/puzzle-diversity.js';
@@ -106,12 +106,12 @@ test('legacy v0.8 standalone progress is migrated into the current game profile 
     setItem(key, value) { values.set(key, value); },
     removeItem(key) { values.delete(key); }
   };
-  const repository = createGameRepository(storage);
+  const repository = createProgressRepository(storage);
   const migrated = repository.load();
-  assert.equal(migrated.profiles.easy.currentLevel, 23);
-  assert.equal(migrated.profiles.easy.points, 690);
-  assert.equal(migrated.profiles.easy.schemaVersion, 5);
-  assert.equal(migrated.profiles.easy.recentVisualPatterns.length, 1);
-  assert.deepEqual(migrated.profiles.easy.recentCluePatterns, []);
-  assert.ok(values.has(GAME_STATE_KEY));
+  assert.equal(migrated.currentLevel, 23);
+  assert.equal(migrated.points, 690);
+  assert.equal(migrated.schemaVersion, 5);
+  assert.equal(migrated.recentVisualPatterns.length, 1);
+  assert.deepEqual(migrated.recentCluePatterns, []);
+  assert.ok(values.has(PROGRESS_KEY));
 });

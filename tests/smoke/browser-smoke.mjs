@@ -1,7 +1,7 @@
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { build } from 'esbuild';
 import { readFileSync } from 'node:fs';
-const root = '/home/claude/NonoDream-main/';
+const root = new URL('../../', import.meta.url).pathname;
 const out = await build({ entryPoints: [root + 'web-port/app.js'], bundle: true, format: 'iife', write: false, define: { 'import.meta.url': '"file:///app/web-port/app.js"' }, logLevel: 'silent' });
 const errors = [];
 const vc = new VirtualConsole(); vc.on('jsdomError', e => errors.push(String(e.message || e))); vc.on('error', e => errors.push(String(e))); vc.on('warn', e => errors.push('warn ' + e));
@@ -27,6 +27,10 @@ $('clearBoardButton').click(); check('restart clears', !cells().some(c => c.clas
 check('only Fill and Cross tools remain', w.document.querySelectorAll('.toolbar [data-tool]').length === 2);
 $('settingsButton').click(); check('settings opens', $('settingsDialog').hasAttribute('open'));
 w.document.querySelector('[data-theme-choice="amoled"]').click(); check('theme applies', w.document.documentElement.dataset.theme === 'amoled');
-$('aboutButton').click(); check('about opens', $('aboutDialog').hasAttribute('open') && !$('settingsDialog').hasAttribute('open'));
+$('challengeFeedbackButton').click(); check('optional feedback opens separately', $('challengeFeedbackDialog').hasAttribute('open') && !$('settingsDialog').hasAttribute('open'));
+$('challengeFeedbackDialog').querySelector('[data-close-dialog]').click();
+$('settingsButton').click(); $('learningDetailsButton').click(); check('learning profile opens separately', $('learningDialog').hasAttribute('open') && !$('settingsDialog').hasAttribute('open'));
+$('learningDialog').querySelector('[data-close-dialog]').click();
+$('settingsButton').click(); $('aboutButton').click(); check('about opens', $('aboutDialog').hasAttribute('open') && !$('settingsDialog').hasAttribute('open'));
 console.log(errors.length ? 'ERRORS:\n' + errors.join('\n') : 'no runtime errors');
 process.exit(errors.length ? 1 : 0);

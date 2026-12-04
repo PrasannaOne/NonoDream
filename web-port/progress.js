@@ -1,18 +1,22 @@
 import { normaliseVisualSignatureHistory } from './puzzle-diversity.js';
 import { normaliseCluePatternHistory } from './clue-diversity.js';
 
-/*
- * NonoDream progress storage. The old difficulty-profile containers remain
- * temporarily as a save-migration bridge; the player-facing game is adaptive.
- */
-
-export const PROGRESS_KEY = 'prasannaone.nonodream.progress.v6';
-export const LEGACY_PROGRESS_KEYS = Object.freeze(['prasannaone.nonodream.progress.v5', 'prasannaone.nonogram.progress.v4', 'prasannaone.nonogram.progress.v3', 'prasannaone.nonogram.progress.v2', 'prasannaone.nonogram.progress.v1']);
-export const LEVELS_PER_BATCH = 10; // Legacy compatibility only; no batches in the product flow.
-export const LEVELS_PER_PAGE = 10;  // Legacy helper only; no level picker in the product flow.
+/* Local, single-journey progress storage. Old save formats are read once,
+ * normalised, and copied forward without keeping their obsolete mode wrappers. */
+export const PROGRESS_KEY = 'prasannaone.nonodream.progress.v7';
+const LEGACY_GAME_STATE_KEY = 'prasannaone.nonodream.game.v2';
+export const LEGACY_PROGRESS_KEYS = Object.freeze([
+  LEGACY_GAME_STATE_KEY,
+  'prasannaone.nonodream.progress.v6',
+  'prasannaone.nonodream.progress.v5',
+  'prasannaone.nonogram.game.v1',
+  'prasannaone.nonogram.progress.v4',
+  'prasannaone.nonogram.progress.v3',
+  'prasannaone.nonogram.progress.v2',
+  'prasannaone.nonogram.progress.v1'
+]);
 export const MAX_LEVEL_ID = 1_000_000;
 export const MAX_GRID_SIZE = 15;
-export const POINTS_PER_GRID_DIMENSION = 30; // Native formula: square grid size × 30.
 export const HINT_COST = 15; // Base per-cell cost; getHintCost scales with the current grid.
 export const RECENT_FINGERPRINT_LIMIT = 128;
 export const RECENT_VISUAL_PATTERN_LIMIT = 32;
@@ -21,14 +25,12 @@ export const RECENT_CLUE_PATTERN_LIMIT = 32;
 export function createInitialProgress() {
   return {
     schemaVersion: 5,
-    mode: 'easy',
     generatorVersion: 2,
     journeySeed: null, // Random per-player, persistent across reloads and progress backups.
     currentLevel: 1,
     highestUnlockedLevel: 1,
     completedThrough: 0,
-    completedLevels: [], // Sparse legacy/out-of-order completions only.
-    batchesGenerated: 1, // Retained for backwards-compatible migration; ignored by gameplay.
+    completedLevels: [], // Sparse completion records retained from older journeys.
     currentPuzzle: null,
     points: 0,
     recentFingerprints: [],
@@ -92,12 +94,8 @@ export function normalizeProgress(input) {
     completedThrough++;
   }
   const completedLevels = [...completedSet].filter(level => level > completedThrough).sort((a, b) => a - b);
-  const highestUnlockedLevel = Math.max(currentLevel, requestedHighest, completedThrough + 1);
-  const minimumBatches = Math.max(1, Math.ceil(highestUnlockedLevel / LEVELS_PER_BATCH));
-  const batchesGenerated = isPositiveInt(input.batchesGenerated)
-    ? Math.max(minimumBatches, Math.min(Math.ceil(MAX_LEVEL_ID / LEVELS_PER_BATCH), input.batchesGenerated))
-    : minimumBatches;
-
+  const lastCompletedLevel = completedLevels.at(-1) || 0;
+  const highestUnlockedLevel = Math.max(currentLevel, requestedHighest, completedThrough + 1, lastCompletedLevel + 1);
   // Prefer the current snapshot. Older v3 saves may also have the same board
   // duplicated in savedPuzzles; use that map only as a migration fallback.
   let currentPuzzle = normalizePuzzleSnapshot(input.currentPuzzle, highestUnlockedLevel);
@@ -116,14 +114,12 @@ export function normalizeProgress(input) {
   return {
     ...base,
     schemaVersion: 5,
-    mode: input.mode === 'normal' || input.mode === 'hard' ? input.mode : 'easy',
     generatorVersion: input.generatorVersion === 1 ? 1 : 2,
     journeySeed: typeof input.journeySeed === 'string' && /^[a-f0-9]{32}$/i.test(input.journeySeed) ? input.journeySeed.toLowerCase() : null,
     currentLevel,
     highestUnlockedLevel,
     completedThrough,
     completedLevels,
-    batchesGenerated,
     currentPuzzle,
     points,
     recentFingerprints,
@@ -137,20 +133,6 @@ export function getSavedPuzzle(progress, level) {
   if (!isValidLevel(level)) return null;
   const snapshot = normalizeProgress(progress).currentPuzzle;
   return snapshot && snapshot.level === level ? { ...snapshot, board: snapshot.board.map(row => row.slice()) } : null;
-}
-
-// Kept as a migration/testing helper. The shipped interface has no level picker.
-export function getLevelPage(progress, pageIndex, pageSize = LEVELS_PER_PAGE) {
-  const state = normalizeProgress(progress);
-  if (!Number.isSafeInteger(pageIndex) || pageIndex < 0 || pageIndex > MAX_LEVEL_ID ||
-      !isPositiveInt(pageSize) || pageSize > MAX_GRID_SIZE * 10) throw new RangeError('Invalid page request.');
-  const start = pageIndex * pageSize + 1;
-  const end = Math.min(start + pageSize - 1, state.highestUnlockedLevel);
-  return end < start ? [] : Array.from({ length: end - start + 1 }, (_, i) => {
-    const level = start + i;
-    return { level, unlocked: level <= state.highestUnlockedLevel,
-      completed: level <= state.completedThrough || state.completedLevels.includes(level), current: level === state.currentLevel };
-  });
 }
 
 export function completeLevel(progress, level, fingerprint = null, pointReward = 0, visualSignature = null, cluePatternSignature = null) {
@@ -188,7 +170,6 @@ export function completeLevel(progress, level, fingerprint = null, pointReward =
     highestUnlockedLevel: Math.max(state.highestUnlockedLevel, nextLevel),
     completedThrough,
     completedLevels: [...completed].sort((a, b) => a - b),
-    batchesGenerated: Math.max(state.batchesGenerated, Math.ceil(nextLevel / LEVELS_PER_BATCH)),
     currentPuzzle: null
   };
 }
@@ -228,160 +209,66 @@ export function setCurrentPuzzle(progress, puzzle, board) {
   return { ...state, currentLevel: puzzle.level, currentPuzzle: snapshot };
 }
 
+/**
+ * Converts the former multi-mode workspace into the single adaptive journey.
+ * The selected profile is retained so upgrades never silently reset progress.
+ */
+function unwrapLegacyProgress(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
+  if (input.profiles && typeof input.profiles === 'object' && !Array.isArray(input.profiles)) {
+    const selected = ['easy', 'normal', 'hard'].includes(input.currentMode) ? input.currentMode : 'easy';
+    const profile = input.profiles[selected] || input.profiles.easy;
+    return profile && typeof profile === 'object' && !Array.isArray(profile) ? profile : null;
+  }
+  return input;
+}
+
 export function createProgressRepository(storage, key = PROGRESS_KEY) {
   if (!storage || typeof storage.getItem !== 'function' || typeof storage.setItem !== 'function') {
     throw new TypeError('Storage must provide getItem() and setItem().');
   }
-  return {
+
+  function read(keyToRead) {
+    try {
+      const raw = storage.getItem(keyToRead);
+      return raw == null ? null : JSON.parse(raw);
+    } catch { return null; }
+  }
+
+  function write(progress) {
+    const normalized = normalizeProgress({ ...progress, savedAt: new Date().toISOString() });
+    storage.setItem(key, JSON.stringify(normalized));
+    return normalized;
+  }
+
+  return Object.freeze({
     load() {
-      let currentRaw;
-      try { currentRaw = storage.getItem(key); } catch { return createInitialProgress(); }
-      if (currentRaw != null) {
-        try { return normalizeProgress(JSON.parse(currentRaw)); } catch { /* try legacy */ }
-      }
-      if (key === PROGRESS_KEY) for (const legacyKey of LEGACY_PROGRESS_KEYS) {
-        let legacyRaw;
-        try { legacyRaw = storage.getItem(legacyKey); } catch { continue; }
-        if (legacyRaw == null) continue;
-        try {
-          const migrated = normalizeProgress(JSON.parse(legacyRaw));
-          try { storage.setItem(key, JSON.stringify({ ...migrated, savedAt: new Date().toISOString() })); } catch { /* in-memory migration */ }
-          return migrated;
-        } catch { /* ignore malformed legacy save */ }
+      const current = read(key);
+      if (current) return normalizeProgress(current);
+
+      for (const legacyKey of key === PROGRESS_KEY ? LEGACY_PROGRESS_KEYS : []) {
+        const candidate = unwrapLegacyProgress(read(legacyKey));
+        if (!candidate) continue;
+        const migrated = normalizeProgress(candidate);
+        // Copy forward first. Keep the source record as a rollback-safe fallback
+        // until an explicit full reset, rather than deleting a player's old save.
+        try { write(migrated); } catch { /* use the recovered in-memory progress */ }
+        return migrated;
       }
       return createInitialProgress();
     },
-    save(progress) {
-      const normalized = normalizeProgress({ ...progress, savedAt: new Date().toISOString() });
-      storage.setItem(key, JSON.stringify(normalized));
-      return normalized;
-    },
-    clear() { storage.removeItem?.(key); }
-  };
-}
-
-
-// Legacy profile container retained so existing Easy / Normal / Hard saves can be migrated safely.
-export const GAME_STATE_KEY = 'prasannaone.nonodream.game.v2';
-const LEGACY_GAME_KEYS = Object.freeze([
-  'prasannaone.nonogram.game.v1',
-  'prasannaone.nonogram.progress.v4',
-  'prasannaone.nonodream.progress.v5',
-  PROGRESS_KEY,
-  'prasannaone.nonogram.progress.v3',
-  'prasannaone.nonogram.progress.v2',
-  'prasannaone.nonogram.progress.v1'
-]);
-export const GAME_MODES = Object.freeze(['easy', 'normal', 'hard']);
-
-export function createInitialGameState() {
-  return {
-    schemaVersion: 1,
-    currentMode: 'easy',
-    profiles: {
-      easy: createInitialProgress(),
-      normal: { ...createInitialProgress(), mode: 'normal' },
-      hard: { ...createInitialProgress(), mode: 'hard' }
-    },
-    savedAt: null
-  };
-}
-
-export function normalizeGameState(input) {
-  const initial = createInitialGameState();
-  if (!input || typeof input !== 'object' || Array.isArray(input)) return initial;
-  // New workspace format.
-  if (input.schemaVersion === 1 && input.profiles && typeof input.profiles === 'object') {
-    const profiles = {};
-    for (const mode of GAME_MODES) {
-      const raw = input.profiles[mode];
-      profiles[mode] = raw
-        ? { ...normalizeProgress({ ...raw, mode }), mode }
-        : { ...createInitialProgress(), mode };
-    }
-    return {
-      schemaVersion: 1,
-      currentMode: GAME_MODES.includes(input.currentMode) ? input.currentMode : 'easy',
-      profiles,
-      savedAt: typeof input.savedAt === 'string' ? input.savedAt : null
-    };
-  }
-  // v1-v4 single-profile saves migrate without losing their active board, level,
-  // points or completion streak. The old generator remains active only when needed
-  // to restore a saved legacy puzzle.
-  const legacyEasy = {
-    ...normalizeProgress({ ...input, mode: 'easy' }),
-    mode: 'easy',
-    generatorVersion: input.generatorVersion === 2 ? 2 : 1
-  };
-  return {
-    schemaVersion: 1,
-    currentMode: 'easy',
-    profiles: {
-      easy: legacyEasy,
-      normal: { ...createInitialProgress(), mode: 'normal' },
-      hard: { ...createInitialProgress(), mode: 'hard' }
-    },
-    savedAt: typeof input.savedAt === 'string' ? input.savedAt : null
-  };
-}
-
-export function selectGameMode(state, mode) {
-  if (!GAME_MODES.includes(mode)) throw new RangeError('Mode must be easy, normal, or hard.');
-  const normalized = normalizeGameState(state);
-  return { ...normalized, currentMode: mode };
-}
-
-export function updateModeProgress(state, mode, progress) {
-  if (!GAME_MODES.includes(mode)) throw new RangeError('Mode must be easy, normal, or hard.');
-  const normalized = normalizeGameState(state);
-  return {
-    ...normalized,
-    profiles: {
-      ...normalized.profiles,
-      [mode]: { ...normalizeProgress({ ...progress, mode }), mode }
-    }
-  };
-}
-
-export function createGameRepository(storage, key = GAME_STATE_KEY) {
-  if (!storage || typeof storage.getItem !== 'function' || typeof storage.setItem !== 'function') {
-    throw new TypeError('Storage must provide getItem() and setItem().');
-  }
-  return {
-    load() {
-      try {
-        const raw = storage.getItem(key);
-        if (raw != null) return normalizeGameState(JSON.parse(raw));
-      } catch { /* attempt legacy migration below */ }
-      if (key === GAME_STATE_KEY) {
-        for (const legacyKey of LEGACY_GAME_KEYS) {
-          try {
-            const raw = storage.getItem(legacyKey);
-            if (raw == null) continue;
-            const migrated = normalizeGameState(JSON.parse(raw));
-            try { storage.setItem(key, JSON.stringify({ ...migrated, savedAt: new Date().toISOString() })); } catch { /* keep in-memory migration */ }
-            return migrated;
-          } catch { /* ignore malformed legacy value */ }
-        }
-      }
-      return createInitialGameState();
-    },
-    save(state) {
-      const normalized = normalizeGameState({ ...state, savedAt: new Date().toISOString() });
-      storage.setItem(key, JSON.stringify(normalized));
-      return normalized;
-    },
+    save(progress) { return write(progress); },
     reset() {
-      // Remove the active and legacy progress records so an old Nonogram save
-      // cannot be migrated back into the app after an intentional full reset.
-      try { storage.removeItem?.(key); } catch { /* continue with fresh save */ }
-      if (key === GAME_STATE_KEY) {
-        for (const legacyKey of LEGACY_GAME_KEYS) {
-          try { storage.removeItem?.(legacyKey); } catch { /* best-effort cleanup */ }
+      if (key === PROGRESS_KEY) {
+        for (const legacyKey of LEGACY_PROGRESS_KEYS) {
+          try { storage.removeItem?.(legacyKey); } catch { /* best-effort reset cleanup */ }
         }
       }
-      return this.save(createInitialGameState());
+      try { storage.removeItem?.(key); } catch { /* save a fresh in-memory journey */ }
+      return write(createInitialProgress());
+    },
+    clear() {
+      try { storage.removeItem?.(key); } catch { /* storage may be unavailable */ }
     }
-  };
+  });
 }

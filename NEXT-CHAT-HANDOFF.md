@@ -1,17 +1,27 @@
-## v1.24.3 UX changes
+## v1.25.0 deep polish and cleanup
 
-- Completion no longer asks for difficulty feedback after every puzzle. Optional feedback is in Settings and applies to the most recently completed puzzle.
-- Recurring Ko-fi prompts removed; a discreet Support link remains in About.
-- New NonoDream-specific puzzle-mark app icon and 1200×630 share preview metadata.
-- Offline shell v35.
+- Board input is delegated through four stable root listeners (pointerdown, click, keydown, animationend), replacing the previous three listeners on every cell. Cached cell and clue nodes are used for cell refresh, keyboard focus and row/column completion marks.
+- Theme audit now enforces 3:1 grid-boundary contrast against cells and 4.5:1 primary text contrast against each theme background. Ocean theme colour, CSS background and swatch now match. System-native fonts avoid external font downloads.
+- Obsolete multi-mode repository/runtime wrappers and unreferenced `serializePlayerModel`, `isLogicallySolvable`, `generateEasyPuzzle` and `isSolved` helpers were removed. Legacy save-key readers and deterministic legacy puzzle restore remain intentionally for compatibility.
+- Progress key advanced to `prasannaone.nonodream.progress.v7`. Selected profile migration preserves the active board, puzzle seed/legacy marker, action statistics, elapsed time, points, completed-level history and adaptive fingerprints/signatures. The old save remains as a rollback-safe source until a full reset.
+- Automated suite: 220/220 passed; independent oracle: 126/126 no failures; known-solution soundness: 300/300 no contradictions or wrong commitments. Manual browser/physical-device verification remains required before describing performance on actual devices. See `docs/QUALITY-AUDIT-V1.25.0.md`.
 
-# NonoDream · next development handoff
+**Current version:** 1.25.0  
+**Release date:** 2026-12-04  
+**Progress storage key:** `prasannaone.nonodream.progress.v7`  
+**Service-worker shell:** `prasannaone-nonodream-shell-v38`
 
-**Current version:** 1.24.3  
-**Release:** Quiet Completion & Share Identity  
-**Progress key:** `prasannaone.nonodream.progress.v6`  
-**Player-model schema:** 12  
-**Service-worker shell:** `prasannaone-nonodream-shell-v35`
+## v1.24.4 UX changes
+
+- Settings is a compact, non-scrolling palette chooser. Optional challenge feedback and learning details have separate small dialogs.
+- The learning popup is bounded to a short overview and up to three skill rows; learning-only and full-game reset actions remain available there.
+- Fill and Cross share one centred dock below the board. Short landscape retains its stacked side dock.
+- Grid strokes and 5-cell band separators are lighter; the separator multiplier is 1.25×.
+- Desktop layout remains mouse-, pointer-, drag- and keyboard-playable. Puzzle engine, progression, progress key v6 and player-model schema 12 are unchanged.
+
+**Current version:** 1.24.4  
+**Release date:** 2026-12-04  
+**Service-worker shell:** `prasannaone-nonodream-shell-v37`
 
 ## v1.24.2 completed work
 

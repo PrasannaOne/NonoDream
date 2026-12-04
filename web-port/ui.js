@@ -2,7 +2,7 @@
 export const THEME_KEY = 'prasannaone.nonodream.theme.v1';
 export const LEGACY_THEME_KEY = 'prasannaone.nonogram.theme.v1';
 export const THEMES = Object.freeze({
-  lavender: '#f7f4fb', ocean: '#f0f8fc', rose: '#fff4f6',
+  lavender: '#f7f4fb', ocean: '#eff8fc', rose: '#fff4f6',
   forest: '#f1f7f1', midnight: '#171a27', amoled: '#000000'
 });
 

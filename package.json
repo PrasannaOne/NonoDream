@@ -1,6 +1,6 @@
 {
   "name": "nonodream",
-  "version": "1.24.3",
+  "version": "1.25.0",
   "private": true,
   "type": "module",
   "description": "An offline-first Nonogram game with grouped-band consistency, shared hybrid-domain reasoning and adaptive Bayesian progression.",

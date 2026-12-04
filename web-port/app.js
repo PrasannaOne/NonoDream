@@ -7,7 +7,7 @@ import { generateAdaptivePuzzle, getAdaptiveCandidateCount } from './adaptive-ge
 import { createVisualSignature } from './puzzle-diversity.js';
 import { createCluePatternSignature } from './clue-diversity.js';
 import { PuzzleBoard, CELL, TOOL, getCompletedLines, getNewlyCompletedLines, isBoardComplete } from './interaction.js';
-import { createGameRepository, updateModeProgress, selectGameMode, completeLevel, setCurrentPuzzle, getSavedPuzzle, spendHintPoints, getHintCost, RECENT_FINGERPRINT_LIMIT, RECENT_VISUAL_PATTERN_LIMIT, RECENT_CLUE_PATTERN_LIMIT } from './progress.js';
+import { createProgressRepository, completeLevel, setCurrentPuzzle, getSavedPuzzle, spendHintPoints, getHintCost, RECENT_FINGERPRINT_LIMIT, RECENT_VISUAL_PATTERN_LIMIT, RECENT_CLUE_PATTERN_LIMIT } from './progress.js';
 import { getCellCoordinatesAtPoint, createAxisLockedStroke, getAxisLockedCell } from './pointer-input.js';
 import { getKeyboardCellTarget } from './keyboard-input.js';
 import { createSafeStorage } from './storage.js';
@@ -24,18 +24,16 @@ import { createPreloadPlan, createPuzzlePreloader } from './puzzle-preloader.js'
 const $ = (id) => document.getElementById(id);
 const view = createBoardView({ getState: () => ({ puzzle, board, lastHint }), onCellDown: (e) => onCellDown(e), onCellClick: (r, c, e) => onCellClick(r, c, e), announce: (m) => announceStatus(m) });
 const storage = createSafeStorage(window);
-const repository = createGameRepository(storage);
+const repository = createProgressRepository(storage);
 const puzzlePreloader = createPuzzlePreloader(() =>
   typeof Worker === 'function'
     ? new Worker(new URL('./puzzle-worker.js', import.meta.url), { type: 'module', name: 'nonodream-next-puzzle' })
     : null
 );
-let gameState = repository.load();
+let progress = ensureJourneySeed(repository.load());
 let playerModel = loadPlayerModel();
 let actionStats = createActionStats();
 let puzzleAnalysis = null;
-let activeMode = gameState.currentMode;
-let progress = gameState.profiles[activeMode];
 let puzzle, board, activeTool = TOOL.FILL, pointerDown = false, activePointerId = null, completed = false;
 let lastHint = null, hintedCells = new Set(), storageWarning = false, activeAxisStroke = null;
 let levelStartedAtMs = Date.now(), completedLevelNumber = null, activePuzzleSeed = null;
@@ -75,14 +73,14 @@ function nextAdaptiveSize(level) {
   return decision.gridSize;
 }
 
-function seedFor(level, mode = activeMode, legacy = false, size = 5) {
-  if (legacy && mode === 'easy') return (0x51f15e + Math.imul(level, 0x9e3779b1)) >>> 0;
-  return `${progress.journeySeed}:puzzle:${mode}:${level}:${size}`;
+function seedFor(level, legacy = false, size = 5) {
+  if (legacy) return (0x51f15e + Math.imul(level, 0x9e3779b1)) >>> 0;
+  return `${progress.journeySeed}:puzzle:easy:${level}:${size}`;
 }
 function buildPreloadPlan(level, recentFingerprints = progress.recentFingerprints, recentVisualPatterns = progress.recentVisualPatterns, recentCluePatterns = progress.recentCluePatterns) {
   return createPreloadPlan({
     level,
-    difficulty: activeMode,
+    difficulty: 'easy',
     size: nextAdaptiveSize(level),
     journeySeed: progress.journeySeed,
     mastery: getGenerationMastery(playerModel),
@@ -133,11 +131,11 @@ function scheduleNextLevelPreload() {
 function newBoardFor(level, savedPuzzle = null, legacyOverride = null, preloaded = null) {
   const legacy = typeof legacyOverride === 'boolean' ? legacyOverride
     : typeof savedPuzzle?.legacy === 'boolean' ? savedPuzzle.legacy
-    : (activeMode === 'easy' && progress.generatorVersion === 1);
+    : (progress.generatorVersion === 1);
   // A saved board's own seed and dimensions remain authoritative. New puzzles
   // use a Bayesian-selected size and a small batch ranked by reasoning score.
   const targetSize = savedPuzzle?.width ?? nextAdaptiveSize(level);
-  const seed = savedPuzzle ? savedPuzzle.seed : seedFor(level, activeMode, legacy, targetSize);
+  const seed = savedPuzzle ? savedPuzzle.seed : seedFor(level, legacy, targetSize);
   const exactAttempt = Number.isSafeInteger(savedPuzzle?.attempts) ? savedPuzzle.attempts - 1 : null;
   const avoidFingerprints = exactAttempt === null ? progress.recentFingerprints : [];
   const avoidVisualPatterns = exactAttempt === null ? progress.recentVisualPatterns : [];
@@ -150,10 +148,10 @@ function newBoardFor(level, savedPuzzle = null, legacyOverride = null, preloaded
     // continues to identify the exact same accepted PRNG attempt.
     generated = legacy
       ? generateLegacyEasyPuzzle({ ...legacyOptions, size: savedPuzzle?.width ?? null })
-      : generatePuzzle({ ...legacyOptions, difficulty: activeMode, journeySeed: progress.journeySeed, size: targetSize });
+      : generatePuzzle({ ...legacyOptions, difficulty: 'easy', journeySeed: progress.journeySeed, size: targetSize });
     analysis = analyzePuzzleDifficulty(generated.clues, generated.height, generated.width);
   } else if (!legacy && preloaded?.generated?.level === level &&
-      preloaded.generated.difficulty === activeMode && preloaded.generated.width === targetSize &&
+      preloaded.generated.difficulty === 'easy' && preloaded.generated.width === targetSize &&
       preloaded.generated.seed === preloaded.seed &&
       (preloaded.seed === seed || preloaded.seed.startsWith(`${seed}:candidate:`) || preloaded.seed.startsWith(`${seed}:retry1`))) {
     generated = preloaded.generated;
@@ -164,7 +162,7 @@ function newBoardFor(level, savedPuzzle = null, legacyOverride = null, preloaded
     const buildAdaptive = (candidateSeed, maxAttempts = 500) => generateAdaptivePuzzle({
       level,
       seed: candidateSeed,
-      difficulty: activeMode,
+      difficulty: 'easy',
       journeySeed: progress.journeySeed,
       size: targetSize,
       mastery: getGenerationMastery(playerModel),
@@ -259,8 +257,7 @@ function loadLevel(level, options = {}) {
 }
 function persist() {
   try {
-    gameState = updateModeProgress(selectGameMode(gameState, activeMode), activeMode, progress);
-    gameState = repository.save(gameState);
+    progress = repository.save(progress);
     storageWarning = false; return true;
   }
   catch (error) { console.warn('NonoDream progress could not be saved:', error); storageWarning = true; return false; }
@@ -317,21 +314,17 @@ function onCellClick(r, c, event) {
   view.refreshCell(r, c); refreshLineMarks(); save(); checkComplete();
 }
 function onCellDown(event) {
-  if (completed || event.button !== 0 || event.isPrimary === false) return;
+  const cell = event.target.closest?.('.cell');
+  if (!cell || completed || event.button !== 0 || event.isPrimary === false) return;
   event.preventDefault();
   if (pointerDown) finishStroke();
   if (completed) return;
   pointerDown = true;
   activePointerId = event.pointerId ?? null;
   board.beginStroke(activeTool);
-  const cell = event.target.closest?.('.cell');
-  if (cell) {
-    view.focused = { row: Number(cell.dataset.row), col: Number(cell.dataset.col) };
-    activeAxisStroke = createAxisLockedStroke(view.focused, event.clientX, event.clientY);
-    $('board').querySelectorAll('.cell[tabindex="0"]').forEach(node => { node.tabIndex = -1; });
-    cell.tabIndex = 0;
-    paintCellAt(view.focused.row, view.focused.col);
-  }
+  view.focusCell(Number(cell.dataset.row), Number(cell.dataset.col));
+  activeAxisStroke = createAxisLockedStroke(view.focused, event.clientX, event.clientY);
+  paintCellAt(view.focused.row, view.focused.col);
 }
 function onPointerMove(event) {
   if (!pointerDown || completed || (activePointerId !== null && event.pointerId !== activePointerId)) return;
@@ -445,11 +438,25 @@ applyTheme(theme.read());
 document.querySelectorAll('[data-theme-choice]').forEach(button => {
   button.addEventListener('click', () => applyTheme(button.dataset.themeChoice, true));
 });
-$('settingsButton').addEventListener('click', () => openDialog($('settingsDialog')));
-$('settingsButton').addEventListener('click', renderLearningProfile);
-$('settingsButton').addEventListener('click', () => renderDifficultyFeedback(playerModel.recentDifficultyFeedback.at(-1)?.rating || null));
-$('settingsButton').addEventListener('click', pauseActiveTimer);
-['settingsDialog', 'aboutDialog'].forEach(id => $(id).addEventListener('close', () => { if (!document.querySelector('dialog[open]')) resumeActiveTimer(); }));
+$('settingsButton').addEventListener('click', () => {
+  pauseActiveTimer();
+  openDialog($('settingsDialog'));
+});
+['settingsDialog', 'challengeFeedbackDialog', 'learningDialog', 'aboutDialog'].forEach(id =>
+  $(id).addEventListener('close', () => {
+    if (!document.querySelector('dialog[open]')) resumeActiveTimer();
+  })
+);
+$('challengeFeedbackButton').addEventListener('click', () => {
+  closeDialog($('settingsDialog'));
+  renderDifficultyFeedback(playerModel.recentDifficultyFeedback.at(-1)?.rating || null);
+  openDialog($('challengeFeedbackDialog'));
+});
+$('learningDetailsButton').addEventListener('click', () => {
+  closeDialog($('settingsDialog'));
+  renderLearningProfile();
+  openDialog($('learningDialog'));
+});
 $('resetLearningButton')?.addEventListener('click', () => {
   if (!window.confirm('Reset only NonoDream’s learning profile? Your current board, completed levels, points and journey will stay. The next puzzles will start adapting from a fresh learner profile.')) return;
   playerModel = { ...createInitialPlayerModel(), lastGridSize: puzzle?.width ?? playerModel.lastGridSize };
@@ -467,14 +474,10 @@ $('resetGameButton')?.addEventListener('click', () => {
   plannedAdaptiveSelection = null;
   playerModel = createInitialPlayerModel();
   savePlayerModel();
-  gameState = repository.reset();
-  activeMode = gameState.currentMode;
-  progress = ensureJourneySeed(gameState.profiles[activeMode]);
-  gameState = updateModeProgress(gameState, activeMode, progress);
-  gameState = repository.save(gameState);
+  progress = ensureJourneySeed(repository.reset());
   completedLevelNumber = null;
   completedPuzzleForReplay = null;
-  closeDialog($('settingsDialog'));
+  ['settingsDialog', 'challengeFeedbackDialog', 'learningDialog', 'aboutDialog'].forEach(id => closeDialog($(id)));
   renderLearningProfile();
   loadLevel(1);
   resumeActiveTimer();

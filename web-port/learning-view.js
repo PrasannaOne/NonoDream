@@ -13,8 +13,10 @@ export function renderLearning(playerModel) {
     : 'NonoDream is just getting to know your solving style.';
   list.replaceChildren();
   const profile = getPlayerSkillProfile(playerModel);
-  for (const skill of Object.values(profile)) {
-    if (!skill.observations) continue;
+  const observedSkills = Object.values(profile)
+    .filter(skill => skill.observations)
+    .sort((a, b) => b.observations - a.observations);
+  for (const skill of observedSkills.slice(0, 3)) {
     const row = make('div', 'learning-skill-row');
     const name = make('span', 'learning-skill-name', skill.label);
     const state = make('span', 'learning-skill-state', `${skill.observations} exposure${skill.observations === 1 ? '' : 's'}`);
@@ -28,5 +30,8 @@ export function renderLearning(playerModel) {
   if (!list.childElementCount) {
     const note = make('span', 'learning-skill-state', 'Your reasoning profile will take shape as you play.');
     list.append(note);
+  } else if (observedSkills.length > 3) {
+    const more = make('span', 'learning-more', `+ ${observedSkills.length - 3} more patterns are quietly shaping future puzzles.`);
+    list.append(more);
   }
 }

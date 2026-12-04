@@ -1672,10 +1672,6 @@ export function solveLogically(clues, height, width, options = {}) {
   }
 }
 
-export function isLogicallySolvable(clues, height, width, options = {}) {
-  return solveLogically(clues, height, width, options).solved;
-}
-
 export function countSolutions(clues, height, width, limit = 2) {
   const validClueLine = (line, lineLength) => Array.isArray(line) && line.length > 0 &&
     line.every(n => Number.isInteger(n) && n >= 0 && n <= lineLength) &&
@@ -1965,21 +1961,8 @@ export function generatePuzzle({ difficulty = 'easy', level = 1, seed = Date.now
   return generatePuzzleAtSize({ level, seed, size: selectedSize, difficulty, maxAttempts, avoidFingerprints, avoidVisualPatterns, exactAttempt, allowLegacyRestore, diagnostics, maxContradictionProbes, maxForcingPairProbes, maxLinePatternProbes, maxLinePatternDepth, maxPairedLineChecks, maxThreeLineChecks, maxFourLineChecks, maxFiveLineChecks, maxGroupedLineChecks, includeSolverTrace });
 }
 
-
-/** Compatibility entry point retained for older imports and tests. */
-export function generateEasyPuzzle(options = {}) {
-  return generatePuzzle({ ...options, difficulty: 'easy' });
-}
-
 /** Legacy generation is used only to resume a v4 Easy save's unfinished puzzle. */
 export function generateLegacyEasyPuzzle({ level = 1, seed = Date.now(), size: savedSize = null, maxAttempts = 500, avoidFingerprints = [], avoidVisualPatterns = [], exactAttempt = null, allowLegacyRestore = false, diagnostics = null, maxContradictionProbes = 16 } = {}) {
   const size = savedSize === null ? getLegacyEasyGridSizeForLevel(level) : savedSize;
   return generatePuzzleAtSize({ level, seed, size, difficulty: 'easy', maxAttempts, avoidFingerprints, avoidVisualPatterns, exactAttempt, allowLegacyRestore, diagnostics, minimumRunCount: 12, maxContradictionProbes });
-}
-
-export function isSolved(current, solution) {
-  return validateSolution(current) && validateSolution(solution) &&
-    current.length === solution.length && current.every((row, r) =>
-      row.every((value, c) => value === solution[r][c])
-    );
 }

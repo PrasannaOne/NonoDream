@@ -1,3 +1,21 @@
+## 1.25.0 · Polished Input, Palette Contrast & Leaner Runtime · 2026-12-04
+
+- Replaced per-cell pointer/click/keyboard handlers with four delegated board-root listeners. Cached cell and clue nodes are reused for updates and completion feedback.
+- Corrected all six theme grid-boundary contrasts to at least 3:1 against the cell surface; primary text stays at least 4.5:1 against the background.
+- Aligned theme swatches and browser theme-colour metadata, and changed unloaded font-family references to native platform stacks.
+- Removed obsolete multi-mode workspace runtime wrappers, unreferenced engine/model helpers and CSS for controls no longer present in the interface.
+- Migrated active progress into the single-journey v7 key. The conversion preserves selected profile state, current board, hints, action telemetry, elapsed time, completed levels, points and pattern histories. Legacy source saves remain as rollback-safe migration inputs until a full reset.
+- Added regression coverage for delegated board input, palette contrast, theme metadata and save migration. App shell advances v37→v38; player-model schema 12 is unchanged.
+
+## 1.24.4 · Calm Settings & Responsive Play · 2026-12-04
+
+- Rebuilt Settings as a compact, non-scrolling palette chooser. Optional challenge feedback and the local learning profile now open in separate, short popups.
+- Bounded the visible learning summary so it stays readable without turning into a long report. Learning-only and full-game resets remain available from the progress popup.
+- Moved Fill and Cross into one centred dock beneath the board, with larger, easier-to-reach targets on phones and desktop.
+- Softened the 5-cell band separators so they remain discernible without overpowering ordinary grid lines.
+- Refined the desktop workspace and retained mouse, touch, drag and keyboard interaction. Puzzle generation, solver behaviour, progression, points, progress key v6 and player-model schema 12 are unchanged.
+- Advanced the offline app-shell cache from v36 to v37.
+
 ## 1.24.3 · Quiet Completion & Share Identity · 2026-12-03
 
 - Removed difficulty-rating prompts from every completion screen; optional feedback is now tucked into Settings and only applies to the most recently completed puzzle.

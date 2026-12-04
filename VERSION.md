@@ -1,22 +1,24 @@
-## v1.24.3 release summary
+## v1.25.0 release summary
 
-- Removed the per-puzzle difficulty question from completion. Optional feedback is available in Settings for the most recently completed puzzle.
-- Removed recurring Ko-fi completion prompts; a discreet Support link remains in About.
-- Replaced the earlier placeholder icon with the purple NonoDream nonogram-grid identity across PWA, browser-tab and Apple touch assets.
-- Rebuilt the 1200×630 Open Graph/Twitter share preview using the matching branded artwork and displayed it in the README.
-- Updated the offline shell to v36; progress key v6 and player-model schema 12 remain unchanged.
+- Delegated board pointer, click, keyboard and animation events to four root handlers, replacing per-cell event listeners. Cached cell/clue nodes now serve the interaction hot paths.
+- Tuned all six palettes so grid-line and major-divider boundaries reach at least 3:1 contrast against the cell surface; primary text remains at least 4.5:1 against each theme background.
+- Aligned theme swatches and browser theme-colour metadata. Replaced unloaded Inter/Raleway references with native platform font stacks and no external font dependency.
+- Removed obsolete multi-mode runtime state and retired unused engine/model helpers and stale CSS selectors. Kept one-time migration readers for older save keys and the legacy deterministic puzzle restore path.
+- Advanced progress storage to v7. Older saves are copied into a flat single-journey record with the active profile, board snapshot, points, action counters and elapsed time retained.
+- Updated offline shell to v38; player-model schema 12 remains unchanged.
 
 # NonoDream version marker
 
-- **Product version:** 1.24.3
-- **Release name:** Quiet Completion & Share Identity
+- **Product version:** 1.25.0
+- **Release name:** Polished Input, Palette Contrast & Leaner Runtime
 - **Package:** `nonodream`
-- **Progress storage key:** `prasannaone.nonodream.progress.v6` (unchanged)
+- **Progress storage key:** `prasannaone.nonodream.progress.v7`
+- **Legacy save migration:** v6, v5 and earlier Nonogram/NonoDream keys remain readable.
 - **Player-model schema:** 12 (unchanged)
-- **Service-worker shell:** `prasannaone-nonodream-shell-v36`
-- **Version date:** 2026-12-03
+- **Service-worker shell:** `prasannaone-nonodream-shell-v38`
+- **Version date:** 2026-12-04
 - **Supported puzzle sizes:** square grids 5×5 through 15×15
-- **Complete archive:** `NonoDream-v1.24.3-Development.zip`
+- **Complete archive:** `NonoDream-v1.25.0-Development.zip`
 - **Archive SHA-256:** recorded in the sidecar `.sha256` file
 
 ## v1.24.2 patch addendum · Reference Control Polish
